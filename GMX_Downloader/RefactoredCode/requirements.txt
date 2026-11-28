@@ -1,0 +1,8 @@
+PyQt5==5.15.7
+pdfkit==1.0.0
+pypdf2==3.0.1
+unidecode==1.3.6
+lxml==4.9.3
+reportlab==3.6.12
+beautifulsoup4==4.12.2
+matplotlib==3.7.1
