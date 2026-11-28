@@ -2326,7 +2326,7 @@ matplotlib==3.7.1
 * **GUI Framework Documentation:** Official docs for the desktop UI toolkit used in v1.0 (e.g., `tkinter` / `CustomTkinter`, `PyQt` / `PySide`, `wxPython`, or `Electron`).
 * **Local Storage & Packaging Tools:** Documentation for your output formats (e.g., `.eml`, `.mbox`, JSON metadata, SQLite index) and build/packaging utilities (e.g., PyInstaller), plus any project-specific PDFs or notes from your workspace.
 
-2. [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/30195cf87e4cc457526ad9c402f6b2af2a37bd1e/SemanticQuantumDrift/AI_Agent_Orchestration_GUI.ipynb)
+2. [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/2e4da782e6d0f36d45e39867df3d46a6d8927cbe/GMX_Downloader/GMX_Downloader_ipynb.md)
 
 3. [![AI_Agent_Orchestration_GUI_v1_0_Report | English](https://img.shields.io/badge/AI_Agent_Orchestration_GUI_v1_0_%20Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/b144564ef0e73649c014744dbf84804a7b12c19f/SemanticQuantumDrift/Project41_AI_Agent_Orchestration_GUI_Report.pdf)
 
