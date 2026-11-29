@@ -3284,7 +3284,7 @@ The system connects to GMX over `IMAP4_SSL` (`imap.gmx.net` / `imap.gmx.com`, po
 * **Governance and reproducibility:** Read-only IMAP access, local `.env` and `imap_seen.json` storage, pinned `requirements.txt` versions, and `python -m PyInstaller` builds support accountable and reproducible execution.
 * **Cost and performance readiness:** Local deduplication, single-session batch retrieval, `UTF-8`/`Latin-1` decoding fallbacks, and `sys._MEIPASS` resource handling keep archiving efficient and portable.[[<<]](https://github.com/NenadBalaneskovic/ExternalProjects#-dataset-analysis-links)
 
-[![GMX_Downloader_GUI_v1_0_Report](https://img.shields.io/badge/GMX_Downloader_GUI_v1_0-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/571b6c0dd38c769c997c5d64a883e40d7af2a866/GMX_Downloader/project_42_gmx_downloader_gui.md#9-references)
+[![GMX_Downloader_GUI_v1_0_Report](https://img.shields.io/badge/GMX_Downloader_GUI_v1_0-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/571b6c0dd38c769c997c5d64a883e40d7af2a866/GMX_Downloader/project_42_gmx_downloader_gui.md)
 
 
 ---
