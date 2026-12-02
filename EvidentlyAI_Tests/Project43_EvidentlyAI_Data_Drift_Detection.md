@@ -1228,7 +1228,7 @@ II. **Apache Airflow Documentation (v2.10.2):** `LocalExecutor`, `PythonOperator
 III. **Pace, R. K., & Barry, R. (1997):** *Sparse Spatial Autoregressions*, Statistics & Probability Letters, 33(3), 291–297 (`sklearn.datasets.fetch_california_housing`).
 IV. **Project Artifacts:** `EvidentlAI_Tests.ipynb`, `drift_job.py`, `dags/drift_dag.py`, and `podman/compose.yaml`.
 
-2. [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/30195cf87e4cc457526ad9c402f6b2af2a37bd1e/SemanticQuantumDrift/AI_Agent_Orchestration_GUI.ipynb)
+2. [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/a671063c1b07f99dbb06cdce6d8dd478dcca116e/EvidentlyAI_Tests/EvidentlAI_Tests.ipynb)
 
 3. [![AI_Agent_Orchestration_GUI_v1_0_Report | English](https://img.shields.io/badge/AI_Agent_Orchestration_GUI_v1_0_%20Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/b144564ef0e73649c014744dbf84804a7b12c19f/SemanticQuantumDrift/Project41_AI_Agent_Orchestration_GUI_Report.pdf)
 
