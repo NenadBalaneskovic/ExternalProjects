@@ -1,7 +1,4 @@
-
 # Project 43: Tests of EvidentlyAI's Data Drift Detection
-
----
 
 We intend to validate automated data drift monitoring using **EvidentlyAI** (`0.7.23`) orchestrated via **Apache Airflow** (`2.10.2`) inside a local **Podman** container stack on Windows 11 before deploying the pipeline to air-gapped target server environments. Rather than keeping drift computations locked inside ad-hoc Jupyter notebook cells, we decouple the statistical evaluation engine (`drift_job.py`) from both the interactive experimentation layer (`EvidentlAI_Tests.ipynb`) and the scheduled orchestration layer (`dags/drift_dag.py`). The pipeline ingests a benchmark tabular dataset (`sklearn.datasets.fetch_california_housing`), computes multi-metric distributional shifts across 8 numerical features, and exports a standardized GitHub-Flavored Markdown report (`outputs/drift_report.md`).
 
