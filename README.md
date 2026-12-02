@@ -3409,7 +3409,7 @@ The system loads the California Housing dataset (`8,965` reference vs. `11,675` 
 
 * **Cost and performance readiness:** Lightweight `LocalExecutor` execution (~7.8–9s per run) and host-mounted report outputs enable fast local validation on Windows 11 before scaling to air-gapped environments.[[<<]](https://github.com/NenadBalaneskovic/ExternalProjects#-dataset-analysis-links)
 
-[![EvidentlyAI's Data Drift Detection_Report](https://img.shields.io/badge/EvidentlyAI's Data Drift Detection-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/454b9b9018d780696d292435b457918919e55f56/EvidentlyAI_Tests/Project43_EvidentlyAI_Data_Drift_Detection.md)  
+[![EvidentlyAI_Data_Drift_Detection_Report](https://img.shields.io/badge/EvidentlyAI_Data_Drift_Detection_-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/454b9b9018d780696d292435b457918919e55f56/EvidentlyAI_Tests/Project43_EvidentlyAI_Data_Drift_Detection.md)
 
 
 ---
