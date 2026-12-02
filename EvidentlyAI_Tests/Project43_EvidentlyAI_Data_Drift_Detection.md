@@ -1230,7 +1230,7 @@ IV. **Project Artifacts:** `EvidentlAI_Tests.ipynb`, `drift_job.py`, `dags/drift
 
 2. [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/a671063c1b07f99dbb06cdce6d8dd478dcca116e/EvidentlyAI_Tests/EvidentlAI_Tests.ipynb)
 
-3. [![AI_Agent_Orchestration_GUI_v1_0_Report | English](https://img.shields.io/badge/AI_Agent_Orchestration_GUI_v1_0_%20Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/b144564ef0e73649c014744dbf84804a7b12c19f/SemanticQuantumDrift/Project41_AI_Agent_Orchestration_GUI_Report.pdf)
+3. [![EvidentlyAI_Data_Drift_Tests_Report | English](https://img.shields.io/badge/EvidentlyAI_Data_Drift_Tests_%20Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/d915166907ee0b166c40bbf9cb2fda728ce42415/EvidentlyAI_Tests/evidentlyAI_data_drift_poc%20-%20Grid%20-%20Airflow.pdf)
 
 ---
 
