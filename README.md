@@ -3286,7 +3286,7 @@ The system connects to GMX over `IMAP4_SSL` (`imap.gmx.net` / `imap.gmx.com`, po
 
 [![GMX_Downloader_GUI_v1_0_Report](https://img.shields.io/badge/GMX_Downloader_GUI_v1_0-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/571b6c0dd38c769c997c5d64a883e40d7af2a866/GMX_Downloader/project_42_gmx_downloader_gui.md)  
 
-- ### **43. Tests of EvidentlyAI's Data Drift Detection – Dec 2026**
+- ### **43. Tests of EvidentlyAI's Data Drift Detection – Jan 2027**
 
 > ## **Executive Summary**
 > 
