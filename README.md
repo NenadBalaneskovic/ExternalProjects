@@ -3411,7 +3411,7 @@ The system loads the California Housing dataset (`8,965` reference vs. `11,675` 
 
 [![EvidentlyAI_Data_Drift_Detection_Report](https://img.shields.io/badge/EvidentlyAI_Data_Drift_Detection_-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/454b9b9018d780696d292435b457918919e55f56/EvidentlyAI_Tests/Project43_EvidentlyAI_Data_Drift_Detection.md)
 
-- ### **44. Tests of NannyML's Drift Detection & Label-Free Performance Estimation – Jan 2027**
+- ### **44. Tests of NannyML's Drift Detection – Jan 2027**
 
 > ## **Executive Summary**
 > 
