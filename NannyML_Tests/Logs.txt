@@ -1,0 +1,763 @@
+(py312) (py312) PS D:\> cd NannyML_Tests
+(py312) (py312) PS D:\NannyML_Tests> ls
+
+
+    Verzeichnis: D:\NannyML_Tests
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        14.12.2026     21:30                .ipynb_checkpoints
+d-----        14.12.2026     21:23                nannyml-poc
+-a----        14.12.2026     21:41          28034 NannyML_Tests.ipynb
+
+
+(py312) (py312) PS D:\NannyML_Tests> cd nannyml-poc       
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> ls
+
+
+    Verzeichnis: D:\NannyML_Tests\nannyml-poc
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        14.12.2026     21:25                dags
+d-----        14.12.2026     21:24                outputs
+d-----        14.12.2026     21:23                podman
+-a----        14.12.2026     21:36           6949 nannyml_job.py
+-a----        14.12.2026     21:35            153 requirements.txt
+
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> python -m pip install -r requirements.txt
+Collecting nannyml<0.14.0,>=0.13.0 (from -r requirements.txt (line 1))
+  Downloading nannyml-0.13.1-py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: pandas<3.0.0,>=2.0.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from -r requirements.txt (line 2)) (2.3.3)
+Requirement already satisfied: numpy<3.0.0,>=1.24.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from -r requirements.txt (line 3)) (1.26.4)
+Requirement already satisfied: scipy<2.0.0,>=1.10.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from -r requirements.txt (line 4)) (1.17.1)
+Requirement already satisfied: scikit-learn<2.0.0,>=1.3.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from -r requirements.txt (line 5)) (1.8.0)
+Requirement already satisfied: lightgbm>=4.0.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from -r requirements.txt (line 6)) (4.6.0)
+Requirement already satisfied: ipykernel>=6.25.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from -r requirements.txt (line 7)) (7.2.0)
+Collecting APScheduler<4.0,>=3.9 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading apscheduler-3.11.3-py3-none-any.whl.metadata (6.5 kB)
+Requirement already satisfied: FLAML<3.0.0,>=2.3.3 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from FLAML[automl]<3.0.0,>=2.3.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.6.0)
+Requirement already satisfied: Jinja2>=3.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: PyYAML<7.0,>=6.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (6.0.3)
+Collecting category-encoders<3.0,>=2.3 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading category_encoders-2.13.0-py3-none-any.whl.metadata (8.7 kB)
+Requirement already satisfied: click<9.0,>=8.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (8.3.3)
+Collecting gcsfs>=2022.5 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading gcsfs-2026.12.0-py3-none-any.whl.metadata (5.8 kB)
+Requirement already satisfied: joblib<2.0,>=1.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.5.3)
+Collecting kaleido<0.3,>=0.2 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading kaleido-0.2.1-py2.py3-none-win_amd64.whl.metadata (15 kB)
+Collecting lightgbm>=4.0.0 (from -r requirements.txt (line 6))
+  Downloading lightgbm-4.5.0-py3-none-win_amd64.whl.metadata (17 kB)
+Requirement already satisfied: matplotlib<4.0,>=3.7 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.8.2)
+Requirement already satisfied: plotly<6.0,>=5.6 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (5.24.1)
+Requirement already satisfied: pyarrow>=13.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (23.0.1)
+Requirement already satisfied: pydantic>=2.7 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.13.3)
+Collecting pyfiglet<0.9,>=0.8.post1 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading pyfiglet-0.8.post1-py2.py3-none-any.whl.metadata (1.3 kB)
+Requirement already satisfied: python-dateutil<3.0,>=2.8 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.9.0.post0)
+Requirement already satisfied: python-dotenv<2.0,>=1.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.2.2)
+Requirement already satisfied: rich>=12.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (15.0.0)
+Collecting s3fs>=2022.8 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading s3fs-2026.9.0-py3-none-any.whl.metadata (1.2 kB)
+Requirement already satisfied: seaborn<0.14,>=0.13 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.13.2)
+Collecting segment-analytics-python<3.0,>=2.3 (from nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading segment_analytics_python-2.4.0-py3-none-any.whl.metadata (7.0 kB)
+Requirement already satisfied: pytz>=2020.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pandas<3.0.0,>=2.0.0->-r requirements.txt (line 2)) (2026.1.post1)
+Requirement already satisfied: tzdata>=2022.7 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pandas<3.0.0,>=2.0.0->-r requirements.txt (line 2)) (2026.2)
+Requirement already satisfied: threadpoolctl>=3.2.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from scikit-learn<2.0.0,>=1.3.0->-r requirements.txt (line 5)) (3.6.0)
+Collecting tzlocal>=3.0 (from APScheduler<4.0,>=3.9->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading tzlocal-5.4.5-py3-none-any.whl.metadata (7.7 kB)
+Requirement already satisfied: colorama in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from click<9.0,>=8.1->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: xgboost<3.0.0,>=0.90 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from FLAML[automl]<3.0.0,>=2.3.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.1.4)
+Requirement already satisfied: contourpy>=1.0.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (4.63.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.5.0)
+Requirement already satisfied: packaging>=20.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pillow>=8 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (12.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from matplotlib<4.0,>=3.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.3.2)
+Requirement already satisfied: tenacity>=6.2.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from plotly<6.0,>=5.6->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (9.2.1)
+Requirement already satisfied: six>=1.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from python-dateutil<3.0,>=2.8->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.17.0)
+Collecting pyjwt~=2.12 (from pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: requests~=2.7 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.33.1)
+Requirement already satisfied: cryptography>=3.4.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (46.0.7)
+Requirement already satisfied: charset_normalizer<4,>=2 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from requests~=2.7->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.4.7)
+Requirement already satisfied: idna<4,>=2.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from requests~=2.7->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.13)
+Requirement already satisfied: urllib3<3,>=1.26 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from requests~=2.7->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.6.3)
+Requirement already satisfied: certifi>=2023.5.7 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from requests~=2.7->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2026.4.22)
+Requirement already satisfied: comm>=0.1.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.2.3)
+Requirement already satisfied: debugpy>=1.6.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (1.8.20)
+Requirement already satisfied: ipython>=7.23.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (9.13.0)
+Requirement already satisfied: jupyter-client>=8.8.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (8.8.0)
+Requirement already satisfied: jupyter-core!=6.0.*,>=5.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (5.9.1)
+Requirement already satisfied: matplotlib-inline>=0.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.2.1)
+Requirement already satisfied: nest-asyncio>=1.4 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (1.6.0)
+Requirement already satisfied: psutil>=5.7 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (7.2.2)
+Requirement already satisfied: pyzmq>=25 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (27.1.0)
+Requirement already satisfied: tornado>=6.4.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (6.5.5)
+Requirement already satisfied: traitlets>=5.4.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipykernel>=6.25.0->-r requirements.txt (line 7)) (5.14.3)
+Requirement already satisfied: cffi>=2.0.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from cryptography>=3.4.0->pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.0.0)
+Requirement already satisfied: pycparser in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.13.5)
+Requirement already satisfied: decorator>4.1.2 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (5.2.1)
+Collecting fsspec>=2026.9.0 (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting google-auth-oauthlib (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_auth_oauthlib-1.5.0-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: google-auth>=1.2 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.52.0)
+Collecting google-cloud-storage-control>=1.14.0 (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_cloud_storage_control-1.17.0-py3-none-any.whl.metadata (9.8 kB)
+Collecting google-cloud-storage>=3.15.0 (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_cloud_storage-3.18.1-py3-none-any.whl.metadata (14 kB)
+Collecting proto-plus>=1.26.1 (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (6.7.1)
+Requirement already satisfied: propcache>=0.2.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.5.2)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.23.0)
+Requirement already satisfied: typing-extensions>=4.2 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiosignal>=1.4.0->aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.4.2)
+Collecting google-api-core<3.0.0,>=2.27.0 (from google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_api_core-2.46.1-py3-none-any.whl.metadata (3.2 kB)
+Collecting google-cloud-core<3.0.0,>=2.4.2 (from google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_cloud_core-2.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting google-resumable-media<3.0.0,>=2.7.2 (from google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_resumable_media-2.11.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting google-crc32c<2.0.0,>=1.6.0 (from google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading google_crc32c-1.9.1-cp312-cp312-win_amd64.whl.metadata (2.3 kB)
+Collecting googleapis-common-protos<2.0.0,>=1.69.2 (from google-api-core<3.0.0,>=2.27.0->google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Requirement already satisfied: protobuf<8.0.0,>=6.33.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from google-api-core<3.0.0,>=2.27.0->google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (6.33.6)
+Collecting opentelemetry-api<2.0.0,>=1.44.0 (from google-api-core<3.0.0,>=2.27.0->google-cloud-storage>=3.15.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting grpcio<2.0.0,>=1.59.0 (from google-cloud-storage-control>=1.14.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading grpcio-1.86.1-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Collecting grpc-google-iam-v1<1.0.0,>=0.14.2 (from google-cloud-storage-control>=1.14.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading grpc_google_iam_v1-0.14.6-py3-none-any.whl.metadata (8.9 kB)
+Collecting grpcio-status<2.0.0,>=1.59.0 (from google-api-core[grpc]<3.0.0,>=2.28.0->google-cloud-storage-control>=1.14.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading grpcio_status-1.86.1-py3-none-any.whl.metadata (1.3 kB)
+Requirement already satisfied: ipython-pygments-lexers>=1.0.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (1.1.1)
+Requirement already satisfied: jedi>=0.18.2 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.19.2)
+Requirement already satisfied: prompt_toolkit<3.1.0,>=3.0.41 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (3.0.52)
+Requirement already satisfied: pygments>=2.14.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (2.20.0)
+Requirement already satisfied: stack_data>=0.6.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.6.3)
+Requirement already satisfied: wcwidth in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from prompt_toolkit<3.1.0,>=3.0.41->ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.6.0)     
+Requirement already satisfied: parso<0.9.0,>=0.8.4 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from jedi>=0.18.2->ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.8.6)
+Requirement already satisfied: MarkupSafe>=2.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from Jinja2>=3.1->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: platformdirs>=2.5 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from jupyter-core!=6.0.*,>=5.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (4.9.6)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pyasn1-modules>=0.2.1->google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.6.3)
+Requirement already satisfied: annotated-types>=0.6.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pydantic>=2.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.46.3 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pydantic>=2.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.46.3)
+Requirement already satisfied: typing-inspection>=0.4.2 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from pydantic>=2.7->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: markdown-it-py>=2.2.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from rich>=12.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (4.0.0)
+Requirement already satisfied: mdurl~=0.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from markdown-it-py>=2.2.0->rich>=12.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (0.1.2)
+Collecting aiobotocore<4.0.0,>=2.19.0 (from s3fs>=2022.8->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading aiobotocore-3.10.0-py3-none-any.whl.metadata (32 kB)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0 (from gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading aiohttp-3.14.5-cp312-cp312-win_amd64.whl.metadata (8.5 kB)
+Collecting aioitertools<1.0.0,>=0.5.1 (from aiobotocore<4.0.0,>=2.19.0->s3fs>=2022.8->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Using cached aioitertools-0.13.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting botocore<1.43.118,>=1.43.115 (from aiobotocore<4.0.0,>=2.19.0->s3fs>=2022.8->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading botocore-1.43.117-py3-none-any.whl.metadata (5.6 kB)
+Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiobotocore<4.0.0,>=2.19.0->s3fs>=2022.8->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (1.1.0)
+Requirement already satisfied: wrapt<3.0.0,>=1.10.10 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from aiobotocore<4.0.0,>=2.19.0->s3fs>=2022.8->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1)) (2.1.2)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading yarl-1.25.1-cp312-cp312-win_amd64.whl.metadata (115 kB)
+Requirement already satisfied: executing>=1.2.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (2.2.1)
+Requirement already satisfied: asttokens>=2.1.0 in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (3.0.1)
+Requirement already satisfied: pure-eval in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel>=6.25.0->-r requirements.txt (line 7)) (0.2.3)
+Collecting requests-oauthlib>=0.7.0 (from google-auth-oauthlib->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)
+Collecting oauthlib>=3.0.0 (from requests-oauthlib>=0.7.0->google-auth-oauthlib->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0->-r requirements.txt (line 1))
+  Downloading oauthlib-4.0.1-py3-none-any.whl.metadata (8.6 kB)
+Downloading nannyml-0.13.1-py3-none-any.whl (23.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.0/23.0 MB 9.9 MB/s  0:00:02
+Downloading lightgbm-4.5.0-py3-none-win_amd64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 12.7 MB/s  0:00:00
+Downloading apscheduler-3.11.3-py3-none-any.whl (66 kB)
+Downloading category_encoders-2.13.0-py3-none-any.whl (118 kB)
+Downloading kaleido-0.2.1-py2.py3-none-win_amd64.whl (65.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.9/65.9 MB 12.5 MB/s  0:00:05
+Downloading pyfiglet-0.8.post1-py2.py3-none-any.whl (865 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 865.8/865.8 kB 12.8 MB/s  0:00:00
+Downloading segment_analytics_python-2.4.0-py3-none-any.whl (39 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading gcsfs-2026.12.0-py3-none-any.whl (148 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading google_cloud_storage-3.18.1-py3-none-any.whl (349 kB)
+Downloading google_api_core-2.46.1-py3-none-any.whl (234 kB)
+Downloading google_cloud_core-2.9.1-py3-none-any.whl (36 kB)
+Downloading google_crc32c-1.9.1-cp312-cp312-win_amd64.whl (35 kB)
+Downloading google_resumable_media-2.11.0-py3-none-any.whl (81 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+Downloading google_cloud_storage_control-1.17.0-py3-none-any.whl (115 kB)
+Downloading grpc_google_iam_v1-0.14.6-py3-none-any.whl (33 kB)
+Downloading grpcio-1.86.1-cp312-cp312-win_amd64.whl (5.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 12.6 MB/s  0:00:00
+Downloading grpcio_status-1.86.1-py3-none-any.whl (15 kB)
+Downloading s3fs-2026.9.0-py3-none-any.whl (33 kB)
+Downloading aiobotocore-3.10.0-py3-none-any.whl (102 kB)
+Downloading aiohttp-3.14.5-cp312-cp312-win_amd64.whl (506 kB)
+Downloading aioitertools-0.13.0-py3-none-any.whl (24 kB)
+Downloading botocore-1.43.117-py3-none-any.whl (16.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.1/16.1 MB 12.3 MB/s  0:00:01
+Downloading yarl-1.25.1-cp312-cp312-win_amd64.whl (102 kB)
+Downloading tzlocal-5.4.5-py3-none-any.whl (18 kB)
+Downloading google_auth_oauthlib-1.5.0-py3-none-any.whl (20 kB)
+Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)
+Installing collected packages: pyfiglet, kaleido, yarl, tzlocal, pyjwt, proto-plus, opentelemetry-api, oauthlib, grpcio, googleapis-common-protos, google-crc32c, fsspec, aioitertools, requests-oauthlib, lightgbm, grpcio-status, google-resumable-media, botocore, APScheduler, aiohttp, grpc-google-iam-v1, category-encoders, aiobotocore, segment-analytics-python, s3fs, google-auth-oauthlib, google-api-core, google-cloud-core, google-cloud-storage-control, google-cloud-storage, gcsfs, nannyml
+  Attempting uninstall: yarl
+    Found existing installation: yarl 1.23.0
+    Uninstalling yarl-1.23.0:
+      Successfully uninstalled yarl-1.23.0
+  Attempting uninstall: opentelemetry-api
+    Found existing installation: opentelemetry-api 1.41.1
+    Uninstalling opentelemetry-api-1.41.1:
+      Successfully uninstalled opentelemetry-api-1.41.1
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.4.0
+    Uninstalling fsspec-2026.4.0:
+      Successfully uninstalled fsspec-2026.4.0
+  Attempting uninstall: lightgbm
+    Found existing installation: lightgbm 4.6.0
+    Uninstalling lightgbm-4.6.0:
+      Successfully uninstalled lightgbm-4.6.0
+  Attempting uninstall: botocore
+    Found existing installation: botocore 1.43.15
+    Uninstalling botocore-1.43.15:
+      Successfully uninstalled botocore-1.43.15
+  Attempting uninstall: aiohttp
+    Found existing installation: aiohttp 3.13.5
+    Uninstalling aiohttp-3.13.5:
+      Successfully uninstalled aiohttp-3.13.5
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.                                               
+opentelemetry-sdk 1.41.1 requires opentelemetry-api==1.41.1, but you have opentelemetry-api 1.46.1 which is incompatible.
+opentelemetry-semantic-conventions 0.62b1 requires opentelemetry-api==1.41.1, but you have opentelemetry-api 1.46.1 which is incompatible.
+Successfully installed APScheduler-3.11.3 aiobotocore-3.10.0 aiohttp-3.14.5 aioitertools-0.13.0 botocore-1.43.117 category-encoders-2.13.0 fsspec-2026.9.0 gcsfs-2026.12.0 google-api-core-2.46.1 google-auth-oauthlib-1.5.0 google-cloud-core-2.9.1 google-cloud-storage-3.18.1 google-cloud-storage-control-1.17.0 google-crc32c-1.9.1 google-resumable-media-2.11.0 googleapis-common-protos-1.76.0 grpc-google-iam-v1-0.14.6 grpcio-1.86.1 grpcio-status-1.86.1 kaleido-0.2.1 lightgbm-4.5.0 nannyml-0.13.1 oauthlib-4.0.1 opentelemetry-api-1.46.1 proto-plus-1.29.0 pyfiglet-0.8.post1 pyjwt-2.15.1 requests-oauthlib-2.0.0 s3fs-2026.9.0 segment-analytics-python-2.4.0 tzlocal-5.4.5 yarl-1.25.1
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> python.exe -m pip install --upgrade pip
+Requirement already satisfied: pip in C:\Users\Nenad Balaneskovic\.conda\envs\py312\Lib\site-packages (26.3)
+Collecting pip
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 4.0 MB/s  0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.3
+    Uninstalling pip-26.3:
+      Successfully uninstalled pip-26.3
+Successfully installed pip-26.3.1
+
+>>>>>>>>>>>>>>>>>>>>>>>
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml config
+services:
+  airflow-init:
+    command:
+    - bash
+    - -c
+    - "\n  airflow db migrate &&\n  airflow users create --username admin --password\
+      \ admin --firstname Local --lastname Admin --role Admin --email admin@example.com\
+      \ || true\n"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: nannyml>=0.13.0,<0.14.0 pandas>=2.0.0,<3.0.0 scikit-learn
+        scipy
+    image: apache/airflow:2.10.2-python3.12
+  airflow-scheduler:
+    command:
+    - scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: nannyml>=0.13.0,<0.14.0 pandas>=2.0.0,<3.0.0 scikit-learn
+        scipy
+    image: apache/airflow:2.10.2-python3.12
+    volumes:
+    - source: D:/NannyML_Tests/nannyml-poc
+      target: /opt/project
+      type: bind
+  airflow-webserver:
+    command:
+    - webserver
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: nannyml>=0.13.0,<0.14.0 pandas>=2.0.0,<3.0.0 scikit-learn
+        scipy
+    image: apache/airflow:2.10.2-python3.12
+    ports:
+    - 8080:8080
+    volumes:
+    - source: D:/NannyML_Tests/nannyml-poc
+      target: /opt/project
+      type: bind
+  postgres:
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_USER: airflow
+    healthcheck:
+      interval: 5s
+      retries: 5
+      test:
+      - CMD-SHELL
+      - pg_isready -U airflow
+      timeout: 5s
+    image: postgres:16-alpine
+	
+>>>>>>>>>>>>>>>>
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml up -d
+6cec51317f4691c1b405ac83d3a9d8081a56d647baf0734b10552282bbaa1f12
+a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635
+35a2a3a0e5497f0dca5833855d0100f1294c76d7ece47700775b62b18c622e90
+c007ec1ef90cbe1336993bdfadc43667c14789f9a043fd6f69f514e962421ce4
+54b3f3a976874515051490beb03b13f5a647d60fe935ec9668d185a1610512e0
+db2aec890a6fff377daa29bd6246ba25611515c8be8c85c5b96575e3b162ccc9
+59d3d31f74d589ba60dab55485533a1efe0b7c29169f37b5764aee1f76cb284d
+podman_postgres_1
+podman_airflow-init_1
+podman_airflow-scheduler_1
+podman_airflow-webserver_1
+
+>>>>>>>>>>>>>>>>
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml ps
+CONTAINER ID  IMAGE                                       COMMAND     CREATED        STATUS                  PORTS       NAMES
+c007ec1ef90c  docker.io/library/postgres:16-alpine        postgres    5 minutes ago  Up 5 minutes (healthy)  5432/tcp    podman_postgres_1
+54b3f3a97687  docker.io/apache/airflow:2.10.2-python3.12  bash -c
+  airflo...   5 minutes ago                               Exited (0) 2 minutes ago  8080/tcp       podman_airflow-init_1
+db2aec890a6f  docker.io/apache/airflow:2.10.2-python3.12  scheduler                 5 minutes ago  Up 2 minutes  8080/tcp                podman_airflow-scheduler_1
+59d3d31f74d5  docker.io/apache/airflow:2.10.2-python3.12  webserver                 5 minutes ago  Up 2 minutes  0.0.0.0:8080->8080/tcp  podman_airflow-webserver_1
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml logs --tail=60 airflow-webserver
+[airflow-webserver] | [2026-12-14T21:04:36.155+0000] {override.py:1951} INFO - Added Permission can read on Website to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.157+0000] {override.py:1951} INFO - Added Permission menu access on Browse to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.159+0000] {override.py:1951} INFO - Added Permission menu access on DAGs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.161+0000] {override.py:1951} INFO - Added Permission menu access on DAG Dependencies to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.163+0000] {override.py:1951} INFO - Added Permission menu access on DAG Runs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.165+0000] {override.py:1951} INFO - Added Permission menu access on Datasets to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.167+0000] {override.py:1951} INFO - Added Permission menu access on Cluster Activity to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.169+0000] {override.py:1951} INFO - Added Permission menu access on Documentation to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.171+0000] {override.py:1951} INFO - Added Permission menu access on Docs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.172+0000] {override.py:1951} INFO - Added Permission menu access on Jobs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.175+0000] {override.py:1951} INFO - Added Permission menu access on SLA Misses to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.177+0000] {override.py:1951} INFO - Added Permission menu access on Task Instances to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.179+0000] {override.py:1951} INFO - Added Permission can edit on DAGs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.181+0000] {override.py:1951} INFO - Added Permission can delete on DAGs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.182+0000] {override.py:1951} INFO - Added Permission can create on Task Instances to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.184+0000] {override.py:1951} INFO - Added Permission can edit on Task Instances to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.186+0000] {override.py:1951} INFO - Added Permission can delete on Task Instances to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.188+0000] {override.py:1951} INFO - Added Permission can create on DAG Runs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.190+0000] {override.py:1951} INFO - Added Permission can edit on DAG Runs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.192+0000] {override.py:1951} INFO - Added Permission can delete on DAG Runs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.197+0000] {override.py:1951} INFO - Added Permission can create on Datasets to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.199+0000] {override.py:1951} INFO - Added Permission can read on Configurations to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.201+0000] {override.py:1951} INFO - Added Permission menu access on Admin to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.203+0000] {override.py:1951} INFO - Added Permission menu access on Configurations to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.205+0000] {override.py:1951} INFO - Added Permission menu access on Connections to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.207+0000] {override.py:1951} INFO - Added Permission menu access on Pools to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.209+0000] {override.py:1951} INFO - Added Permission menu access on Plugins to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.211+0000] {override.py:1951} INFO - Added Permission menu access on Variables to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.213+0000] {override.py:1951} INFO - Added Permission menu access on Providers to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.215+0000] {override.py:1951} INFO - Added Permission menu access on XComs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.217+0000] {override.py:1951} INFO - Added Permission can create on Connections to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.218+0000] {override.py:1951} INFO - Added Permission can read on Connections to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.220+0000] {override.py:1951} INFO - Added Permission can edit on Connections to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.222+0000] {override.py:1951} INFO - Added Permission can delete on Connections to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.224+0000] {override.py:1951} INFO - Added Permission can create on Pools to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.226+0000] {override.py:1951} INFO - Added Permission can edit on Pools to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.228+0000] {override.py:1951} INFO - Added Permission can delete on Pools to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.230+0000] {override.py:1951} INFO - Added Permission can read on Plugins to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.232+0000] {override.py:1951} INFO - Added Permission can read on Providers to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.234+0000] {override.py:1951} INFO - Added Permission can create on Variables to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.236+0000] {override.py:1951} INFO - Added Permission can read on Variables to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.238+0000] {override.py:1951} INFO - Added Permission can edit on Variables to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.240+0000] {override.py:1951} INFO - Added Permission can delete on Variables to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.242+0000] {override.py:1951} INFO - Added Permission can delete on XComs to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.246+0000] {override.py:1900} INFO - Created Permission View: can delete on Datasets
+[airflow-webserver] | [2026-12-14T21:04:36.248+0000] {override.py:1951} INFO - Added Permission can delete on Datasets to role Op
+[airflow-webserver] | [2026-12-14T21:04:36.252+0000] {override.py:1951} INFO - Added Permission can read on DAGs to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.256+0000] {override.py:1951} INFO - Added Permission can read on DAG Dependencies to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.260+0000] {override.py:1951} INFO - Added Permission can read on DAG Code to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.264+0000] {override.py:1951} INFO - Added Permission can read on Datasets to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.267+0000] {override.py:1951} INFO - Added Permission can read on Cluster Activity to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.271+0000] {override.py:1951} INFO - Added Permission can read on ImportError to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.275+0000] {override.py:1951} INFO - Added Permission can read on DAG Warnings to role Admin
+[airflow-webserver] | [2026-12-14 21:04:36 +0000] [38] [INFO] Starting gunicorn 23.0.0
+[airflow-webserver] | [2026-12-14T21:04:36.279+0000] {override.py:1951} INFO - Added Permission can read on Task Logs to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.283+0000] {override.py:1951} INFO - Added Permission can read on Website to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.285+0000] {override.py:1951} INFO - Added Permission can edit on DAGs to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.287+0000] {override.py:1951} INFO - Added Permission can delete on DAGs to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.291+0000] {override.py:1951} INFO - Added Permission can create on Datasets to role Admin
+[airflow-webserver] | [2026-12-14T21:04:36.295+0000] {override.py:1951} INFO - Added Permission can delete on Datasets to role Admin
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml logs --tail=40 airflow-init
+[airflow-init] | Requirement already satisfied: cachetools<6.0,>=2.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (5.5.0)
+[airflow-init] | Requirement already satisfied: pyasn1-modules>=0.2.1 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (0.4.0)
+[airflow-init] | Requirement already satisfied: rsa<5,>=3.1.4 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (4.9)
+[airflow-init] | Requirement already satisfied: mdurl~=0.1 in /home/airflow/.local/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=12.5->nannyml<0.14.0,>=0.13.0) (0.1.2)
+[airflow-init] | Requirement already satisfied: cryptography>=3.4.0 in /home/airflow/.local/lib/python3.12/site-packages (from pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0) (42.0.8)    
+[airflow-init] | Requirement already satisfied: charset-normalizer<4,>=2 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (3.3.2)
+[airflow-init] | Requirement already satisfied: idna<4,>=2.5 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (3.10)
+[airflow-init] | Requirement already satisfied: urllib3<3,>=1.21.1 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.2.2)
+[airflow-init] | Requirement already satisfied: certifi>=2017.4.17 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2024.8.30)
+[airflow-init] | Requirement already satisfied: nvidia-nccl-cu12 in /home/airflow/.local/lib/python3.12/site-packages (from xgboost<3.0.0,>=0.90->FLAML[automl]<3.0.0,>=2.3.3->nannyml<0.14.0,>=0.13.0) (2.32.7)
+[airflow-init] | Requirement already satisfied: requests-oauthlib>=0.7.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth-oauthlib->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.3.1)
+[airflow-init] | Requirement already satisfied: google-api-core<3.0.0dev,>=2.15.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.19.2)
+[airflow-init] | Requirement already satisfied: google-cloud-core<3.0dev,>=2.3.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.4.1)
+[airflow-init] | Requirement already satisfied: google-resumable-media>=2.7.2 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.7.2)
+[airflow-init] | Requirement already satisfied: google-crc32c<2.0dev,>=1.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.6.0)
+[airflow-init] | Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in /home/airflow/.local/lib/python3.12/site-packages (from botocore<1.35.17,>=1.35.16->aiobotocore<3.0.0,>=2.5.4->s3fs>=2022.8->nannyml<0.14.0,>=0.13.0) (0.10.0)
+[airflow-init] | Requirement already satisfied: cffi>=1.12 in /home/airflow/.local/lib/python3.12/site-packages (from cryptography>=3.4.0->pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0) (1.17.1)
+[airflow-init] | Requirement already satisfied: googleapis-common-protos<2.0.dev0,>=1.56.2 in /home/airflow/.local/lib/python3.12/site-packages (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.65.0)
+[airflow-init] | Requirement already satisfied: protobuf!=3.20.0,!=3.20.1,!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<6.0.0.dev0,>=3.19.5 in /home/airflow/.local/lib/python3.12/site-packages (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (4.25.4)
+[airflow-init] | Requirement already satisfied: proto-plus<2.0.0dev,>=1.22.3 in /home/airflow/.local/lib/python3.12/site-packages (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.24.0)
+[airflow-init] | Requirement already satisfied: pyasn1<0.7.0,>=0.4.6 in /home/airflow/.local/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (0.6.1)     
+[airflow-init] | Requirement already satisfied: oauthlib>=3.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from requests-oauthlib>=0.7.0->google-auth-oauthlib->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (3.2.2)   
+[airflow-init] | Requirement already satisfied: pycparser in /home/airflow/.local/lib/python3.12/site-packages (from cffi>=1.12->cryptography>=3.4.0->pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0) (2.22)
+[airflow-init] | DB: postgresql+psycopg2://airflow:***@postgres/airflow
+[airflow-init] | Performing upgrade to the metadata database postgresql+psycopg2://airflow:***@postgres/airflow
+[airflow-init] | [2026-12-14T21:01:55.068+0000] {migration.py:215} INFO - Context impl PostgresqlImpl.
+[airflow-init] | [2026-12-14T21:01:55.069+0000] {migration.py:218} INFO - Will assume transactional DDL.
+[airflow-init] | [2026-12-14T21:01:55.072+0000] {migration.py:215} INFO - Context impl PostgresqlImpl.
+[airflow-init] | [2026-12-14T21:01:55.072+0000] {migration.py:218} INFO - Will assume transactional DDL.
+[airflow-init] | [2026-12-14T21:01:55.073+0000] {db.py:1674} INFO - Creating tables
+[airflow-init] |
+[airflow-init] | [notice] A new release of pip is available: 24.2 -> 26.3.1
+[airflow-init] | [notice] To update, run: pip install --upgrade pip
+[airflow-init] | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+[airflow-init] | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+[airflow-init] | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+[airflow-init] | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+[airflow-init] | /home/airflow/.local/lib/python3.12/site-packages/flask_limiter/extension.py:333 UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+[airflow-init] | Database migrating done!
+[airflow-init] | admin already exist in the db
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml port airflow-webserver 8080
+8080
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman machine list
+NAME                    VM TYPE     CREATED       LAST UP            CPUS        MEMORY      DISK SIZE
+podman-machine-default  wsl         3 months ago  Currently running  8           2GiB        100GiB
+
+>>>>>>>>>>>>>>>>>>>>>>>
+
+TROUBLESHOOTING-LOGS (AIRFLOW):
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml logs --tail=80 airflow-scheduler
+[airflow-scheduler] | Downloading scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.2 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 11.6 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading apscheduler-3.11.3-py3-none-any.whl (66 kB)
+[airflow-scheduler] | Downloading category_encoders-2.13.0-py3-none-any.whl (118 kB)
+[airflow-scheduler] | Downloading flaml-2.8.0-py3-none-any.whl (357 kB)
+[airflow-scheduler] | Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+[airflow-scheduler] | Downloading kaleido-0.2.1-py2.py3-none-manylinux1_x86_64.whl (79.9 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.9/79.9 MB 11.2 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading lightgbm-4.5.0-py3-none-manylinux_2_28_x86_64.whl (3.6 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 9.9 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 11.4 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+[airflow-scheduler] | Downloading plotly-5.24.1-py3-none-any.whl (19.1 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.1/19.1 MB 11.7 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading pyfiglet-0.8.post1-py2.py3-none-any.whl (865 kB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 865.8/865.8 kB 6.9 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading s3fs-2024.9.0-py3-none-any.whl (29 kB)
+[airflow-scheduler] | Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+[airflow-scheduler] | Downloading segment_analytics_python-2.4.0-py3-none-any.whl (39 kB)
+[airflow-scheduler] | Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+[airflow-scheduler] | Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+[airflow-scheduler] | Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (362 kB)
+[airflow-scheduler] | Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+[airflow-scheduler] | Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 10.3 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 11.0 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 11.5 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+[airflow-scheduler] | Downloading tzlocal-5.4.5-py3-none-any.whl (18 kB)
+[airflow-scheduler] | Downloading xgboost-2.1.4-py3-none-manylinux_2_28_x86_64.whl (223.6 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.6/223.6 MB 9.9 MB/s eta 0:00:00
+[airflow-scheduler] | Downloading nvidia_nccl_cu12-2.32.7-py3-none-manylinux_2_27_x86_64.whl (336.6 MB)
+[airflow-scheduler] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 336.6/336.6 MB 6.4 MB/s eta 0:00:00
+[airflow-scheduler] | Installing collected packages: pyfiglet, kaleido, tzlocal, threadpoolctl, scipy, pyjwt, plotly, pillow, nvidia-nccl-cu12, narwhals, kiwisolver, fonttools, FLAML, cycler, contourpy, cloudpickle, xgboost, matplotlib, lightgbm, joblib, APScheduler, seaborn, scikit-learn, segment-analytics-python, s3fs, category-encoders, nannyml
+[airflow-scheduler] |   Attempting uninstall: pyjwt
+[airflow-scheduler] | 
+[airflow-scheduler] | [notice] A new release of pip is available: 24.2 -> 26.3.1
+[airflow-scheduler] | [notice] To update, run: pip install --upgrade pip
+[airflow-scheduler] | [2026-12-14 21:03:59 +0000] [54] [INFO] Starting gunicorn 23.0.0
+[airflow-scheduler] | [2026-12-14 21:03:59 +0000] [54] [INFO] Listening at: http://[::]:8793 (54)
+[airflow-scheduler] | [2026-12-14 21:03:59 +0000] [54] [INFO] Using worker: sync
+[airflow-scheduler] | [2026-12-14 21:03:59 +0000] [55] [INFO] Booting worker with pid: 55
+[airflow-scheduler] | [2026-12-14 21:03:59 +0000] [100] [INFO] Booting worker with pid: 100
+[airflow-scheduler] | /home/airflow/.local/lib/python3.12/site-packages/airflow/executors/local_executor.py:117 DeprecationWarning: This process (pid=64) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[airflow-scheduler] |     Found existing installation: PyJWT 2.9.0
+[airflow-scheduler] |     Uninstalling PyJWT-2.9.0:
+[airflow-scheduler] |       Successfully uninstalled PyJWT-2.9.0
+[airflow-scheduler] | Successfully installed APScheduler-3.11.3 FLAML-2.8.0 category-encoders-2.13.0 cloudpickle-3.1.3 contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 joblib-1.6.0 kaleido-0.2.1 kiwisolver-1.5.1 lightgbm-4.5.0 matplotlib-3.11.2 nannyml-0.13.1 narwhals-2.31.0 nvidia-nccl-cu12-2.32.7 pillow-13.0.0 plotly-5.24.1 pyfiglet-0.8.post1 pyjwt-2.15.1 s3fs-2024.9.0 scikit-learn-1.10.0 scipy-1.17.1 seaborn-0.13.2 segment-analytics-python-2.4.0 threadpoolctl-3.8.0 tzlocal-5.4.5 xgboost-2.1.4
+[airflow-scheduler] |   ____________       _____________
+[airflow-scheduler] |  ____    |__( )_________  __/__  /________      __
+[airflow-scheduler] | ____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+[airflow-scheduler] | ___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+[airflow-scheduler] |  _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+[airflow-scheduler] | [2026-12-14T21:03:58.895+0000] {_client.py:1026} INFO - HTTP Request: GET https://apacheairflow.gateway.scarf.sh/scheduler?version=2.10.2&python_version=3.12&platform=Linux&arch=x86_64&database=postgresql&db_version=16.16&executor=LocalExecutor "HTTP/1.1 200 OK"
+[airflow-scheduler] | [2026-12-14T21:03:59.503+0000] {executor_loader.py:254} INFO - Loaded executor: LocalExecutor
+[airflow-scheduler] | [2026-12-14T21:03:59.598+0000] {scheduler_job_runner.py:935} INFO - Starting the scheduler
+[airflow-scheduler] | [2026-12-14T21:03:59.599+0000] {scheduler_job_runner.py:942} INFO - Processing each file at most -1 times
+[airflow-scheduler] | [2026-12-14T21:03:59.827+0000] {manager.py:174} INFO - Launched DagFileProcessorManager with pid: 193
+[airflow-scheduler] | [2026-12-14T21:03:59.829+0000] {scheduler_job_runner.py:1847} INFO - Adopting or resetting orphaned tasks for active dag runs
+[airflow-scheduler] | [2026-12-14T21:03:59.835+0000] {settings.py:63} INFO - Configured default timezone UTC
+[airflow-scheduler] | [2026-12-14T21:08:59.892+0000] {scheduler_job_runner.py:1847} INFO - Adopting or resetting orphaned tasks for active dag runs
+[airflow-scheduler] | [2026-12-14T21:13:59.921+0000] {scheduler_job_runner.py:1847} INFO - Adopting or resetting orphaned tasks for active dag runs
+[airflow-scheduler] | [2026-12-14T21:14:37.919+0000] {scheduler_job_runner.py:423} INFO - 1 tasks up for execution:
+[airflow-scheduler] |   <TaskInstance: nannyml_drift_and_perf_poc.run_nannyml_drift_and_dle_report manual__2026-12-14T21:14:37.677956+00:00 [scheduled]>
+[airflow-scheduler] | [2026-12-14T21:14:37.919+0000] {scheduler_job_runner.py:495} INFO - DAG nannyml_drift_and_perf_poc has 0/16 running and queued tasks
+[airflow-scheduler] | [2026-12-14T21:14:37.919+0000] {scheduler_job_runner.py:634} INFO - Setting the following tasks to queued state:
+[airflow-scheduler] |   <TaskInstance: nannyml_drift_and_perf_poc.run_nannyml_drift_and_dle_report manual__2026-12-14T21:14:37.677956+00:00 [scheduled]>
+[airflow-scheduler] | [2026-12-14T21:14:37.921+0000] {scheduler_job_runner.py:736} INFO - Trying to enqueue tasks: [<TaskInstance: nannyml_drift_and_perf_poc.run_nannyml_drift_and_dle_report manual__2026-12-14T21:14:37.677956+00:00 [scheduled]>] for executor: LocalExecutor(parallelism=32)
+[airflow-scheduler] | [2026-12-14T21:14:37.922+0000] {scheduler_job_runner.py:680} INFO - Sending TaskInstanceKey(dag_id='nannyml_drift_and_perf_poc', task_id='run_nannyml_drift_and_dle_report', run_id='manual__2026-12-14T21:14:37.677956+00:00', try_number=1, map_index=-1) to LocalExecutor with priority 1 and queue default
+[airflow-scheduler] | [2026-12-14T21:14:37.922+0000] {base_executor.py:168} INFO - Adding to queue: ['airflow', 'tasks', 'run', 'nannyml_drift_and_perf_poc', 'run_nannyml_drift_and_dle_report', 'manual__2026-12-14T21:14:37.677956+00:00', '--local', '--subdir', 'DAGS_FOLDER/nannyml_dag.py']
+[airflow-scheduler] | [2026-12-14T21:14:37.924+0000] {local_executor.py:93} INFO - QueuedLocalWorker running ['airflow', 'tasks', 'run', 'nannyml_drift_and_perf_poc', 'run_nannyml_drift_and_dle_report', 'manual__2026-12-14T21:14:37.677956+00:00', '--local', '--subdir', 'DAGS_FOLDER/nannyml_dag.py']
+[airflow-scheduler] | [2026-12-14T21:14:37.970+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/project/dags/nannyml_dag.py
+[airflow-scheduler] | [2026-12-14T21:14:38.045+0000] {task_command.py:467} INFO - Running <TaskInstance: nannyml_drift_and_perf_poc.run_nannyml_drift_and_dle_report manual__2026-12-14T21:14:37.677956+00:00 [queued]> on host db2aec890a6f
+[airflow-scheduler] | [2026-12-14T21:14:41.718+0000] {dagrun.py:823} ERROR - Marking run <DagRun nannyml_drift_and_perf_poc @ 2026-12-14 21:14:37.677956+00:00: manual__2026-12-14T21:14:37.677956+00:00, state:running, queued_at: 2026-12-14 21:14:37.694053+00:00. externally triggered: True> failed
+[airflow-scheduler] | [2026-12-14T21:14:41.718+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=nannyml_drift_and_perf_poc, execution_date=2026-12-14 21:14:37.677956+00:00, run_id=manual__2026-12-14T21:14:37.677956+00:00, run_start_date=2026-12-14 21:14:37.885804+00:00, run_end_date=2026-12-14 21:14:41.718679+00:00, run_duration=3.832875, state=failed, external_trigger=True, run_type=manual, data_interval_start=2026-12-14 21:14:37.677956+00:00, data_interval_end=2026-12-14 21:14:37.677956+00:00, dag_hash=056c2c5e96aeca3430d478d0977d2fde
+[airflow-scheduler] | [2026-12-14T21:14:41.755+0000] {scheduler_job_runner.py:764} INFO - Received executor event with state success for task instance TaskInstanceKey(dag_id='nannyml_drift_and_perf_poc', task_id='run_nannyml_drift_and_dle_report', run_id='manual__2026-12-14T21:14:37.677956+00:00', try_number=1, map_index=-1)
+[airflow-scheduler] | [2026-12-14T21:14:41.760+0000] {scheduler_job_runner.py:801} INFO - TaskInstance Finished: dag_id=nannyml_drift_and_perf_poc, task_id=run_nannyml_drift_and_dle_report, run_id=manual__2026-12-14T21:14:37.677956+00:00, map_index=-1, run_start_date=2026-12-14 21:14:38.146758+00:00, run_end_date=2026-12-14 21:14:41.047774+00:00, run_duration=2.901016, state=failed, executor=LocalExecutor(parallelism=32), executor_state=success, try_number=1, max_tries=0, job_id=2, pool=default_pool, queue=default, priority_weight=1, operator=PythonOperator, queued_dttm=2026-12-14 21:14:37.920625+00:00, queued_by_job_id=1, pid=308
+
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml exec airflow-scheduler bash -c "find /opt/airflow/logs/dag_id=nannyml_drift_and_perf_poc/run_id=manual__2026-12-14T21:14:37.677956+00:00 -type f -exec tail -n 80 {} +"
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/project/dags/nannyml_dag.py", line 17, in _execute_nannyml_job
+    from nannyml_job import run_nannyml_job
+  File "/opt/project/nannyml_job.py", line 7, in <module>
+    import nannyml as nml
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/__init__.py", line 44, in <module>
+    from .data_quality import MissingValuesCalculator, NumericalRangeCalculator, UnseenValuesCalculator
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/data_quality/__init__.py", line 8, in <module>
+    from .missing import MissingValuesCalculator
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/data_quality/missing/__init__.py", line 8, in <module>
+    from .calculator import MissingValuesCalculator
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/data_quality/missing/calculator.py", line 14, in <module>
+    from nannyml.base import AbstractCalculator, _list_missing
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/base.py", line 17, in <module>
+    from nannyml._typing import Key, Metric, Result, Self
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/_typing.py", line 30, in <module>
+    from nannyml.plots import Figure
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/plots/__init__.py", line 12, in <module>
+    from nannyml.plots.components.figure import Figure  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/plots/components/__init__.py", line 7, in <module>
+    from .joy_plot import calculate_chunk_distributions
+  File "/home/airflow/.local/lib/python3.12/site-packages/nannyml/plots/components/joy_plot.py", line 12, in <module>
+    from statsmodels import api as sm
+ModuleNotFoundError: No module named 'statsmodels'
+[2026-12-14T21:14:41.124+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-14T21:14:41.145+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-14T21:14:41.147+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml exec airflow-scheduler python -c "import sys; print(sys.executable); import statsmodels; print(statsmodels.__file__)"
+/home/airflow/.local/bin/python
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'statsmodels' 
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml ps
+CONTAINER ID  IMAGE                                       COMMAND     CREATED         STATUS                   PORTS       NAMES
+09a31b953b74  docker.io/library/postgres:16-alpine        postgres    20 minutes ago  Up 20 minutes (healthy)  5432/tcp    podman_postgres_1
+3c55177b98b9  docker.io/apache/airflow:2.10.2-python3.12  bash -c
+  airflo...   20 minutes ago                              Exited (0) 3 minutes ago  8080/tcp        podman_airflow-init_1
+172162f2f62c  docker.io/apache/airflow:2.10.2-python3.12  scheduler                 20 minutes ago  Up 3 minutes  8080/tcp                podman_airflow-scheduler_1
+af4b15c18cf2  docker.io/apache/airflow:2.10.2-python3.12  webserver                 20 minutes ago  Up 3 minutes  0.0.0.0:8080->8080/tcp  podman_airflow-webserver_1
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> Invoke-WebRequest -Uri "http://localhost:8080/health" -UseBasicParsing
+Invoke-WebRequest : Die zugrunde liegende Verbindung wurde geschlossen: Unbekannter Fehler beim Empfangen..
+In Zeile:1 Zeichen:1
++ Invoke-WebRequest -Uri "http://localhost:8080/health" -UseBasicParsin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+	
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml restart airflow-webserver
+Error: some dependencies of container af4b15c18cf289fc30678cad36646328fb9fcf7390e64a2487a97159ad9a1fbf are not started: 3c55177b98b9b71c5243fd940ed8c93aaa81dec6d804490e2bb634353b50eb3e: container state improper
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml logs --tail=60 airflow-webserver
+[airflow-webserver] | Requirement already satisfied: idna<4,>=2.5 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (3.10)
+[airflow-webserver] | Requirement already satisfied: urllib3<3,>=1.21.1 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.2.2)
+[airflow-webserver] | Requirement already satisfied: certifi>=2017.4.17 in /home/airflow/.local/lib/python3.12/site-packages (from requests->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2024.8.30)
+[airflow-webserver] | Collecting nvidia-nccl-cu12 (from xgboost<3.0.0,>=0.90->FLAML[automl]<3.0.0,>=2.3.3->nannyml<0.14.0,>=0.13.0)
+[airflow-webserver] |   Downloading nvidia_nccl_cu12-2.32.7-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+[airflow-webserver] | Requirement already satisfied: requests-oauthlib>=0.7.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-auth-oauthlib->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.3.1)
+[airflow-webserver] | Requirement already satisfied: google-api-core<3.0.0dev,>=2.15.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.19.2)     
+[airflow-webserver] | Requirement already satisfied: google-cloud-core<3.0dev,>=2.3.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.4.1)       
+[airflow-webserver] | Requirement already satisfied: google-resumable-media>=2.7.2 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (2.7.2)
+[airflow-webserver] | Requirement already satisfied: google-crc32c<2.0dev,>=1.0 in /home/airflow/.local/lib/python3.12/site-packages (from google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.6.0)
+[airflow-webserver] | Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in /home/airflow/.local/lib/python3.12/site-packages (from botocore<1.35.17,>=1.35.16->aiobotocore<4.0.0,>=2.5.4->s3fs>=2022.8->nannyml<0.14.0,>=0.13.0) (0.10.0)
+[airflow-webserver] | Requirement already satisfied: cffi>=1.12 in /home/airflow/.local/lib/python3.12/site-packages (from cryptography>=3.4.0->pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0) (1.17.1)
+[airflow-webserver] | Requirement already satisfied: googleapis-common-protos<2.0.dev0,>=1.56.2 in /home/airflow/.local/lib/python3.12/site-packages (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.65.0)
+[airflow-webserver] | Requirement already satisfied: protobuf!=3.20.0,!=3.20.1,!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<6.0.0.dev0,>=3.19.5 in /home/airflow/.local/lib/python3.12/site-packages (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (4.25.4)
+[airflow-webserver] | Requirement already satisfied: proto-plus<2.0.0dev,>=1.22.3 in /home/airflow/.local/lib/python3.12/site-packages (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (1.24.0)
+[airflow-webserver] | Requirement already satisfied: pyasn1<0.7.0,>=0.4.6 in /home/airflow/.local/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth>=1.2->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (0.6.1)
+[airflow-webserver] | Requirement already satisfied: oauthlib>=3.0.0 in /home/airflow/.local/lib/python3.12/site-packages (from requests-oauthlib>=0.7.0->google-auth-oauthlib->gcsfs>=2022.5->nannyml<0.14.0,>=0.13.0) (3.2.2)
+[airflow-webserver] | Requirement already satisfied: pycparser in /home/airflow/.local/lib/python3.12/site-packages (from cffi>=1.12->cryptography>=3.4.0->pyjwt[crypto]~=2.12->segment-analytics-python<3.0,>=2.3->nannyml<0.14.0,>=0.13.0) (2.22)
+[airflow-webserver] | Downloading nannyml-0.13.1-py3-none-any.whl (23.0 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.0/23.0 MB 384.9 kB/s eta 0:00:00
+[airflow-webserver] | Downloading statsmodels-0.15.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 1.2 MB/s eta 0:00:00
+[airflow-webserver] | Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 1.2 MB/s eta 0:00:00
+[airflow-webserver] | Downloading scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.2 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 1.2 MB/s eta 0:00:00
+[airflow-webserver] | Downloading apscheduler-3.11.3-py3-none-any.whl (66 kB)
+[airflow-webserver] | Downloading category_encoders-2.13.0-py3-none-any.whl (118 kB)
+[airflow-webserver] | Downloading flaml-2.8.0-py3-none-any.whl (357 kB)
+[airflow-webserver] | Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+[airflow-webserver] | Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+[airflow-webserver] | Downloading kaleido-0.2.1-py2.py3-none-manylinux1_x86_64.whl (79.9 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.9/79.9 MB 1.1 MB/s eta 0:00:00
+[airflow-webserver] | Downloading lightgbm-4.5.0-py3-none-manylinux_2_28_x86_64.whl (3.6 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 1.4 MB/s eta 0:00:00
+[airflow-webserver] | Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 1.2 MB/s eta 0:00:00
+[airflow-webserver] | Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+[airflow-webserver] | Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+[airflow-webserver] | Downloading plotly-5.24.1-py3-none-any.whl (19.1 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.1/19.1 MB 1.5 MB/s eta 0:00:00
+[airflow-webserver] | Downloading pyfiglet-0.8.post1-py2.py3-none-any.whl (865 kB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 865.8/865.8 kB 1.9 MB/s eta 0:00:00
+[airflow-webserver] | Downloading s3fs-2024.9.0-py3-none-any.whl (29 kB)
+[airflow-webserver] | Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+[airflow-webserver] | Downloading segment_analytics_python-2.4.0-py3-none-any.whl (39 kB)
+[airflow-webserver] | Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+[airflow-webserver] | Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+[airflow-webserver] | Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (362 kB)
+[airflow-webserver] | Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+[airflow-webserver] | Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 1.4 MB/s eta 0:00:00
+[airflow-webserver] | Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+[airflow-webserver] | Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 1.4 MB/s eta 0:00:00
+[airflow-webserver] | Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+[airflow-webserver] |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 1.5 MB/s eta 0:00:00
+[airflow-webserver] | Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+[airflow-webserver] | Downloading tzlocal-5.4.5-py3-none-any.whl (18 kB)
+[airflow-webserver] | Downloading xgboost-2.1.4-py3-none-manylinux_2_28_x86_64.whl (223.6 MB)
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> 
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> Invoke-WebRequest -Uri "http://localhost:8080/health" -UseBasicParsing
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"dag_processor": {"latest_dag_processor_heartbeat": null, "status": null}, "metadatabase": {"status": "healthy"}, "scheduler": {"latest_scheduler_heartbeat": "2026-12-14T22:04:36.522642+00:00",       
+                    "stat...
+RawContent        : HTTP/1.1 200 OK
+                    Connection: close
+                    X-Robots-Tag: noindex, nofollow
+                    Content-Length: 283
+                    Cache-Control: no-store
+                    Content-Type: application/json
+                    Date: Mon, 14 Dec 2026 22:04:41 GMT
+                    Server: gunicorn...
+Forms             :
+Headers           : {[Connection, close], [X-Robots-Tag, noindex, nofollow], [Content-Length, 283], [Cache-Control, no-store]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        :
+RawContentLength  : 283
+
+
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman-compose -f .\podman\compose.yaml down
+podman_airflow-init_1
+podman_postgres_1
+podman_airflow-scheduler_1
+podman_airflow-webserver_1
+podman_airflow-webserver_1
+podman_airflow-scheduler_1
+podman_airflow-init_1
+podman_postgres_1
+22ae2d2c303f21907893682c05815ce9b60d5295587f7be1e54edee4c3a3b338
+podman_default
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> podman machine stop
+Stopping user-mode networking...
+Machine "podman-machine-default" stopped successfully
+(py312) (py312) PS D:\NannyML_Tests\nannyml-poc> 
