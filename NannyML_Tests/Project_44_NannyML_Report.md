@@ -1024,4 +1024,4 @@ Verified against live Airflow UI telemetry (`SchedulerJob`, `LocalTaskJob`, `Eve
 
 2. 
    * [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/17f8267563f660d7e02b062b5717742027579b11/NannyML_Tests/NannyML_Tests.ipynb)
-   * [![NannyML_Tests_Report | English](https://img.shields.io/badge/NannyML_Drift_and_DLE_Report-English-yellowblue?logoColor=blue&labelColor=red)](#)
+   * [![NannyML_Tests_Report | English](https://img.shields.io/badge/NannyML_Drift_and_DLE_Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/3c608f608054ae86e781951d123926fdfda4a3f6/NannyML_Tests/Project_44_NannyML_Report.pdf)
