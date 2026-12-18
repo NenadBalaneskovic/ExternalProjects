@@ -1023,5 +1023,5 @@ Verified against live Airflow UI telemetry (`SchedulerJob`, `LocalTaskJob`, `Eve
    III. **Pace, R. K., & Barry, R. (1997):** *Sparse Spatial Autoregressions*, Statistics & Probability Letters, 33(3), 291–297 (`sklearn.datasets.fetch_california_housing`).
 
 2. 
-   * `[![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](#)`
-   * `[![NannyML_Tests_Report | English](https://img.shields.io/badge/NannyML_Drift_and_DLE_Report-English-yellowblue?logoColor=blue&labelColor=red)](#)`
+   * [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/17f8267563f660d7e02b062b5717742027579b11/NannyML_Tests/NannyML_Tests.ipynb)
+   * [![NannyML_Tests_Report | English](https://img.shields.io/badge/NannyML_Drift_and_DLE_Report-English-yellowblue?logoColor=blue&labelColor=red)](#)
