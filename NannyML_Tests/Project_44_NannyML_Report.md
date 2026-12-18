@@ -178,21 +178,22 @@ To capture joint structural drift across all $d = 8$ numerical features simultan
 
 1. **Standardization:** Each feature vector $\mathbf{x}_i \in \mathbb{R}^d$ is centered and scaled using reference means $\boldsymbol{\mu}_R$ and standard deviations $\boldsymbol{\sigma}_R$:
 
-   $$
-   \tilde{\mathbf{x}}_i = \operatorname{diag}(\boldsymbol{\sigma}_R)^{-1} (\mathbf{x}_i - \boldsymbol{\mu}_R)
-   $$
+```math
+\mathbf{z}_i = \mathrm{diag}(\sigma_R)^{-1}(\mathbf{x}_i - \mu_R)
+```
 
-2. **Subspace Projection & Reconstruction:** Let $\mathbf{W}_r \in \mathbb{R}^{d \times r}$ denote the orthonormal matrix of the top $r < d$ eigenvectors of the reference correlation matrix $\boldsymbol{\Sigma}_R = \frac{1}{n_{\text{ref}}} \tilde{\mathbf{X}}_R^\top \tilde{\mathbf{X}}_R$ (selected to retain a target variance ratio, e.g., 65%–80%). Projecting $\tilde{\mathbf{x}}_i$ onto the principal subspace and mapping back to $\mathbb{R}^d$ yields the low-rank reconstruction:
+2. **Subspace Projection & Reconstruction:** Let $`\mathbf{W}_r \in \mathbb{R}^{d \times r}`$ denote the orthonormal matrix of the top $`r \lt d`$ eigenvectors of the reference correlation matrix $`\Sigma_R = \frac{1}{n_{\mathrm{ref}}} \mathbf{Z}_R^\top \mathbf{Z}_R`$
+ (selected to retain a target variance ratio, e.g., 65%–80%). Projecting $\tilde{\mathbf{x}}_i$ onto the principal subspace and mapping back to $\mathbb{R}^d$ yields the low-rank reconstruction:
 
-   $$
-   \hat{\mathbf{x}}_i = \tilde{\mathbf{x}}_i \mathbf{W}_r \mathbf{W}_r^\top
-   $$
+```math
+\hat{z}_i = \mathbf{z}_i \mathbf{W}_r \mathbf{W}_r^\top
+```
 
 3. **Chunk-Level Euclidean Reconstruction Error:** The residual vector $\mathbf{e}_i = \tilde{\mathbf{x}}_i - \hat{\mathbf{x}}_i = \tilde{\mathbf{x}}_i (\mathbf{I}_d - \mathbf{W}_r \mathbf{W}_r^\top)$ lies strictly in the orthogonal complement (minor-component subspace) of the reference data manifold. Averaging its Euclidean norm across chunk $C_t$ gives:
 
-   $$
-   E_{\text{rec}}(C_t) = \frac{1}{|C_t|} \sum_{\mathbf{x}_i \in C_t} \left\| \tilde{\mathbf{x}}_i - \hat{\mathbf{x}}_i \right\|_2
-   $$
+```math
+E_{\mathrm{rec}}(C_t) = \frac{1}{\lvert C_t \rvert} \sum_{\mathbf{x}_i \in C_t} \left\lVert \mathbf{z}_i - \hat{z}_i \right\rVert_2
+```
 
 #### Statistical Implications in Project 44
 
