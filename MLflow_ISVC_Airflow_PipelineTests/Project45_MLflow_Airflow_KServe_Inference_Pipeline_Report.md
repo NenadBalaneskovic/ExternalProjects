@@ -845,4 +845,4 @@ The project delivers a complete, executable MLOps loop on a laptop: an Airflow D
 
 2. 
    * [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/5770f836d672d21dd430df0c04e72a20518bd54c/MLflow_ISVC_Airflow_PipelineTests/MLflow_KServerSimulation_ENG.ipynb)
-   * [![MLflow_Airflow_ISVC_Tests_Report | English](https://img.shields.io/badge/MLflow_Airflow_ISVC_Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/3c608f608054ae86e781951d123926fdfda4a3f6/NannyML_Tests/Project_44_NannyML_Report.pdf)
+   * [![MLflow_Airflow_ISVC_Tests_Report | English](https://img.shields.io/badge/MLflow_Airflow_ISVC_Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/d5dcb20411a98e4fa4b055157351d916654d4756/MLflow_ISVC_Airflow_PipelineTests/Project45_MLflow_Airflow_KServe_Inference_Pipeline_Report.pdf)
