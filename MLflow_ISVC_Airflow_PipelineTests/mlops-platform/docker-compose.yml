@@ -1,0 +1,60 @@
+# Airflow + MLflow + FastAPI-Modellserver -- lauffaehig mit podman-compose auf Fedora
+services:
+
+  mlflow:
+    build: ./mlflow_server
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    restart: unless-stopped
+
+  model-server:
+    build: ./model_server
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_NAME: IrisModel
+      MODEL_ALIAS: production
+    ports:
+      - "9000:9000"
+    depends_on:
+      - mlflow
+    restart: unless-stopped
+
+  airflow:
+    build: ./airflow
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_SERVER_URL: http://model-server:9000
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/db/airflow.db
+      AIRFLOW__WEBSERVER__SECRET_KEY: lokaler-dev-key-bitte-aendern
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      _AIRFLOW_ADMIN_USER: admin
+      _AIRFLOW_ADMIN_PASSWORD: admin
+    volumes:
+      - ./dags:/opt/airflow/dags:ro,Z
+      - ./scripts:/opt/airflow/scripts:ro,Z
+      - airflow_db:/opt/airflow/db
+      - airflow_logs:/opt/airflow/logs
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mlflow
+      - model-server
+    command:
+      - bash
+      - -c
+      - |
+        airflow db migrate &&
+        (airflow users create --username "$$_AIRFLOW_ADMIN_USER" --password "$$_AIRFLOW_ADMIN_PASSWORD" \
+           --firstname Admin --lastname User --role Admin --email admin@example.com || true) &&
+        airflow scheduler &
+        exec airflow webserver --port 8080
+    restart: unless-stopped
+
+volumes:
+  mlflow_data:
+  airflow_db:
+  airflow_logs:

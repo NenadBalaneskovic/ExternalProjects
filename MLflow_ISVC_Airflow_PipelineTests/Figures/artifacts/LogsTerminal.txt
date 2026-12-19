@@ -1,0 +1,1945 @@
+nenadbalaneskovic@fedora:~/Schreibtisch$ ls
+AI_Router_Shield     jupyterlab-venv.sh  Netbird_Logs_NenadBalaneskovic.odt
+DockerfileBookTests  mlops-platform      Wiederherstellungsschlüssel_xPlatformChat.txt
+GreekPanorama.jpg    mlops-platform.zip
+HPCQC_70             mlops-venv.sh
+nenadbalaneskovic@fedora:~/Schreibtisch$ sudo dnf install -y podman podman-compose
+[sudo] Passwort für nenadbalaneskovic: 
+Paketquellen aktualisieren und laden:
+ Fedora 45 - x86_64 - Updates                                                   100% | 883.2 KiB/s |  18.5 KiB |  00m00s
+Paketquellen geladen.
+Das Paket „podman-5:6.2.1-1.fc45.x86_64“ ist bereits installiert.
+Das Paket „podman-compose-1.6.0-2.fc45.noarch“ ist bereits installiert.
+
+Nichts zu tun.
+nenadbalaneskovic@fedora:~/Schreibtisch$ unzip mlops-platform.zip && cd mlops-platform
+Archive:  mlops-platform.zip
+   creating: mlops-platform/
+ extracting: mlops-platform/.gitignore  
+  inflating: mlops-platform/Makefile  
+  inflating: mlops-platform/README.md  
+   creating: mlops-platform/airflow/
+  inflating: mlops-platform/airflow/Dockerfile  
+   creating: mlops-platform/dags/
+  inflating: mlops-platform/dags/iris_mlops_dag.py  
+  inflating: mlops-platform/docker-compose.yml  
+   creating: mlops-platform/mlflow_server/
+  inflating: mlops-platform/mlflow_server/Dockerfile  
+   creating: mlops-platform/model_server/
+  inflating: mlops-platform/model_server/Dockerfile  
+  inflating: mlops-platform/model_server/model_server.py  
+   creating: mlops-platform/scripts/
+  inflating: mlops-platform/scripts/common.py  
+  inflating: mlops-platform/scripts/promote_model.py  
+  inflating: mlops-platform/scripts/register_model.py  
+  inflating: mlops-platform/scripts/reload_server.py  
+  inflating: mlops-platform/scripts/train_model.py  
+  inflating: mlops-platform/smoke_test.sh  
+nenadbalaneskovic@fedora:~/Schreibtisch/mlops-platform$ make up
+podman-compose up -d --build
+STEP 1/5: FROM python:3.11-slim
+STEP 1/5: FROM apache/airflow:2.9.3-python3.11
+STEP 1/6: FROM python:3.11-slim
+Resolved "apache/airflow" as an alias (/home/nenadbalaneskovic/.cache/containers/short-name-aliases.conf)
+Trying to pull docker.io/apache/airflow:2.9.3-python3.11...
+STEP 2/6: WORKDIR /app
+STEP 2/5: RUN pip install --no-cache-dir mlflow==2.17.2 numpy==1.26.4
+--> Using cache 23e9928e1d603ae518fcc0ed16c9ba2581668c3bb59187257a45af93bd5d3b44
+--> 23e9928e1d60
+STEP 3/6: RUN pip install --no-cache-dir fastapi==0.115.4 "uvicorn[standard]==0.32.0"     mlflow==2.17.2 scikit-learn==1.5.2 numpy==1.26.4 pandas==2.2.3
+Getting image source signatures
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=>------------------------------------] 1.8MiB / 27.8MiB | 1.2 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==>-----------------------------------] 2.0MiB / 27.8MiB | 972.8 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==>-----------------------------------] 2.3MiB / 27.8MiB | 633.1 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==>-----------------------------------] 2.5MiB / 27.8MiB | 470.8 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==>-----------------------------------] 2.5MiB / 27.8MiB | 415.1 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===>----------------------------------] 2.9MiB / 27.8MiB | 219.1 KiB/s
+Copying blob 11f0c4afa075 [======================>---------------] 7.4MiB / 12.3MiB | 1.9 MiB/s
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====>---------------------------------] 3.4MiB / 27.8MiB | 477.7 KiB/s
+Copying blob 11f0c4afa075 [============================>---------] 9.3MiB / 12.3MiB | 2.3 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====>---------------------------------] 3.5MiB / 27.8MiB | 565.3 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====>---------------------------------] 3.6MiB / 27.8MiB | 666.2 KiB/s
+Copying blob 11f0c4afa075 [===============================>------] 10.3MiB / 12.3MiB | 3.4 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====>---------------------------------] 3.7MiB / 27.8MiB | 798.8 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====>---------------------------------] 3.9MiB / 27.8MiB | 904.2 KiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====>---------------------------------] 4.0MiB / 27.8MiB | 860.2 KiB/s
+Copying blob 11f0c4afa075 [===================================>--] 11.6MiB / 12.3MiB | 2.4 MiB/s
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=====>--------------------------------] 4.2MiB / 27.8MiB | 926.1 KiB/s
+Copying blob 11f0c4afa075 [=====================================>] 12.1MiB / 12.3MiB | 3.5 MiB/s
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=====>--------------------------------] 4.3MiB / 27.8MiB | 1.1 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=====>--------------------------------] 4.6MiB / 27.8MiB | 1.4 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [======>-------------------------------] 4.8MiB / 27.8MiB | 1.7 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [======>-------------------------------] 5.1MiB / 27.8MiB | 1.8 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [======>-------------------------------] 5.4MiB / 27.8MiB | 1.9 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=======>------------------------------] 6.0MiB / 27.8MiB | 2.2 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [======>-------------------------------] 15.9MiB / 84.4MiB | 4.7 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [========>-----------------------------] 6.3MiB / 27.8MiB | 2.3 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [========>-----------------------------] 6.6MiB / 27.8MiB | 2.1 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [========>-----------------------------] 6.9MiB / 27.8MiB | 2.4 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=========>----------------------------] 7.2MiB / 27.8MiB | 2.2 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=========>----------------------------] 7.6MiB / 27.8MiB | 2.4 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==========>---------------------------] 7.9MiB / 27.8MiB | 2.3 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==========>---------------------------] 8.2MiB / 27.8MiB | 2.0 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===========>--------------------------] 8.8MiB / 27.8MiB | 2.2 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===========>--------------------------] 9.1MiB / 27.8MiB | 2.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [=========>----------------------------] 22.1MiB / 84.4MiB | 5.4 MiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 1ff940eb2461 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [============>-------------------------] 9.5MiB / 27.8MiB | 2.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=============>------------------------] 9.9MiB / 27.8MiB | 2.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [==========>---------------------------] 23.5MiB / 84.4MiB | 5.2 MiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=============>------------------------] 10.2MiB / 27.8MiB | 2.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==============>-----------------------] 10.6MiB / 27.8MiB | 2.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==============>-----------------------] 10.9MiB / 27.8MiB | 2.3 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [==========>---------------------------] 25.5MiB / 84.4MiB | 4.2 MiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 1ff940eb2461 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==============>-----------------------] 11.3MiB / 27.8MiB | 2.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===============>----------------------] 11.6MiB / 27.8MiB | 2.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===============>----------------------] 12.0MiB / 27.8MiB | 2.7 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [================>---------------------] 12.4MiB / 27.8MiB | 2.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=================>--------------------] 13.0MiB / 27.8MiB | 1.9 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=================>--------------------] 13.2MiB / 27.8MiB | 1.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=================>--------------------] 13.3MiB / 27.8MiB | 1.2 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=================>--------------------] 13.5MiB / 27.8MiB | 1.1 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==================>-------------------] 13.8MiB / 27.8MiB | 1.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==================>-------------------] 14.2MiB / 27.8MiB | 2.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===================>------------------] 14.6MiB / 27.8MiB | 3.0 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====================>-----------------] 15.0MiB / 27.8MiB | 3.1 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====================>-----------------] 15.4MiB / 27.8MiB | 2.3 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [====================>-----------------] 15.7MiB / 27.8MiB | 2.5 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=====================>----------------] 16.1MiB / 27.8MiB | 3.0 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [==============>-----------------------] 33.9MiB / 84.4MiB | 4.8 MiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [======================>---------------] 16.6MiB / 27.8MiB | 3.3 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [======================>---------------] 17.1MiB / 27.8MiB | 3.4 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=======================>--------------] 17.6MiB / 27.8MiB | 3.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [========================>-------------] 18.1MiB / 27.8MiB | 3.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [========================>-------------] 18.6MiB / 27.8MiB | 3.4 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [================>---------------------] 37.0MiB / 84.4MiB | 4.3 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=========================>------------] 19.1MiB / 27.8MiB | 3.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==========================>-----------] 19.6MiB / 27.8MiB | 3.3 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==========================>-----------] 20.1MiB / 27.8MiB | 3.6 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [=================>--------------------] 38.9MiB / 84.4MiB | 4.6 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===========================>----------] 20.6MiB / 27.8MiB | 3.7 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [============================>---------] 21.1MiB / 27.8MiB | 3.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=============================>--------] 21.6MiB / 27.8MiB | 3.6 MiB/s
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [==============================>-------] 22.6MiB / 27.8MiB | 4.0 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [===============================>------] 23.6MiB / 27.8MiB | 3.5 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [================================>-----] 24.3MiB / 27.8MiB | 4.3 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [===================>------------------] 43.4MiB / 84.4MiB | 4.3 MiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec [=================================>----] 24.9MiB / 27.8MiB | 4.8 MiB/s
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [========================>-------------] 54.9MiB / 84.4MiB | 838.1 KiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 [==================================>---] 78.0MiB / 84.4MiB | 1.4 MiB/s
+Copying blob 52c32768aa5c done   | 
+Copying blob 1ff940eb2461 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 1ff940eb2461 done   | 
+Copying blob 8a5cf0911796 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 1ff940eb2461 done   | 
+Copying blob 8a5cf0911796 done   | 
+Copying blob 75281a0898c7 done   | 
+Copying blob 0f476cb3a61a done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob 06dd6181452e done   | 
+Copying blob efc2b5ad9eec done   | 
+Copying blob 11f0c4afa075 done   | 
+Copying blob 60462faabbc2 done   | 
+Copying blob d8393bf961f1 done   | 
+Copying blob e1558965ee47 done   | 
+Copying blob 7fd3231ba680 done   | 
+Copying blob 52c32768aa5c done   | 
+Copying blob 1ff940eb2461 done   | 
+Copying blob 8a5cf0911796 done   | 
+Copying blob 75281a0898c7 done   | 
+Copying blob 0f476cb3a61a done   | 
+Copying blob f983fce4639d done   | 
+Copying blob 804e344abf30 done   | 
+Copying blob 2704d283b94f done   | 
+Copying blob 59d0aded76d4 done   | 
+Copying blob 98151276bd78 done   | 
+Copying blob 3e7476bb82fa done   | 
+Copying blob 1f612cd96dd4 done   | 
+Copying blob 52d9ef60a3c3 done   | 
+Copying blob 1860cf68ce67 done   | 
+Copying blob 4f4fb700ef54 skipped: already exists  
+Copying config ee1b31e2b8 done   | 
+Writing manifest to image destination
+STEP 2/5: USER root
+WARN[0075] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> 85aa32635481
+STEP 3/5: RUN mkdir -p /opt/airflow/db /opt/airflow/logs  && chown -R airflow:0 /opt/airflow/db /opt/airflow/logs
+WARN[0076] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> 60ee2b1846ed
+STEP 4/5: USER airflow
+WARN[0076] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> f7ae60dbcffc
+STEP 5/5: RUN python -m venv /home/airflow/mlenv  && /home/airflow/mlenv/bin/pip install --no-cache-dir       mlflow==2.17.2 scikit-learn==1.5.2 numpy==1.26.4 pandas==2.2.3 requests
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 Mako-1.4.3 alembic-1.20.1 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 databricks-sdk-0.172.0 docker-7.2.0 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 google-auth-2.63.3 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 gunicorn-23.0.0 idna-3.21 importlib-metadata-8.9.0 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.11.4 markupsafe-3.0.4 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 narwhals-2.30.0 numpy-1.26.4 opentelemetry-api-1.46.0 opentelemetry-sdk-1.46.0 opentelemetry-semantic-conventions-0.67b0 packaging-24.2 pandas-2.3.3 pillow-13.0.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 six-1.17.0 smmap-5.0.3 sqlalchemy-2.1.9 sqlparse-0.6.1 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 zipp-4.1.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Collecting mlflow==2.17.2
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+  Downloading mlflow-2.17.2-py3-none-any.whl.metadata (29 kB)
+Collecting scikit-learn==1.5.2
+  Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 14.8 MB/s eta 0:00:00
+Collecting pandas==2.2.3
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 11.8 MB/s eta 0:00:00
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting mlflow-skinny==2.17.2 (from mlflow==2.17.2)
+  Downloading mlflow_skinny-2.17.2-py3-none-any.whl.metadata (30 kB)
+Collecting Flask<4 (from mlflow==2.17.2)
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting alembic!=1.10.0,<2 (from mlflow==2.17.2)
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting docker<8,>=4.0.0 (from mlflow==2.17.2)
+  Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting graphene<4 (from mlflow==2.17.2)
+  Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+Collecting markdown<4,>=3.3 (from mlflow==2.17.2)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting matplotlib<4 (from mlflow==2.17.2)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 15.0 MB/s eta 0:00:00
+Collecting pyarrow<18,>=4.0.0 (from mlflow==2.17.2)
+  Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting scipy<2 (from mlflow==2.17.2)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 14.4 MB/s eta 0:00:00
+Collecting sqlalchemy<3,>=1.4.0 (from mlflow==2.17.2)
+  Downloading sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+Collecting Jinja2<4,>=2.11 (from mlflow==2.17.2)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting gunicorn<24 (from mlflow==2.17.2)
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting joblib>=1.2.0 (from scikit-learn==1.5.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting cachetools<6,>=5.0.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting click<9,>=7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting cloudpickle<4 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting databricks-sdk<1,>=0.20.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading databricks_sdk-0.172.0-py3-none-any.whl.metadata (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 9.2 MB/s eta 0:00:00
+Collecting gitpython<4,>=3.1.9 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting importlib-metadata!=4.7.0,<9,>=3.7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+Collecting opentelemetry-api<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_api-1.46.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-sdk<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting packaging<25 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting protobuf<6,>=3.12.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+Collecting pyyaml<7,>=5.1 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting sqlparse<1,>=0.4.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 251.9 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting Mako (from alembic!=1.10.0,<2->mlflow==2.17.2)
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting typing-extensions>=4.12 (from alembic!=1.10.0,<2->mlflow==2.17.2)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting blinker>=1.9.0 (from Flask<4->mlflow==2.17.2)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<4->mlflow==2.17.2)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting markupsafe>=2.1.1 (from Flask<4->mlflow==2.17.2)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting werkzeug>=3.1.0 (from Flask<4->mlflow==2.17.2)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting graphql-core<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+Collecting graphql-relay<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<4->mlflow==2.17.2)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<4->mlflow==2.17.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib<4->mlflow==2.17.2)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 4.4 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib<4->mlflow==2.17.2)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib<4->mlflow==2.17.2)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib<4->mlflow==2.17.2)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.2.3)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting google-auth~=2.0 (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting gitdb<5,>=4.0.1 (from gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting zipp>=3.20 (from importlib-metadata!=4.7.0,<9,>=3.7.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting opentelemetry-semantic-conventions==0.67b0 (from opentelemetry-sdk<3,>=1.9.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl.metadata (2.5 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography>=38.0.3 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading mlflow-2.17.2-py3-none-any.whl (26.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 12.0 MB/s eta 0:00:00
+Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 12.8 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+--> e0f58eae9570
+STEP 3/5: WORKDIR /mlflow
+--> 3569f8256cae
+STEP 4/5: EXPOSE 5000
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 Mako-1.4.3 alembic-1.20.1 annotated-types-0.8.0 anyio-4.16.0 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 databricks-sdk-0.172.0 docker-7.2.0 fastapi-0.115.4 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 google-auth-2.63.3 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 gunicorn-23.0.0 h11-0.16.0 httptools-0.9.0 idna-3.21 importlib-metadata-8.9.0 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.11.4 markupsafe-3.0.4 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 numpy-1.26.4 opentelemetry-api-1.46.0 opentelemetry-sdk-1.46.0 opentelemetry-semantic-conventions-0.67b0 packaging-24.2 pandas-2.2.3 pillow-13.0.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-2.9.0.post0 python-dotenv-1.2.4 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.5.2 scipy-1.17.1 six-1.17.0 smmap-5.0.3 sqlalchemy-2.1.9 sqlparse-0.6.1 starlette-0.41.3 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.32.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4 werkzeug-3.1.9 zipp-4.1.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+--> 30a7c026f9fd
+STEP 5/5: CMD ["mlflow", "server",      "--host", "0.0.0.0", "--port", "5000",      "--backend-store-uri", "sqlite:////mlflow/mlflow.db",      "--artifacts-destination", "/mlflow/artifacts",      "--serve-artifacts"]
+COMMIT mlops-platform_mlflow
+--> 2d8e36d3a9d3
+Successfully tagged localhost/mlops-platform_mlflow:latest
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+2d8e36d3a9d3421c3c3078d9d568c9566b845e6051a1e3a7b346f3d92e931be4
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 12.7 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 9.5 MB/s eta 0:00:00
+Downloading mlflow_skinny-2.17.2-py3-none-any.whl (5.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 12.7 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 14.4 MB/s eta 0:00:00
+Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.4/270.4 kB 13.7 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 13.4 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 13.6 MB/s eta 0:00:00
+Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 kB 13.8 MB/s eta 0:00:00
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 13.9 MB/s eta 0:00:00
+Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.9/114.9 kB 14.7 MB/s eta 0:00:00
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 15.1 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 16.4 MB/s eta 0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 14.1 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 12.8 MB/s eta 0:00:00
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.6/119.6 kB 16.1 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 12.8 MB/s eta 0:00:00
+Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 12.6 MB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 14.3 MB/s eta 0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 13.1 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 12.8 MB/s eta 0:00:00
+Downloading sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 12.9 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 13.1 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 14.5 MB/s eta 0:00:00
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 9.6 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 12.9 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading databricks_sdk-0.172.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 12.8 MB/s eta 0:00:00
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 12.3 MB/s eta 0:00:00
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.5/231.5 kB 14.1 MB/s eta 0:00:00
+Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 279.9/279.9 kB 13.1 MB/s eta 0:00:00
+Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+Downloading importlib_metadata-8.9.0-py3-none-any.whl (27 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 13.0 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading opentelemetry_api-1.46.0-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 23.7 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl (143 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.5/143.5 kB 15.4 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl (223 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.1/223.1 kB 12.6 MB/s eta 0:00:00
+Downloading packaging-24.2-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 kB 14.8 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+--> 44fc7c8e9e24
+STEP 4/6: COPY model_server.py .
+--> 74158c2d3d4d
+STEP 5/6: EXPOSE 9000
+--> 04fdd65982f7
+STEP 6/6: CMD ["uvicorn", "model_server:app", "--host", "0.0.0.0", "--port", "9000"]
+COMMIT mlops-platform_model-server
+--> 2ef93f782420
+Successfully tagged localhost/mlops-platform_model-server:latest
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 12.7 MB/s eta 0:00:00
+Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.5/320.5 kB 13.2 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 15.2 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 12.9 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 22.8 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 48.8 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 13.6 MB/s eta 0:00:00
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 17.4 MB/s eta 0:00:00
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 13.2 MB/s eta 0:00:00
+Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 275.5/275.5 kB 13.4 MB/s eta 0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2ef93f782420ba7a693519634ffb73225d61d2d874639d4b5dc807d7da64df70
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 12.8 MB/s eta 0:00:00
+Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 14.1 MB/s eta 0:00:00
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 14.3 MB/s eta 0:00:00
+Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 13.5 MB/s eta 0:00:00
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 22.2 MB/s eta 0:00:00
+Installing collected packages: pytz, zipp, urllib3, tzdata, typing-extensions, threadpoolctl, sqlparse, smmap, six, pyyaml, pyparsing, pycparser, pyasn1, protobuf, pillow, packaging, numpy, markupsafe, markdown, kiwisolver, itsdangerous, idna, graphql-core, fonttools, cycler, cloudpickle, click, charset_normalizer, certifi, cachetools, blinker, werkzeug, sqlalchemy, scipy, requests, python-dateutil, pyasn1-modules, pyarrow, opentelemetry-api, Mako, joblib, Jinja2, importlib-metadata, gunicorn, graphql-relay, gitdb, contourpy, cffi, scikit-learn, pandas, opentelemetry-semantic-conventions, matplotlib, graphene, gitpython, Flask, docker, cryptography, alembic, opentelemetry-sdk, google-auth, databricks-sdk, mlflow-skinny, mlflow
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 Mako-1.4.3 alembic-1.20.1 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 databricks-sdk-0.172.0 docker-7.2.0 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 google-auth-2.63.3 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 gunicorn-23.0.0 idna-3.21 importlib-metadata-8.9.0 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.11.4 markupsafe-3.0.4 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 numpy-1.26.4 opentelemetry-api-1.46.0 opentelemetry-sdk-1.46.0 opentelemetry-semantic-conventions-0.67b0 packaging-24.2 pandas-2.2.3 pillow-13.0.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.5.2 scipy-1.17.1 six-1.17.0 smmap-5.0.3 sqlalchemy-2.1.9 sqlparse-0.6.1 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 zipp-4.1.2
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python3.11 -m pip install --upgrade pip
+COMMIT mlops-platform_airflow
+WARN[0120] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> 4b278b082f3f
+Successfully tagged localhost/mlops-platform_airflow:latest
+4b278b082f3fca2003db81b56827c74f4d6254fe23d2bb44c91c55aa329d8fda
+Error: no container with name or ID "mlops-platform_model-server_1" found: no such container
+mlops-platform_mlflow_1
+mlops-platform_airflow_1
+mlops-platform_airflow_1
+Error: no container with ID or name "mlops-platform_model-server_1" found: no such container
+Error: container f59fe4ae6448ef805466c635ce8606272137575c228df59aa96618a763f1b241 has dependent containers which must be removed before it: c2d072dac358dfc55d698b230b40793cab9b182290b73400f3a94d6eeb3c79ae: container already exists
+a6d06a46552a8b4e33622abe3bf49ee93a26aae2de571b36acd6ea45697338a3
+mlops-platform_default
+690c4f8fab96f98af45612a78408fe6e5705651933d470fc87b2103d63d72891
+334924453c8dada8a17da2ebc46ab6f9f6ed9828db546c590946dae0df2a6117
+801dc09fea74f6afade2204db5d8bfc74ac5a61acd00cc8892b7b3dbc2936878
+67354b43ce444a17cfc1e7b228b3b3451223250bd54caa6931cf419099ed94f3
+mlops-platform_mlflow_1
+mlops-platform_model-server_1
+mlops-platform_airflow_1
+
+mlops-platform_mlflow_1
+mlops-platform_airflow_1
+mlops-platform_model-server_1
+mlops-platform_airflow_1
+mlops-platform_model-server_1
+mlops-platform_mlflow_1
+690c4f8fab96f98af45612a78408fe6e5705651933d470fc87b2103d63d72891
+mlops-platform_default
+STEP 1/6: FROM python:3.11-slim
+STEP 1/5: FROM apache/airflow:2.9.3-python3.11
+STEP 1/5: FROM python:3.11-slim
+STEP 2/5: USER root
+STEP 2/6: WORKDIR /app
+STEP 2/5: RUN pip install --no-cache-dir mlflow==2.17.2 numpy==1.26.4 sqlalchemy==2.0.36
+--> 049e26fe59ef
+STEP 3/6: RUN pip install --no-cache-dir fastapi==0.115.4 "uvicorn[standard]==0.32.0"     mlflow==2.17.2 scikit-learn==1.5.2 numpy==1.26.4 pandas==2.2.3 sqlalchemy==2.0.36
+WARN[0000] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> 5518f70a4d3c
+STEP 3/5: RUN mkdir -p /opt/airflow/db /opt/airflow/logs  && chown -R airflow:0 /opt/airflow/db /opt/airflow/logs
+WARN[0000] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> dc6e5f6f80f0
+STEP 4/5: USER airflow
+WARN[0001] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> 35231156825c
+STEP 5/5: RUN python -m venv /home/airflow/mlenv  && /home/airflow/mlenv/bin/pip install --no-cache-dir       mlflow==2.17.2 scikit-learn==1.5.2 numpy==1.26.4 pandas==2.2.3 sqlalchemy==2.0.36 requests
+Collecting mlflow==2.17.2
+  Downloading mlflow-2.17.2-py3-none-any.whl.metadata (29 kB)
+Collecting fastapi==0.115.4
+  Downloading fastapi-0.115.4-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn==0.32.0 (from uvicorn[standard]==0.32.0)
+  Downloading uvicorn-0.32.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting mlflow==2.17.2
+  Downloading mlflow-2.17.2-py3-none-any.whl.metadata (29 kB)
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 5.1 MB/s eta 0:00:00
+Collecting scikit-learn==1.5.2
+  Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 3.8 MB/s eta 0:00:00
+Collecting sqlalchemy==2.0.36
+  Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.7 kB)
+Collecting pandas==2.2.3
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 5.7 MB/s eta 0:00:00
+Collecting mlflow-skinny==2.17.2 (from mlflow==2.17.2)
+  Downloading mlflow_skinny-2.17.2-py3-none-any.whl.metadata (30 kB)
+Collecting Flask<4 (from mlflow==2.17.2)
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting alembic!=1.10.0,<2 (from mlflow==2.17.2)
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting docker<8,>=4.0.0 (from mlflow==2.17.2)
+  Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting graphene<4 (from mlflow==2.17.2)
+  Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+Collecting markdown<4,>=3.3 (from mlflow==2.17.2)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting sqlalchemy==2.0.36
+  Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.7 kB)
+Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.4)
+  Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting matplotlib<4 (from mlflow==2.17.2)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 10.5 MB/s eta 0:00:00
+Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.4)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pandas<3 (from mlflow==2.17.2)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 5.5 MB/s eta 0:00:00
+  Downloading pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.2/91.2 kB 12.0 MB/s eta 0:00:00
+Collecting typing-extensions>=4.8.0 (from fastapi==0.115.4)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting click>=7.0 (from uvicorn==0.32.0->uvicorn[standard]==0.32.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn==0.32.0->uvicorn[standard]==0.32.0)
+Collecting pyarrow<18,>=4.0.0 (from mlflow==2.17.2)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+  Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting mlflow-skinny==2.17.2 (from mlflow==2.17.2)
+Collecting scikit-learn<2 (from mlflow==2.17.2)
+  Downloading mlflow_skinny-2.17.2-py3-none-any.whl.metadata (30 kB)
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting Flask<4 (from mlflow==2.17.2)
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting alembic!=1.10.0,<2 (from mlflow==2.17.2)
+Collecting scipy<2 (from mlflow==2.17.2)
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 9.0 MB/s eta 0:00:00
+Collecting docker<8,>=4.0.0 (from mlflow==2.17.2)
+  Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting Jinja2<4,>=2.11 (from mlflow==2.17.2)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting graphene<4 (from mlflow==2.17.2)
+  Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+Collecting gunicorn<24 (from mlflow==2.17.2)
+Collecting markdown<4,>=3.3 (from mlflow==2.17.2)
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting typing-extensions>=4.6.0 (from sqlalchemy==2.0.36)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting matplotlib<4 (from mlflow==2.17.2)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 4.4 MB/s eta 0:00:00
+Collecting greenlet!=0.4.17 (from sqlalchemy==2.0.36)
+  Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting pyarrow<18,>=4.0.0 (from mlflow==2.17.2)
+Collecting cachetools<6,>=5.0.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+  Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting click<9,>=7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting cloudpickle<4 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting databricks-sdk<1,>=0.20.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading databricks_sdk-0.172.0-py3-none-any.whl.metadata (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 27.0 MB/s eta 0:00:00
+Collecting scipy<2 (from mlflow==2.17.2)
+Collecting gitpython<4,>=3.1.9 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 6.3 MB/s eta 0:00:00
+Collecting Jinja2<4,>=2.11 (from mlflow==2.17.2)
+Collecting importlib-metadata!=4.7.0,<9,>=3.7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+  Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+Collecting gunicorn<24 (from mlflow==2.17.2)
+Collecting opentelemetry-api<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+  Downloading opentelemetry_api-1.46.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-sdk<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting joblib>=1.2.0 (from scikit-learn==1.5.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting packaging<25 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting protobuf<6,>=3.12.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting mlflow==2.17.2
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3)
+Collecting pyyaml<7,>=5.1 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+  Downloading mlflow-2.17.2-py3-none-any.whl.metadata (29 kB)
+Collecting requests<3,>=2.17.3 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting sqlparse<1,>=0.4.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting scikit-learn==1.5.2
+  Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting greenlet!=0.4.17 (from sqlalchemy==2.0.36)
+  Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting Mako (from alembic!=1.10.0,<2->mlflow==2.17.2)
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting httptools>=0.5.0 (from uvicorn[standard]==0.32.0)
+  Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.32.0)
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting urllib3>=1.26.0 (from docker<8,>=4.0.0->mlflow==2.17.2)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting blinker>=1.9.0 (from Flask<4->mlflow==2.17.2)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting pyyaml>=5.1 (from uvicorn[standard]==0.32.0)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<4->mlflow==2.17.2)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting numpy==1.26.4
+Collecting markupsafe>=2.1.1 (from Flask<4->mlflow==2.17.2)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.32.0)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 5.9 MB/s eta 0:00:00
+Collecting werkzeug>=3.1.0 (from Flask<4->mlflow==2.17.2)
+  Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting graphql-core<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+Collecting watchfiles>=0.13 (from uvicorn[standard]==0.32.0)
+Collecting graphql-relay<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+  Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+Collecting python-dateutil<3,>=2.7.0 (from graphene<4->mlflow==2.17.2)
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pandas==2.2.3
+Collecting websockets>=10.4 (from uvicorn[standard]==0.32.0)
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<4->mlflow==2.17.2)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 2.7 MB/s eta 0:00:00
+Collecting cycler>=0.10 (from matplotlib<4->mlflow==2.17.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting cachetools<6,>=5.0.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting cloudpickle<4 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting databricks-sdk<1,>=0.20.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading databricks_sdk-0.172.0-py3-none-any.whl.metadata (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 4.3 MB/s eta 0:00:00
+Collecting fonttools>=4.28.2 (from matplotlib<4->mlflow==2.17.2)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 13.1 MB/s eta 0:00:00
+Collecting gitpython<4,>=3.1.9 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4->mlflow==2.17.2)
+Collecting importlib-metadata!=4.7.0,<9,>=3.7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting opentelemetry-api<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_api-1.46.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting sqlalchemy==2.0.36
+Collecting opentelemetry-sdk<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.7 kB)
+  Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting packaging<25 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting requests
+  Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting mlflow-skinny==2.17.2 (from mlflow==2.17.2)
+  Downloading mlflow_skinny-2.17.2-py3-none-any.whl.metadata (30 kB)
+Collecting pillow>=9 (from matplotlib<4->mlflow==2.17.2)
+Collecting Flask<4 (from mlflow==2.17.2)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting pyparsing>=3 (from matplotlib<4->mlflow==2.17.2)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting alembic!=1.10.0,<2 (from mlflow==2.17.2)
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting protobuf<6,>=3.12.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting docker<8,>=4.0.0 (from mlflow==2.17.2)
+  Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+  Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting pytz>=2020.1 (from pandas<3->mlflow==2.17.2)
+Collecting graphene<4 (from mlflow==2.17.2)
+Collecting requests<3,>=2.17.3 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+  Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tzdata>=2022.7 (from pandas<3->mlflow==2.17.2)
+Collecting sqlparse<1,>=0.4.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting markdown<4,>=3.3 (from mlflow==2.17.2)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting joblib>=1.4.0 (from scikit-learn<2->mlflow==2.17.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting Mako (from alembic!=1.10.0,<2->mlflow==2.17.2)
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn<2->mlflow==2.17.2)
+  Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn<2->mlflow==2.17.2)
+Collecting urllib3>=1.26.0 (from docker<8,>=4.0.0->mlflow==2.17.2)
+Collecting matplotlib<4 (from mlflow==2.17.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 12.8 MB/s eta 0:00:00
+Collecting blinker>=1.9.0 (from Flask<4->mlflow==2.17.2)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<4->mlflow==2.17.2)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting certifi>=2026.10.19 (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting markupsafe>=2.1.1 (from Flask<4->mlflow==2.17.2)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting pyarrow<18,>=4.0.0 (from mlflow==2.17.2)
+  Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting google-auth~=2.0 (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting werkzeug>=3.1.0 (from Flask<4->mlflow==2.17.2)
+  Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting graphql-core<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+Collecting graphql-relay<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+Collecting gitdb<5,>=4.0.1 (from gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+Collecting scipy<2 (from mlflow==2.17.2)
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 16.4 MB/s eta 0:00:00
+Collecting zipp>=3.20 (from importlib-metadata!=4.7.0,<9,>=3.7.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting Jinja2<4,>=2.11 (from mlflow==2.17.2)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting gunicorn<24 (from mlflow==2.17.2)
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<4->mlflow==2.17.2)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<4->mlflow==2.17.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting opentelemetry-semantic-conventions==0.67b0 (from opentelemetry-sdk<3,>=1.9.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting joblib>=1.2.0 (from scikit-learn==1.5.2)
+  Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl.metadata (2.5 kB)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting six>=1.5 (from python-dateutil<3,>=2.7.0->graphene<4->mlflow==2.17.2)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting fonttools>=4.28.2 (from matplotlib<4->mlflow==2.17.2)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.17.3->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 18.0 MB/s eta 0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 6.7 MB/s eta 0:00:00
+Collecting tzdata>=2022.7 (from pandas==2.2.3)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting idna<4,>=2.5 (from requests<3,>=2.17.3->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting typing-extensions>=4.6.0 (from sqlalchemy==2.0.36)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4->mlflow==2.17.2)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting greenlet!=0.4.17 (from sqlalchemy==2.0.36)
+  Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cachetools<6,>=5.0.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting click<9,>=7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting pillow>=9 (from matplotlib<4->mlflow==2.17.2)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting cloudpickle<4 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting pyparsing>=3 (from matplotlib<4->mlflow==2.17.2)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting cryptography>=38.0.3 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting databricks-sdk<1,>=0.20.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+  Downloading databricks_sdk-0.172.0-py3-none-any.whl.metadata (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 15.5 MB/s eta 0:00:00
+Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.4)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting gitpython<4,>=3.1.9 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting importlib-metadata!=4.7.0,<9,>=3.7.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+  Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+Collecting opentelemetry-api<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_api-1.46.0-py3-none-any.whl.metadata (1.5 kB)
+  Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Collecting opentelemetry-sdk<3,>=1.9.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting packaging<25 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+Downloading mlflow-2.17.2-py3-none-any.whl (26.7 MB)
+Collecting protobuf<6,>=3.12.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+Collecting pyyaml<7,>=5.1 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.4)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting sqlparse<1,>=0.4.0 (from mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.4)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.2.3)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 9.5 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.4)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.42.0,>=0.40.0->fastapi==0.115.4)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting certifi>=2023.5.7 (from requests)
+Collecting certifi>=2026.10.19 (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting Mako (from alembic!=1.10.0,<2->mlflow==2.17.2)
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting google-auth~=2.0 (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting blinker>=1.9.0 (from Flask<4->mlflow==2.17.2)
+  Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<4->mlflow==2.17.2)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting gitdb<5,>=4.0.1 (from gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting markupsafe>=2.1.1 (from Flask<4->mlflow==2.17.2)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting zipp>=3.20 (from importlib-metadata!=4.7.0,<9,>=3.7.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting werkzeug>=3.1.0 (from Flask<4->mlflow==2.17.2)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting opentelemetry-semantic-conventions==0.67b0 (from opentelemetry-sdk<3,>=1.9.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting graphql-core<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl.metadata (2.5 kB)
+  Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+Collecting graphql-relay<3.3,>=3.1 (from graphene<4->mlflow==2.17.2)
+  Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 10.0 MB/s eta 0:00:00
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+Collecting contourpy>=1.0.1 (from matplotlib<4->mlflow==2.17.2)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.17.3->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 2.6 MB/s eta 0:00:00
+Collecting cycler>=0.10 (from matplotlib<4->mlflow==2.17.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+Collecting fonttools>=4.28.2 (from matplotlib<4->mlflow==2.17.2)
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 2.2 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib<4->mlflow==2.17.2)
+Collecting cryptography>=38.0.3 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Collecting pillow>=9 (from matplotlib<4->mlflow==2.17.2)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting pyparsing>=3 (from matplotlib<4->mlflow==2.17.2)
+Downloading fastapi-0.115.4-py3-none-any.whl (94 kB)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 2.4 MB/s eta 0:00:00
+Downloading uvicorn-0.32.0-py3-none-any.whl (63 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.2.3)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 kB 2.7 MB/s eta 0:00:00
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading mlflow-2.17.2-py3-none-any.whl (26.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 11.6 MB/s eta 0:00:00
+Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+Collecting google-auth~=2.0 (from databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting gitdb<5,>=4.0.1 (from gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting zipp>=3.20 (from importlib-metadata!=4.7.0,<9,>=3.7.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 5.8 MB/s eta 0:00:00
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Downloading mlflow_skinny-2.17.2-py3-none-any.whl (5.7 MB)
+Collecting opentelemetry-semantic-conventions==0.67b0 (from opentelemetry-sdk<3,>=1.9.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl.metadata (2.5 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython<4,>=3.1.9->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 7.7 MB/s eta 0:00:00
+Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.4/270.4 kB 5.8 MB/s eta 0:00:00
+Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 kB 7.4 MB/s eta 0:00:00
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 7.0 MB/s eta 0:00:00
+Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+Collecting cryptography>=38.0.3 (from google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.9/114.9 kB 7.0 MB/s eta 0:00:00
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 6.0 MB/s eta 0:00:00
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 4.5 MB/s eta 0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 5.6 MB/s eta 0:00:00
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.6/119.6 kB 5.9 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth~=2.0->databricks-sdk<1,>=0.20.0->mlflow-skinny==2.17.2->mlflow==2.17.2)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading mlflow-2.17.2-py3-none-any.whl (26.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 5.3 MB/s eta 0:00:00
+Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 3.2 MB/s eta 0:00:00
+Downloading pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 5.2 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 4.0 MB/s eta 0:00:00
+Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 4.5 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 3.3 MB/s eta 0:00:00
+Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 3.6 MB/s eta 0:00:00
+Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 4.2 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 4.2 MB/s eta 0:00:00
+Downloading mlflow_skinny-2.17.2-py3-none-any.whl (5.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 3.1 MB/s eta 0:00:00
+Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.4/270.4 kB 4.0 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 4.3 MB/s eta 0:00:00
+Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 kB 4.5 MB/s eta 0:00:00
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 4.1 MB/s eta 0:00:00
+Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.9/114.9 kB 4.2 MB/s eta 0:00:00
+Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 4.0 MB/s eta 0:00:00
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 3.6 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 3.9 MB/s eta 0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 4.0 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 3.8 MB/s eta 0:00:00
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.6/119.6 kB 2.6 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 4.0 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 4.6 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 4.5 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 3.9 MB/s eta 0:00:00
+Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 3.3 MB/s eta 0:00:00
+Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 4.3 MB/s eta 0:00:00
+Downloading mlflow_skinny-2.17.2-py3-none-any.whl (5.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 4.3 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 4.5 MB/s eta 0:00:00
+Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.4/270.4 kB 4.3 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 4.2 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 4.3 MB/s eta 0:00:00
+Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 kB 4.2 MB/s eta 0:00:00
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 3.9 MB/s eta 0:00:00
+Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.9/114.9 kB 5.0 MB/s eta 0:00:00
+Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 4.1 MB/s eta 0:00:00
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 3.3 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 4.7 MB/s eta 0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 5.1 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 4.2 MB/s eta 0:00:00
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.6/119.6 kB 3.7 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 4.2 MB/s eta 0:00:00
+Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 3.6 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 4.1 MB/s eta 0:00:00
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 3.8 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 3.8 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading databricks_sdk-0.172.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 3.6 MB/s eta 0:00:00
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 4.5 MB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 4.5 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 4.6 MB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 2.6 MB/s eta 0:00:00
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 2.7 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 4.1 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 3.2 MB/s eta 0:00:00
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.5/231.5 kB 2.7 MB/s eta 0:00:00
+Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 279.9/279.9 kB 3.7 MB/s eta 0:00:00
+Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+Downloading importlib_metadata-8.9.0-py3-none-any.whl (27 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 3.7 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 3.4 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 510.2/510.2 kB 3.6 MB/s eta 0:00:00
+Downloading opentelemetry_api-1.46.0-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 4.3 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl (143 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.5/143.5 kB 4.1 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl (223 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.1/223.1 kB 3.6 MB/s eta 0:00:00
+Downloading packaging-24.2-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 kB 4.0 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 3.2 MB/s eta 0:00:00
+Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.5/320.5 kB 2.4 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 1.5 MB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 3.2 MB/s eta 0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 3.5 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 3.2 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 7.7 MB/s eta 0:00:00
+Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 5.1 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 4.8 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 4.4 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 4.4 MB/s eta 0:00:00
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 4.5 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 4.8 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 4.3 MB/s eta 0:00:00
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 4.7 MB/s eta 0:00:00
+Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 275.5/275.5 kB 4.5 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 4.1 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 4.3 MB/s eta 0:00:00
+Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 4.3 MB/s eta 0:00:00
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 4.5 MB/s eta 0:00:00
+Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 4.4 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 4.2 MB/s eta 0:00:00
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 6.6 MB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 6.1 MB/s eta 0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 6.2 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 5.3 MB/s eta 0:00:00
+Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.2/73.2 kB 7.2 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 7.1 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, zipp, urllib3, tzdata, typing-extensions, threadpoolctl, sqlparse, smmap, six, pyyaml, pyparsing, pycparser, pyasn1, protobuf, pillow, packaging, numpy, narwhals, markupsafe, markdown, kiwisolver, itsdangerous, idna, greenlet, graphql-core, fonttools, cycler, cloudpickle, click, charset_normalizer, certifi, cachetools, blinker, werkzeug, sqlalchemy, scipy, requests, python-dateutil, pyasn1-modules, pyarrow, opentelemetry-api, Mako, joblib, Jinja2, importlib-metadata, gunicorn, graphql-relay, gitdb, contourpy, cffi, scikit-learn, pandas, opentelemetry-semantic-conventions, matplotlib, graphene, gitpython, Flask, docker, cryptography, alembic, opentelemetry-sdk, google-auth, databricks-sdk, mlflow-skinny, mlflow
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 4.6 MB/s eta 0:00:00
+Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 6.4 MB/s eta 0:00:00
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 6.5 MB/s eta 0:00:00
+Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.3
+    Uninstalling packaging-26.3:
+      Successfully uninstalled packaging-26.3
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 5.9 MB/s eta 0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 4.1 MB/s eta 0:00:00
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 2.4 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading databricks_sdk-0.172.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.7 MB/s eta 0:00:00
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 5.7 MB/s eta 0:00:00
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.5/231.5 kB 4.2 MB/s eta 0:00:00
+Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 279.9/279.9 kB 5.9 MB/s eta 0:00:00
+Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+Downloading importlib_metadata-8.9.0-py3-none-any.whl (27 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 6.3 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading opentelemetry_api-1.46.0-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 7.5 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl (143 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.5/143.5 kB 7.1 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl (223 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.1/223.1 kB 6.5 MB/s eta 0:00:00
+Downloading packaging-24.2-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 kB 5.8 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 6.1 MB/s eta 0:00:00
+Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.5/320.5 kB 6.2 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 6.1 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 8.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 7.2 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 11.7 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 20.8 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 6.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 8.1 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 9.1 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 8.8 MB/s eta 0:00:00
+Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 8.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 10.5 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 10.4 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 6.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 7.4 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading databricks_sdk-0.172.0-py3-none-any.whl (1.3 MB)
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 5.3 MB/s eta 0:00:00
+Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 275.5/275.5 kB 4.9 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 5.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 8.0 MB/s eta 0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 5.8 MB/s eta 0:00:00
+Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 1.6 MB/s eta 0:00:00
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 6.0 MB/s eta 0:00:00
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 8.5 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.5/231.5 kB 9.8 MB/s eta 0:00:00
+Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 22.2 MB/s eta 0:00:00
+Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 7.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 279.9/279.9 kB 10.6 MB/s eta 0:00:00
+Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+Downloading importlib_metadata-8.9.0-py3-none-any.whl (27 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 9.8 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading opentelemetry_api-1.46.0-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 6.5 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.46.0-py3-none-any.whl (143 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.5/143.5 kB 6.7 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.67b0-py3-none-any.whl (223 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.1/223.1 kB 6.9 MB/s eta 0:00:00
+Downloading packaging-24.2-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 kB 5.7 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Installing collected packages: pytz, zipp, websockets, uvloop, urllib3, tzdata, typing-extensions, threadpoolctl, sqlparse, smmap, six, pyyaml, python-dotenv, pyparsing, pycparser, pyasn1, protobuf, pillow, packaging, numpy, markupsafe, markdown, kiwisolver, itsdangerous, idna, httptools, h11, greenlet, graphql-core, fonttools, cycler, cloudpickle, click, charset_normalizer, certifi, cachetools, blinker, annotated-types, werkzeug, uvicorn, typing-inspection, sqlalchemy, scipy, requests, python-dateutil, pydantic-core, pyasn1-modules, pyarrow, opentelemetry-api, Mako, joblib, Jinja2, importlib-metadata, gunicorn, graphql-relay, gitdb, contourpy, cffi, anyio, watchfiles, starlette, scikit-learn, pydantic, pandas, opentelemetry-semantic-conventions, matplotlib, graphene, gitpython, Flask, docker, cryptography, alembic, opentelemetry-sdk, google-auth, fastapi, databricks-sdk, mlflow-skinny, mlflow
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 11.9 MB/s eta 0:00:00
+Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.5/320.5 kB 13.2 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 14.1 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 13.2 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.2/51.2 kB 29.1 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 14.4 MB/s eta 0:00:00
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 15.7 MB/s eta 0:00:00
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 13.4 MB/s eta 0:00:00
+Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 275.5/275.5 kB 12.9 MB/s eta 0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.3
+    Uninstalling packaging-26.3:
+      Successfully uninstalled packaging-26.3
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 12.6 MB/s eta 0:00:00
+Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 12.7 MB/s eta 0:00:00
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 13.5 MB/s eta 0:00:00
+Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 19.5 MB/s eta 0:00:00
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 14.9 MB/s eta 0:00:00
+Installing collected packages: pytz, zipp, urllib3, tzdata, typing-extensions, threadpoolctl, sqlparse, smmap, six, pyyaml, pyparsing, pycparser, pyasn1, protobuf, pillow, packaging, numpy, markupsafe, markdown, kiwisolver, itsdangerous, idna, greenlet, graphql-core, fonttools, cycler, cloudpickle, click, charset_normalizer, certifi, cachetools, blinker, werkzeug, sqlalchemy, scipy, requests, python-dateutil, pyasn1-modules, pyarrow, opentelemetry-api, Mako, joblib, Jinja2, importlib-metadata, gunicorn, graphql-relay, gitdb, contourpy, cffi, scikit-learn, pandas, opentelemetry-semantic-conventions, matplotlib, graphene, gitpython, Flask, docker, cryptography, alembic, opentelemetry-sdk, google-auth, databricks-sdk, mlflow-skinny, mlflow
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 Mako-1.4.3 alembic-1.20.1 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 databricks-sdk-0.172.0 docker-7.2.0 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 google-auth-2.63.3 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 greenlet-3.5.6 gunicorn-23.0.0 idna-3.21 importlib-metadata-8.9.0 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.11.4 markupsafe-3.0.4 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 narwhals-2.30.0 numpy-1.26.4 opentelemetry-api-1.46.0 opentelemetry-sdk-1.46.0 opentelemetry-semantic-conventions-0.67b0 packaging-24.2 pandas-2.3.3 pillow-13.0.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 six-1.17.0 smmap-5.0.3 sqlalchemy-2.0.36 sqlparse-0.6.1 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 zipp-4.1.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 Mako-1.4.3 alembic-1.20.1 annotated-types-0.8.0 anyio-4.16.0 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 databricks-sdk-0.172.0 docker-7.2.0 fastapi-0.115.4 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 google-auth-2.63.3 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 greenlet-3.5.6 gunicorn-23.0.0 h11-0.16.0 httptools-0.9.0 idna-3.21 importlib-metadata-8.9.0 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.11.4 markupsafe-3.0.4 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 numpy-1.26.4 opentelemetry-api-1.46.0 opentelemetry-sdk-1.46.0 opentelemetry-semantic-conventions-0.67b0 packaging-24.2 pandas-2.2.3 pillow-13.0.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-2.9.0.post0 python-dotenv-1.2.4 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.5.2 scipy-1.17.1 six-1.17.0 smmap-5.0.3 sqlalchemy-2.0.36 sqlparse-0.6.1 starlette-0.41.3 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.32.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4 werkzeug-3.1.9 zipp-4.1.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Successfully installed Flask-3.1.3 Jinja2-3.1.6 Mako-1.4.3 alembic-1.20.1 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 databricks-sdk-0.172.0 docker-7.2.0 fonttools-4.69.1 gitdb-4.0.12 gitpython-3.2.1 google-auth-2.63.3 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 greenlet-3.5.6 gunicorn-23.0.0 idna-3.21 importlib-metadata-8.9.0 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.11.4 markupsafe-3.0.4 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 numpy-1.26.4 opentelemetry-api-1.46.0 opentelemetry-sdk-1.46.0 opentelemetry-semantic-conventions-0.67b0 packaging-24.2 pandas-2.2.3 pillow-13.0.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.5.2 scipy-1.17.1 six-1.17.0 smmap-5.0.3 sqlalchemy-2.0.36 sqlparse-0.6.1 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 zipp-4.1.2
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: python3.11 -m pip install --upgrade pip
+COMMIT mlops-platform_airflow
+WARN[0079] SHELL is not persisted in the OCI image format, [/bin/bash -o pipefail -o errexit -o nounset -o nolog -c] will be used for RUN subsequent instructions to build this image but will not be present in saved image which may affect any images that use this as a base. Must use `docker` format to persist in saved image 
+--> 8d8d5a856cdf
+STEP 3/5: WORKDIR /mlflow
+--> 5b516a6ffc46
+STEP 4/5: EXPOSE 5000
+--> 0783c5136aa9
+STEP 5/5: CMD ["mlflow", "server",      "--host", "0.0.0.0", "--port", "5000",      "--backend-store-uri", "sqlite:////mlflow/mlflow.db",      "--artifacts-destination", "/mlflow/artifacts",      "--serve-artifacts"]
+COMMIT mlops-platform_mlflow
+--> 2376a353e26b
+Successfully tagged localhost/mlops-platform_mlflow:latest
+2376a353e26bf5cfc5a8507eca84a5966566e72ced827ae5a5c6fa1834e24dde
+--> a897cfedc895
+STEP 4/6: COPY model_server.py .
+--> 203f860334cb
+STEP 5/6: EXPOSE 9000
+--> 79061d055ff5
+STEP 6/6: CMD ["uvicorn", "model_server:app", "--host", "0.0.0.0", "--port", "9000"]
+COMMIT mlops-platform_model-server
+--> 96357e96aa3e
+Successfully tagged localhost/mlops-platform_model-server:latest
+96357e96aa3e7323ff7b5bba12e70f7bfca504d54e4336b0590c76e9524f8dcd
+--> 37327185b77c
+Successfully tagged localhost/mlops-platform_airflow:latest
+37327185b77cabc97f3ab9a5246d4ccf54fc36a3d28789ba1a6e7db1e4d1b248
+202a633db07b60e923c2f648c83081ed96fc2cb826fb168396fe1c5af17c4a00
+106d6a1192f532bd4ea3c56bd8e86d496445af87f255d282ebec7dab53ad5e9b
+f6a8561dd72581a3d4925e613925a956aab051696c2aa15da59156aa8bd4c070
+ea63a5637fe250ff06d369021ab86b7d17682c33d692df7520d80d2611b804c5
+mlops-platform_mlflow_1
+mlops-platform_model-server_1
+mlops-platform_airflow_1
+2026/12/04 19:19:53 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/04 19:19:53 INFO mlflow.store.db.utils: Updating database tables
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+[2026-12-04 19:19:53 +0000] [27] [INFO] Starting gunicorn 23.0.0
+[2026-12-04 19:19:53 +0000] [27] [INFO] Listening at: http://0.0.0.0:5000 (27)
+[2026-12-04 19:19:53 +0000] [27] [INFO] Using worker: sync
+[2026-12-04 19:19:53 +0000] [28] [INFO] Booting worker with pid: 28
+[2026-12-04 19:19:53 +0000] [29] [INFO] Booting worker with pid: 29
+[2026-12-04 19:19:53 +0000] [30] [INFO] Booting worker with pid: 30
+[2026-12-04 19:19:53 +0000] [31] [INFO] Booting worker with pid: 31
+                                                        
+nenadbalaneskovic@fedora:~/Schreibtisch/mlops-platform$ make down
+podman-compose down
+mlops-platform_airflow_1
+WARN[0013] StopSignal SIGTERM failed to stop container mlops-platform_mlflow_1 in 10 seconds, resorting to SIGKILL 
+mlops-platform_mlflow_1
+mlops-platform_model-server_1
+mlops-platform_airflow_1
+mlops-platform_model-server_1
+mlops-platform_mlflow_1
+202a633db07b60e923c2f648c83081ed96fc2cb826fb168396fe1c5af17c4a00
+mlops-platform_default
+ 
+
+
