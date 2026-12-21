@@ -1,0 +1,23 @@
+apiVersion: v2
+name: coffee-tracker
+description: A cloud-native Python FastAPI service for logging and analyzing specialty coffee, backed by Crossplane PostgreSQL.
+type: application
+
+# The chart version. Increment this whenever you modify templates or values.yaml
+# following Semantic Versioning (MAJOR.MINOR.PATCH).
+version: 0.1.0
+
+# The version of the Python application packaged inside the container image.
+# Informational metadata displayed when running `helm list`.
+appVersion: "1.0.0"
+
+keywords:
+  - python
+  - fastapi
+  - postgresql
+  - crossplane
+  - gitops
+  - observability
+
+maintainers:
+  - name: Coffee Tracker Engineering Lab

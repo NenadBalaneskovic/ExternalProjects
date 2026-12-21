@@ -1,0 +1,56 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: CompositeResourceDefinition
+metadata:
+  # Must follow the pattern: <plural>.<group>
+  name: xcoffeedatabases.database.coffeetracker.io
+spec:
+  group: database.coffeetracker.io
+  names:
+    kind: XCoffeeDatabase
+    plural: xcoffeedatabases
+  # claimNames exposes a namespace-scoped "CoffeeDatabase" resource for app teams
+  claimNames:
+    kind: CoffeeDatabase
+    plural: coffeedatabases
+  # Defines the secret keys automatically exposed to the application namespace
+  connectionSecretKeys:
+    - DB_HOST
+    - DB_PORT
+    - DB_NAME
+    - DB_USER
+    - DB_PASSWORD
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                parameters:
+                  type: object
+                  properties:
+                    databaseName:
+                      type: string
+                      description: "Logical PostgreSQL database name to create"
+                      default: "coffee_db"
+                    username:
+                      type: string
+                      description: "Application database user role"
+                      default: "coffee_user"
+                    password:
+                      type: string
+                      description: "Application user password written to the K8s Secret"
+                    storageSize:
+                      type: string
+                      description: "Persistent volume size for PostgreSQL data"
+                      default: "1Gi"
+                  required:
+                    - databaseName
+                    - username
+                    - password
+              required:
+                - parameters
