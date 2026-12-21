@@ -1,0 +1,14 @@
+apiVersion: database.coffeetracker.io/v1alpha1
+kind: CoffeeDatabase
+metadata:
+  name: coffee-tracker-db
+  namespace: default
+spec:
+  parameters:
+    databaseName: coffee_db
+    username: coffee_user
+    password: "CoffeeLoverSecurePass2026!"
+    storageSize: "1Gi"
+  # Tells Crossplane the exact name of the K8s Secret to create in 'default'
+  writeConnectionSecretToRef:
+    name: coffee-db-secret

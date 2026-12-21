@@ -1,0 +1,1255 @@
+nenadbalaneskovic@fedora:~/Schreibtisch$ sudo dnf install -y podman git helm kubernetes-client python3-jupyterlab gh
+[sudo] Passwort für nenadbalaneskovic: 
+Paketquellen aktualisieren und laden:
+ Fedora 45 - x86_64 - Updates                                                   100% |  33.7 KiB/s |   6.1 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Nonfree - Updates                                   100% |  44.7 KiB/s |   8.0 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Nonfree                                             100% |  44.5 KiB/s |   8.6 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Free - Updates                                      100% |  47.1 KiB/s |   7.9 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Free                                                100% |  52.2 KiB/s |   8.5 KiB |  00m00s
+ Fedora 45 openh264 (From Cisco) - x86_64                                       100% |   6.0 KiB/s | 986.0   B |  00m00s
+ Fedora 45 - x86_64                                                             100% | 130.8 KiB/s |  19.9 KiB |  00m00s
+ Docker CE Stable - x86_64                                                      100% |  18.6 KiB/s |   2.0 KiB |  00m00s
+ Visual Studio Code                                                             100% |  23.9 KiB/s |   1.5 KiB |  00m00s
+ NetBird                                                                        100% |  24.5 KiB/s |   2.1 KiB |  00m00s
+Paketquellen geladen.
+Das Paket „podman-5:6.2.1-1.fc45.x86_64“ ist bereits installiert.
+Das Paket „git-2.56.1-1.fc45.x86_64“ ist bereits installiert.
+Das Paket „helm-4.2.2-1.fc45.x86_64“ ist bereits installiert.
+Das Paket „kubernetes1.36-client-1.36.8-2.fc45.x86_64“ ist bereits installiert.
+
+Paket                                  Architektur    Version                                Paketquelle           Größe
+Wird installiert:
+ gh                                    x86_64         0:2.104.0-1.fc45                       updates            40.0 MiB
+ jupyterlab                            noarch         0:4.6.6-1.fc45                         updates            39.0 MiB
+Abhängigkeiten werden installiert:
+ GraphicsMagick                        x86_64         0:1.3.45-11.fc45                       fedora              5.1 MiB
+ GraphicsMagick-c++                    x86_64         0:1.3.45-11.fc45                       fedora            506.3 KiB
+ boost-filesystem                      x86_64         0:1.90.0-13.fc45                       fedora            159.7 KiB
+ inkscape-libs                         x86_64         0:1.4.4-5.fc45                         fedora             25.9 MiB
+ lib2geom                              x86_64         0:1.4-7.fc45                           fedora              1.1 MiB
+ pandoc-common                         noarch         0:3.7.0.2-40.fc45                      fedora              2.0 MiB
+ python-jupyter-filesystem             noarch         0:5.9.0-4.fc45                         fedora              0.0   B
+ python3-appdirs                       noarch         0:1.4.4-33.fc45                        fedora             68.5 KiB
+ python3-argon2-cffi                   noarch         0:23.1.0-12.fc45                       fedora             73.5 KiB
+ python3-argon2-cffi-bindings          x86_64         0:21.2.0-17.fc45                       fedora             55.2 KiB
+ python3-arrow                         noarch         0:1.4.0-4.fc45                         fedora            641.0 KiB
+ python3-asttokens                     noarch         0:3.0.1-4.fc45                         fedora            200.3 KiB
+ python3-async-lru                     noarch         0:2.3.0-3.fc45                         fedora             53.8 KiB
+ python3-attrs                         noarch         0:26.1.0-4.fc45                        fedora            441.4 KiB
+ python3-babel                         noarch         0:2.19.0-1.fc45                        updates            32.9 MiB
+ python3-beautifulsoup4                noarch         0:4.15.0-2.fc45                        fedora              1.1 MiB
+ python3-bleach                        noarch         0:6.4.0-2.fc45                         fedora            193.5 KiB
+ python3-bleach+css                    noarch         0:6.4.0-2.fc45                         fedora              0.0   B
+ python3-comm                          noarch         0:0.2.3-6.fc45                         fedora             36.5 KiB
+ python3-cssselect                     noarch         0:1.4.0-2.fc45                         fedora            282.0 KiB
+ python3-decorator                     noarch         0:5.3.1-1.fc45                         fedora             87.4 KiB
+ python3-defusedxml                    noarch         0:0.7.1-25.fc45                        fedora            197.8 KiB
+ python3-executing                     noarch         0:2.2.1-7.fc45                         fedora            301.4 KiB
+ python3-fastjsonschema                noarch         0:2.21.2-5.fc45                        fedora            195.3 KiB
+ python3-fqdn                          noarch         0:1.5.1-23.fc45                        fedora             37.3 KiB
+ python3-html5lib                      noarch         1:1.1-39.fc45                          fedora              1.5 MiB
+ python3-inkex                         noarch         0:1.4.0^20250307git89726a33-8.fc45     fedora              1.8 MiB
+ python3-ipykernel                     noarch         0:7.2.0-3.fc45                         fedora              1.0 MiB
+ python3-ipython                       noarch         0:9.16.1-1.fc45                        fedora              5.1 MiB
+ python3-ipython-pygments-lexers       noarch         0:1.1.1-8.fc45                         fedora             39.4 KiB
+ python3-isoduration                   noarch         0:20.11.0-18.fc45                      fedora             58.7 KiB
+ python3-jedi                          noarch         0:0.20.0-4.fc45                        fedora             14.8 MiB
+ python3-jinja2                        noarch         0:3.1.6-10.fc45                        fedora              3.3 MiB
+ python3-json-logger                   noarch         0:4.1.0-3.fc45                         fedora             83.7 KiB
+ python3-json5                         noarch         0:0.15.0-1.fc45                        fedora            370.4 KiB
+ python3-jsonpointer                   noarch         0:2.4-11.fc45                          fedora             46.0 KiB
+ python3-jsonschema                    noarch         0:4.26.0-10.fc45                       fedora            923.6 KiB
+ python3-jsonschema+format-nongpl      noarch         0:4.26.0-10.fc45                       fedora              0.0   B
+ python3-jsonschema-specifications     noarch         0:2025.9.1-4.fc45                      fedora             46.1 KiB
+ python3-jupyter-builder               noarch         0:1.2.3-1.fc45                         updates             2.8 MiB
+ python3-jupyter-client                noarch         0:8.8.0-4.fc45                         fedora              1.0 MiB
+ python3-jupyter-core                  noarch         0:5.9.0-4.fc45                         fedora            219.2 KiB
+ python3-jupyter-events                noarch         0:0.12.1-3.fc45                        fedora            101.0 KiB
+ python3-jupyter-lsp                   noarch         0:2.3.1-3.fc45                         fedora            463.8 KiB
+ python3-jupyter-server                noarch         0:2.20.0-2.fc45                        fedora              3.0 MiB
+ python3-jupyter-server-terminals      noarch         0:0.5.4-4.fc45                         fedora             73.2 KiB
+ python3-jupyterlab-server             noarch         0:2.28.1-2.fc45                        updates           429.5 KiB
+ python3-jupyterlab_pygments           noarch         0:0.3.0-15.fc45                        fedora             62.1 KiB
+ python3-lark                          noarch         0:1.2.2-10.fc45                        fedora              1.4 MiB
+ python3-lxml                          x86_64         0:6.1.1-7.fc45                         fedora              5.8 MiB
+ python3-markupsafe                    x86_64         0:3.0.2-10.fc45                        fedora             62.8 KiB
+ python3-matplotlib-inline             noarch         0:0.2.2-3.fc45                         fedora             40.8 KiB
+ python3-mistune                       noarch         0:3.3.4-1.fc45                         updates           694.0 KiB
+ python3-nbclient                      noarch         0:0.11.0-2.fc45                        fedora            235.0 KiB
+ python3-nbconvert                     noarch         0:7.17.1-2.fc45                        fedora              1.2 MiB
+ python3-nbformat                      noarch         0:5.11.1-1.fc45                        fedora            561.0 KiB
+ python3-nest-asyncio                  noarch         0:1.6.0-13.fc45                        fedora             26.0 KiB
+ python3-notebook-shim                 noarch         0:0.2.4-11.fc45                        fedora             67.7 KiB
+ python3-pandocfilters                 noarch         0:1.5.1-14.fc45                        fedora             39.0 KiB
+ python3-parso                         noarch         0:0.8.7-3.fc45                         fedora            924.4 KiB
+ python3-prometheus_client             noarch         0:0.23.0-7.fc45                        updates           429.4 KiB
+ python3-prompt-toolkit                noarch         0:3.0.52-5.fc45                        fedora              4.3 MiB
+ python3-pure-eval                     noarch         0:0.2.3-10.fc45                        fedora            107.5 KiB
+ python3-pygments                      noarch         0:2.20.0-5.fc45                        fedora             11.3 MiB
+ python3-pyserial                      noarch         0:3.5-25.fc45                          fedora            875.1 KiB
+ python3-pytzdata                      noarch         0:2020.1-33.fc45                       fedora             36.9 KiB
+ python3-pyzmq                         x86_64         0:27.3.0-1.fc45                        updates             1.4 MiB
+ python3-referencing                   noarch         0:0.37.0-4.fc45                        fedora            339.6 KiB
+ python3-rfc3339-validator             noarch         0:0.1.4-24.fc45                        fedora              9.9 KiB
+ python3-rfc3986-validator             noarch         0:0.1.1-30.fc45                        fedora             12.6 KiB
+ python3-rfc3987-syntax                noarch         0:1.1.0-5.fc45                         fedora             29.7 KiB
+ python3-rpds-py                       x86_64         0:2026.6.3-6.fc45                      fedora            704.4 KiB
+ python3-scour                         noarch         0:0.38.2-19.fc45                       fedora            414.7 KiB
+ python3-send2trash                    noarch         0:2.1.0-3.fc45                         fedora             68.1 KiB
+ python3-soupsieve                     noarch         0:4.1.5-1.fc45                         updates           493.6 KiB
+ python3-stack-data                    noarch         0:0.6.3-21.fc45                        fedora            227.0 KiB
+ python3-terminado                     noarch         0:0.18.1-11.fc45                       fedora            136.2 KiB
+ python3-tinycss2                      noarch         0:1.5.1-4.fc45                         fedora            271.0 KiB
+ python3-tornado                       x86_64         0:6.5.7-4.fc45                         fedora              5.5 MiB
+ python3-traitlets                     noarch         0:5.16.0-1.fc45                        fedora              1.1 MiB
+ python3-uri-template                  noarch         0:1.3.0-8.fc45                         fedora             90.4 KiB
+ python3-webcolors                     noarch         0:24.11.1-9.fc45                       fedora             88.6 KiB
+ python3-webencodings                  noarch         0:0.5.1-35.fc45                        fedora             87.1 KiB
+ python3-websocket-client              noarch         0:1.9.0-3.fc45                         fedora            673.6 KiB
+ urw-base35-fonts-legacy               noarch         0:20200910-29.fc45                     fedora              4.3 MiB
+Schwache Abhängigkeiten werden installiert:
+ inkscape                              x86_64         0:1.4.4-5.fc45                         fedora            160.8 MiB
+ pandoc-cli                            x86_64         0:3.7.0.2-41.fc45                      fedora            204.2 MiB
+ python3-netifaces                     x86_64         0:0.11.0-19.fc45                       fedora             41.5 KiB
+
+Transaktionszusammenfassung:
+ Zu installieren:        90 Pakete
+
+Die vollständige Größe eingehender Pakete ist 114 MiB. Heruntergeladen werden müssen 114 MiB.
+Nach dieser Operation werden 596 MiB mehr benötigt (596 MiB werden installiert, 0 B werden entfernt).
+[ 1/90] python-jupyter-filesystem-0:5.9.0-4.fc45.noarch                         100% | 377.4 KiB/s |   9.4 KiB |  00m00s
+[ 2/90] python3-async-lru-0:2.3.0-3.fc45.noarch                                 100% | 976.8 KiB/s |  26.4 KiB |  00m00s
+[ 3/90] python3-ipykernel-0:7.2.0-3.fc45.noarch                                 100% |   1.4 MiB/s | 267.6 KiB |  00m00s
+[ 4/90] python3-jupyter-core-0:5.9.0-4.fc45.noarch                              100% |   1.7 MiB/s |  82.9 KiB |  00m00s
+[ 5/90] python3-jinja2-0:3.1.6-10.fc45.noarch                                   100% |   2.1 MiB/s | 642.7 KiB |  00m00s
+[ 6/90] python3-jupyter-lsp-0:2.3.1-3.fc45.noarch                               100% |   1.8 MiB/s | 165.6 KiB |  00m00s
+[ 7/90] python3-notebook-shim-0:0.2.4-11.fc45.noarch                            100% | 840.2 KiB/s |  40.3 KiB |  00m00s
+[ 8/90] python3-jupyter-server-0:2.20.0-2.fc45.noarch                           100% |   2.0 MiB/s | 633.3 KiB |  00m00s
+[ 9/90] python3-traitlets-0:5.16.0-1.fc45.noarch                                100% |   3.3 MiB/s | 229.4 KiB |  00m00s
+[10/90] python3-tornado-0:6.5.7-4.fc45.x86_64                                   100% |   2.9 MiB/s | 978.5 KiB |  00m00s
+[11/90] python3-comm-0:0.2.3-6.fc45.noarch                                      100% |   1.8 MiB/s |  21.8 KiB |  00m00s
+[12/90] python3-ipython-0:9.16.1-1.fc45.noarch                                  100% |   6.9 MiB/s |   1.2 MiB |  00m00s
+[13/90] python3-jupyter-client-0:8.8.0-4.fc45.noarch                            100% |   5.1 MiB/s | 259.5 KiB |  00m00s
+[14/90] python3-matplotlib-inline-0:0.2.2-3.fc45.noarch                         100% |   1.4 MiB/s |  25.0 KiB |  00m00s
+[15/90] python3-nest-asyncio-0:1.6.0-13.fc45.noarch                             100% |   1.2 MiB/s |  19.4 KiB |  00m00s
+[16/90] python3-markupsafe-0:3.0.2-10.fc45.x86_64                               100% |   1.6 MiB/s |  31.9 KiB |  00m00s
+[17/90] python3-argon2-cffi-0:23.1.0-12.fc45.noarch                             100% |   2.0 MiB/s |  41.0 KiB |  00m00s
+[18/90] python3-jupyter-events-0:0.12.1-3.fc45.noarch                           100% |   2.1 MiB/s |  52.9 KiB |  00m00s
+[19/90] python3-jupyter-server-terminals-0:0.5.4-4.fc45.noarch                  100% |   1.4 MiB/s |  37.8 KiB |  00m00s
+[20/90] python3-jupyter-builder-0:1.2.3-1.fc45.noarch                           100% |   2.5 MiB/s | 899.2 KiB |  00m00s
+[21/90] python3-nbconvert-0:7.17.1-2.fc45.noarch                                100% |   5.3 MiB/s | 364.3 KiB |  00m00s
+[22/90] python3-nbformat-0:5.11.1-1.fc45.noarch                                 100% |   2.4 MiB/s | 150.4 KiB |  00m00s
+[23/90] python3-send2trash-0:2.1.0-3.fc45.noarch                                100% |   2.0 MiB/s |  48.0 KiB |  00m00s
+[24/90] python3-terminado-0:0.18.1-11.fc45.noarch                               100% |   1.7 MiB/s |  44.8 KiB |  00m00s
+[25/90] python3-websocket-client-0:1.9.0-3.fc45.noarch                          100% |   5.3 MiB/s | 191.2 KiB |  00m00s
+[26/90] python3-ipython-pygments-lexers-0:1.1.1-8.fc45.noarch                   100% | 724.2 KiB/s |  21.7 KiB |  00m00s
+[27/90] python3-prompt-toolkit-0:3.0.52-5.fc45.noarch                           100% |   2.2 MiB/s | 910.3 KiB |  00m00s
+[28/90] python3-jedi-0:0.20.0-4.fc45.noarch                                     100% |   5.5 MiB/s |   4.1 MiB |  00m01s
+[29/90] python3-stack-data-0:0.6.3-21.fc45.noarch                               100% |   1.8 MiB/s |  65.5 KiB |  00m00s
+[30/90] python3-argon2-cffi-bindings-0:21.2.0-17.fc45.x86_64                    100% | 457.9 KiB/s |  27.5 KiB |  00m00s
+[31/90] python3-json-logger-0:4.1.0-3.fc45.noarch                               100% | 757.0 KiB/s |  40.9 KiB |  00m00s
+[32/90] python3-jsonschema+format-nongpl-0:4.26.0-10.fc45.noarch                100% | 143.4 KiB/s |   9.2 KiB |  00m00s
+[33/90] python3-jsonschema-0:4.26.0-10.fc45.noarch                              100% |   2.8 MiB/s | 226.9 KiB |  00m00s
+[34/90] python3-referencing-0:0.37.0-4.fc45.noarch                              100% |   1.2 MiB/s |  88.0 KiB |  00m00s
+[35/90] python3-pygments-0:2.20.0-5.fc45.noarch                                 100% |   3.5 MiB/s |   2.7 MiB |  00m01s
+[36/90] python3-rfc3339-validator-0:0.1.4-24.fc45.noarch                        100% | 228.5 KiB/s |  14.9 KiB |  00m00s
+[37/90] python3-rfc3986-validator-0:0.1.1-30.fc45.noarch                        100% | 451.9 KiB/s |  14.9 KiB |  00m00s
+[38/90] python3-beautifulsoup4-0:4.15.0-2.fc45.noarch                           100% |   5.2 MiB/s | 252.6 KiB |  00m00s
+[39/90] python3-bleach+css-0:6.4.0-2.fc45.noarch                                100% | 176.5 KiB/s |   8.5 KiB |  00m00s
+[40/90] python3-bleach-0:6.4.0-2.fc45.noarch                                    100% |   1.9 MiB/s |  68.3 KiB |  00m00s
+[41/90] python3-defusedxml-0:0.7.1-25.fc45.noarch                               100% |   1.6 MiB/s |  58.9 KiB |  00m00s
+[42/90] python3-jupyterlab_pygments-0:0.3.0-15.fc45.noarch                      100% | 841.7 KiB/s |  30.3 KiB |  00m00s
+[43/90] python3-nbclient-0:0.11.0-2.fc45.noarch                                 100% |   1.9 MiB/s |  70.1 KiB |  00m00s
+[44/90] python3-pandocfilters-0:1.5.1-14.fc45.noarch                            100% | 591.1 KiB/s |  21.3 KiB |  00m00s
+[45/90] python3-fastjsonschema-0:2.21.2-5.fc45.noarch                           100% |   1.8 MiB/s |  66.2 KiB |  00m00s
+[46/90] python3-parso-0:0.8.7-3.fc45.noarch                                     100% |   4.4 MiB/s | 218.6 KiB |  00m00s
+[47/90] python3-asttokens-0:3.0.1-4.fc45.noarch                                 100% |   1.2 MiB/s |  60.3 KiB |  00m00s
+[48/90] python3-executing-0:2.2.1-7.fc45.noarch                                 100% |   1.9 MiB/s |  78.5 KiB |  00m00s
+[49/90] python3-pure-eval-0:0.2.3-10.fc45.noarch                                100% |   1.0 MiB/s |  39.8 KiB |  00m00s
+[50/90] python3-fqdn-0:1.5.1-23.fc45.noarch                                     100% | 619.0 KiB/s |  22.3 KiB |  00m00s
+[51/90] python3-isoduration-0:20.11.0-18.fc45.noarch                            100% |   1.2 MiB/s |  40.7 KiB |  00m00s
+[52/90] python3-jsonpointer-0:2.4-11.fc45.noarch                                100% | 671.1 KiB/s |  21.5 KiB |  00m00s
+[53/90] python3-rfc3987-syntax-0:1.1.0-5.fc45.noarch                            100% | 661.1 KiB/s |  19.8 KiB |  00m00s
+[54/90] python3-uri-template-0:1.3.0-8.fc45.noarch                              100% |   1.2 MiB/s |  37.6 KiB |  00m00s
+[55/90] python3-webcolors-0:24.11.1-9.fc45.noarch                               100% |   1.2 MiB/s |  38.9 KiB |  00m00s
+[56/90] jupyterlab-0:4.6.6-1.fc45.noarch                                        100% |   4.7 MiB/s |  12.9 MiB |  00m03s
+[57/90] python3-attrs-0:26.1.0-4.fc45.noarch                                    100% |   2.7 MiB/s | 140.8 KiB |  00m00s
+[58/90] python3-jsonschema-specifications-0:2025.9.1-4.fc45.noarch              100% |   1.0 MiB/s |  27.6 KiB |  00m00s
+[59/90] python3-rpds-py-0:2026.6.3-6.fc45.x86_64                                100% |   7.7 MiB/s | 293.1 KiB |  00m00s
+[60/90] python3-html5lib-1:1.1-39.fc45.noarch                                   100% |   5.4 MiB/s | 295.4 KiB |  00m00s
+[61/90] python3-webencodings-0:0.5.1-35.fc45.noarch                             100% | 992.6 KiB/s |  31.8 KiB |  00m00s
+[62/90] python3-tinycss2-0:1.5.1-4.fc45.noarch                                  100% | 669.8 KiB/s |  76.4 KiB |  00m00s
+[63/90] python3-arrow-0:1.4.0-4.fc45.noarch                                     100% |   3.5 MiB/s | 167.7 KiB |  00m00s
+[64/90] python3-pytzdata-0:2020.1-33.fc45.noarch                                100% | 559.4 KiB/s |  23.5 KiB |  00m00s
+[65/90] python3-lxml-0:6.1.1-7.fc45.x86_64                                      100% |   7.5 MiB/s |   1.7 MiB |  00m00s
+[66/90] python3-lark-0:1.2.2-10.fc45.noarch                                     100% |   2.7 MiB/s | 399.4 KiB |  00m00s
+[67/90] python3-json5-0:0.15.0-1.fc45.noarch                                    100% |   2.1 MiB/s |  73.5 KiB |  00m00s
+[68/90] python3-jupyterlab-server-0:2.28.1-2.fc45.noarch                        100% | 978.5 KiB/s | 139.9 KiB |  00m00s
+[69/90] python3-prometheus_client-0:0.23.0-7.fc45.noarch                        100% |   1.4 MiB/s | 150.8 KiB |  00m00s
+[70/90] python3-decorator-0:5.3.1-1.fc45.noarch                                 100% |   1.0 MiB/s |  34.1 KiB |  00m00s
+[71/90] python3-mistune-0:3.3.4-1.fc45.noarch                                   100% | 808.6 KiB/s | 194.1 KiB |  00m00s
+[72/90] python3-soupsieve-0:4.1.5-1.fc45.noarch                                 100% |   1.7 MiB/s | 148.2 KiB |  00m00s
+[73/90] python3-pyzmq-0:27.3.0-1.fc45.x86_64                                    100% |   2.0 MiB/s | 436.0 KiB |  00m00s
+[74/90] python3-netifaces-0:0.11.0-19.fc45.x86_64                               100% | 757.0 KiB/s |  23.5 KiB |  00m00s
+[75/90] gh-0:2.104.0-1.fc45.x86_64                                              100% |   5.8 MiB/s |  12.0 MiB |  00m02s
+[76/90] inkscape-libs-0:1.4.4-5.fc45.x86_64                                     100% |   5.6 MiB/s |   7.6 MiB |  00m01s
+[77/90] python3-appdirs-0:1.4.4-33.fc45.noarch                                  100% |   1.1 MiB/s |  24.0 KiB |  00m00s
+[78/90] python3-inkex-0:1.4.0^20250307git89726a33-8.fc45.noarch                 100% |   6.4 MiB/s | 514.2 KiB |  00m00s
+[79/90] GraphicsMagick-c++-0:1.3.45-11.fc45.x86_64                              100% |   4.0 MiB/s | 131.0 KiB |  00m00s
+[80/90] boost-filesystem-0:1.90.0-13.fc45.x86_64                                100% |   2.8 MiB/s |  72.6 KiB |  00m00s
+[81/90] lib2geom-0:1.4-7.fc45.x86_64                                            100% |   7.4 MiB/s | 433.6 KiB |  00m00s
+[82/90] python3-cssselect-0:1.4.0-2.fc45.noarch                                 100% |   2.6 MiB/s |  60.8 KiB |  00m00s
+[83/90] python3-pyserial-0:3.5-25.fc45.noarch                                   100% |   5.8 MiB/s | 230.6 KiB |  00m00s
+[84/90] python3-scour-0:0.38.2-19.fc45.noarch                                   100% |   4.1 MiB/s | 130.5 KiB |  00m00s
+[85/90] GraphicsMagick-0:1.3.45-11.fc45.x86_64                                  100% |   7.5 MiB/s |   1.7 MiB |  00m00s
+[86/90] inkscape-0:1.4.4-5.fc45.x86_64                                          100% |   4.9 MiB/s |  18.3 MiB |  00m04s
+[87/90] urw-base35-fonts-legacy-0:20200910-29.fc45.noarch                       100% |   8.5 MiB/s |   3.0 MiB |  00m00s
+[88/90] pandoc-common-0:3.7.0.2-40.fc45.noarch                                  100% |   6.4 MiB/s | 593.8 KiB |  00m00s
+[89/90] python3-babel-0:2.19.0-1.fc45.noarch                                    100% |   1.8 MiB/s |   7.5 MiB |  00m04s
+[90/90] pandoc-cli-0:3.7.0.2-41.fc45.x86_64                                     100% |  11.2 MiB/s |  28.7 MiB |  00m03s
+------------------------------------------------------------------------------------------------------------------------
+[90/90] Gesamt                                                                  100% |  11.5 MiB/s | 113.8 MiB |  00m10s
+Transaktion wird ausgeführt
+[ 1/92] Paketdateien verifizieren                                               100% | 305.0   B/s |  90.0   B |  00m00s
+[ 2/92] Transaktion vorbereiten                                                 100% | 101.0   B/s |  90.0   B |  00m01s
+[ 3/92] python3-traitlets-0:5.16.0-1.fc45.noarch wird installiert               100% |  72.0 MiB/s |   1.1 MiB |  00m00s
+[ 4/92] python3-jupyter-core-0:5.9.0-4.fc45.noarch wird installiert             100% |   7.9 MiB/s | 227.7 KiB |  00m00s
+[ 5/92] python3-tornado-0:6.5.7-4.fc45.x86_64 wird installiert                  100% | 186.4 MiB/s |   5.6 MiB |  00m00s
+[ 6/92] python-jupyter-filesystem-0:5.9.0-4.fc45.noarch wird installiert        100% | 412.5 KiB/s |   2.1 KiB |  00m00s
+[ 7/92] python3-pygments-0:2.20.0-5.fc45.noarch wird installiert                100% | 101.2 MiB/s |  11.5 MiB |  00m00s
+[ 8/92] python3-pyzmq-0:27.3.0-1.fc45.x86_64 wird installiert                   100% |  62.2 MiB/s |   1.4 MiB |  00m00s
+[ 9/92] python3-jupyter-client-0:8.8.0-4.fc45.noarch wird installiert           100% |  31.6 MiB/s |   1.0 MiB |  00m00s
+[10/92] python3-webencodings-0:0.5.1-35.fc45.noarch wird installiert            100% |  17.9 MiB/s |  91.9 KiB |  00m00s
+[11/92] python3-tinycss2-0:1.5.1-4.fc45.noarch wird installiert                 100% |  45.3 MiB/s | 278.5 KiB |  00m00s
+[12/92] python3-html5lib-1:1.1-39.fc45.noarch wird installiert                  100% | 116.0 MiB/s |   1.5 MiB |  00m00s
+[13/92] python3-bleach-0:6.4.0-2.fc45.noarch wird installiert                   100% |  39.1 MiB/s | 200.2 KiB |  00m00s
+[14/92] python3-terminado-0:0.18.1-11.fc45.noarch wird installiert              100% |  27.7 MiB/s | 141.6 KiB |  00m00s
+[15/92] python3-matplotlib-inline-0:0.2.2-3.fc45.noarch wird installiert        100% |  11.0 MiB/s |  45.1 KiB |  00m00s
+[16/92] python3-lxml-0:6.1.1-7.fc45.x86_64 wird installiert                     100% | 202.1 MiB/s |   5.9 MiB |  00m00s
+[17/92] python3-beautifulsoup4-0:4.15.0-2.fc45.noarch wird installiert          100% | 135.5 MiB/s |   1.1 MiB |  00m00s
+[18/92] python3-soupsieve-0:4.1.5-1.fc45.noarch wird installiert                100% |  97.7 MiB/s | 500.3 KiB |  00m00s
+[19/92] python3-rpds-py-0:2026.6.3-6.fc45.x86_64 wird installiert               100% | 115.3 MiB/s | 708.3 KiB |  00m00s
+[20/92] python3-attrs-0:26.1.0-4.fc45.noarch wird installiert                   100% |  55.6 MiB/s | 455.7 KiB |  00m00s
+[21/92] python3-referencing-0:0.37.0-4.fc45.noarch wird installiert             100% |  56.8 MiB/s | 349.2 KiB |  00m00s
+[22/92] python3-rfc3986-validator-0:0.1.1-30.fc45.noarch wird installiert       100% |   5.0 MiB/s |  15.3 KiB |  00m00s
+[23/92] python3-rfc3339-validator-0:0.1.4-24.fc45.noarch wird installiert       100% |   4.1 MiB/s |  12.7 KiB |  00m00s
+[24/92] python3-markupsafe-0:3.0.2-10.fc45.x86_64 wird installiert              100% |  16.4 MiB/s |  67.1 KiB |  00m00s
+[25/92] python3-jinja2-0:3.1.6-10.fc45.noarch wird installiert                  100% | 183.5 MiB/s |   3.3 MiB |  00m00s
+[26/92] python3-jsonschema-specifications-0:2025.9.1-4.fc45.noarch wird install 100% |   9.0 MiB/s |  55.5 KiB |  00m00s
+[27/92] python3-jsonschema-0:4.26.0-10.fc45.noarch wird installiert             100% |  29.0 MiB/s | 948.6 KiB |  00m00s
+[28/92] python3-jupyter-server-terminals-0:0.5.4-4.fc45.noarch wird installiert 100% |  13.0 MiB/s |  79.8 KiB |  00m00s
+[29/92] python3-bleach+css-0:6.4.0-2.fc45.noarch wird installiert               100% |  60.5 KiB/s | 124.0   B |  00m00s
+[30/92] python3-ipython-pygments-lexers-0:1.1.1-8.fc45.noarch wird installiert  100% |  13.6 MiB/s |  41.7 KiB |  00m00s
+[31/92] python3-jupyterlab_pygments-0:0.3.0-15.fc45.noarch wird installiert     100% |  13.5 MiB/s |  69.3 KiB |  00m00s
+[32/92] python3-jupyter-builder-0:1.2.3-1.fc45.noarch wird installiert          100% |  82.7 MiB/s |   2.8 MiB |  00m00s
+[33/92] pandoc-common-0:3.7.0.2-40.fc45.noarch wird installiert                 100% |  62.4 MiB/s |   2.1 MiB |  00m00s
+[34/92] urw-base35-fonts-legacy-0:20200910-29.fc45.noarch wird installiert      100% |  44.2 MiB/s |   4.3 MiB |  00m00s
+[35/92] GraphicsMagick-0:1.3.45-11.fc45.x86_64 wird installiert                 100% |  56.4 MiB/s |   5.2 MiB |  00m00s
+[36/92] GraphicsMagick-c++-0:1.3.45-11.fc45.x86_64 wird installiert             100% |  38.1 MiB/s | 507.2 KiB |  00m00s
+[37/92] python3-scour-0:0.38.2-19.fc45.noarch wird installiert                  100% |  11.7 MiB/s | 420.0 KiB |  00m00s
+[38/92] python3-pyserial-0:3.5-25.fc45.noarch wird installiert                  100% |  20.4 MiB/s | 897.0 KiB |  00m00s
+[39/92] python3-cssselect-0:1.4.0-2.fc45.noarch wird installiert                100% |  31.1 MiB/s | 286.3 KiB |  00m00s
+[40/92] python3-inkex-0:1.4.0^20250307git89726a33-8.fc45.noarch wird installier 100% |  60.7 MiB/s |   1.9 MiB |  00m00s
+[41/92] lib2geom-0:1.4-7.fc45.x86_64 wird installiert                           100% | 117.3 MiB/s |   1.1 MiB |  00m00s
+[42/92] boost-filesystem-0:1.90.0-13.fc45.x86_64 wird installiert               100% |  26.2 MiB/s | 160.8 KiB |  00m00s
+[43/92] inkscape-libs-0:1.4.4-5.fc45.x86_64 wird installiert                    100% | 290.6 MiB/s |  25.9 MiB |  00m00s
+[44/92] python3-appdirs-0:1.4.4-33.fc45.noarch wird installiert                 100% |   6.9 MiB/s |  70.9 KiB |  00m00s
+[45/92] python3-babel-0:2.19.0-1.fc45.noarch wird installiert                   100% | 130.8 MiB/s |  33.1 MiB |  00m00s
+[46/92] python3-decorator-0:5.3.1-1.fc45.noarch wird installiert                100% |  12.7 MiB/s |  90.7 KiB |  00m00s
+[47/92] python3-prometheus_client-0:0.23.0-7.fc45.noarch wird installiert       100% |  31.2 MiB/s | 447.7 KiB |  00m00s
+[48/92] python3-mistune-0:3.3.4-1.fc45.noarch wird installiert                  100% |  15.3 MiB/s | 719.2 KiB |  00m00s
+[49/92] python3-json5-0:0.15.0-1.fc45.noarch wird installiert                   100% |  46.0 MiB/s | 376.4 KiB |  00m00s
+[50/92] python3-pytzdata-0:2020.1-33.fc45.noarch wird installiert               100% |   6.8 MiB/s |  41.7 KiB |  00m00s
+[51/92] python3-arrow-0:1.4.0-4.fc45.noarch wird installiert                    100% |  63.4 MiB/s | 648.7 KiB |  00m00s
+[52/92] python3-isoduration-0:20.11.0-18.fc45.noarch wird installiert           100% |   7.5 MiB/s |  69.6 KiB |  00m00s
+[53/92] python3-lark-0:1.2.2-10.fc45.noarch wird installiert                    100% |  68.1 MiB/s |   1.4 MiB |  00m00s
+[54/92] python3-rfc3987-syntax-0:1.1.0-5.fc45.noarch wird installiert           100% |   5.5 MiB/s |  33.6 KiB |  00m00s
+[55/92] python3-webcolors-0:24.11.1-9.fc45.noarch wird installiert              100% |  13.1 MiB/s |  93.9 KiB |  00m00s
+[56/92] python3-uri-template-0:1.3.0-8.fc45.noarch wird installiert             100% |  15.5 MiB/s |  95.4 KiB |  00m00s
+[57/92] python3-jsonpointer-0:2.4-11.fc45.noarch wird installiert               100% |   1.4 MiB/s |  49.0 KiB |  00m00s
+[58/92] python3-fqdn-0:1.5.1-23.fc45.noarch wird installiert                    100% |   6.6 MiB/s |  40.4 KiB |  00m00s
+[59/92] python3-jsonschema+format-nongpl-0:4.26.0-10.fc45.noarch wird installie 100% |  30.3 KiB/s | 124.0   B |  00m00s
+[60/92] python3-pure-eval-0:0.2.3-10.fc45.noarch wird installiert               100% |  18.3 MiB/s | 112.4 KiB |  00m00s
+[61/92] python3-executing-0:2.2.1-7.fc45.noarch wird installiert                100% |  37.6 MiB/s | 307.7 KiB |  00m00s
+[62/92] python3-asttokens-0:3.0.1-4.fc45.noarch wird installiert                100% |  28.8 MiB/s | 206.3 KiB |  00m00s
+[63/92] python3-stack-data-0:0.6.3-21.fc45.noarch wird installiert              100% |  32.4 MiB/s | 232.5 KiB |  00m00s
+[64/92] python3-parso-0:0.8.7-3.fc45.noarch wird installiert                    100% |  26.2 MiB/s | 940.6 KiB |  00m00s
+[65/92] python3-jedi-0:0.20.0-4.fc45.noarch wird installiert                    100% |  26.3 MiB/s |  16.1 MiB |  00m01s
+[66/92] python3-fastjsonschema-0:2.21.2-5.fc45.noarch wird installiert          100% |  33.1 MiB/s | 203.5 KiB |  00m00s
+[67/92] python3-nbformat-0:5.11.1-1.fc45.noarch wird installiert                100% |  17.4 MiB/s | 589.3 KiB |  00m00s
+[68/92] python3-nbclient-0:0.11.0-2.fc45.noarch wird installiert                100% |   9.4 MiB/s | 241.6 KiB |  00m00s
+[69/92] python3-pandocfilters-0:1.5.1-14.fc45.noarch wird installiert           100% |  13.4 MiB/s |  41.2 KiB |  00m00s
+[70/92] python3-defusedxml-0:0.7.1-25.fc45.noarch wird installiert              100% |  33.6 MiB/s | 206.2 KiB |  00m00s
+[71/92] python3-nbconvert-0:7.17.1-2.fc45.noarch wird installiert               100% |  28.0 MiB/s |   1.3 MiB |  00m00s
+[72/92] python3-json-logger-0:4.1.0-3.fc45.noarch wird installiert              100% |  17.7 MiB/s |  90.8 KiB |  00m00s
+[73/92] python3-jupyter-events-0:0.12.1-3.fc45.noarch wird installiert          100% |   4.1 MiB/s | 110.3 KiB |  00m00s
+[74/92] python3-argon2-cffi-bindings-0:21.2.0-17.fc45.x86_64 wird installiert   100% |  14.5 MiB/s |  59.3 KiB |  00m00s
+[75/92] python3-argon2-cffi-0:23.1.0-12.fc45.noarch wird installiert            100% |  13.1 MiB/s |  80.6 KiB |  00m00s
+[76/92] python3-prompt-toolkit-0:3.0.52-5.fc45.noarch wird installiert          100% |  97.3 MiB/s |   4.4 MiB |  00m00s
+[77/92] python3-ipython-0:9.16.1-1.fc45.noarch wird installiert                 100% |  54.6 MiB/s |   5.2 MiB |  00m00s
+[78/92] python3-websocket-client-0:1.9.0-3.fc45.noarch wird installiert         100% |  21.2 MiB/s | 694.9 KiB |  00m00s
+[79/92] python3-send2trash-0:2.1.0-3.fc45.noarch wird installiert               100% |   2.8 MiB/s |  78.5 KiB |  00m00s
+[80/92] python3-jupyter-server-0:2.20.0-2.fc45.noarch wird installiert          100% |  63.0 MiB/s |   3.1 MiB |  00m00s
+[81/92] python3-jupyter-lsp-0:2.3.1-3.fc45.noarch wird installiert              100% |  34.8 MiB/s | 499.4 KiB |  00m00s
+[82/92] python3-notebook-shim-0:0.2.4-11.fc45.noarch wird installiert           100% |  18.8 MiB/s |  76.9 KiB |  00m00s
+[83/92] python3-jupyterlab-server-0:2.28.1-2.fc45.noarch wird installiert       100% |  48.7 MiB/s | 449.2 KiB |  00m00s
+[84/92] python3-nest-asyncio-0:1.6.0-13.fc45.noarch wird installiert            100% |  13.8 MiB/s |  28.2 KiB |  00m00s
+[85/92] python3-comm-0:0.2.3-6.fc45.noarch wird installiert                     100% |  12.9 MiB/s |  39.5 KiB |  00m00s
+[86/92] python3-ipykernel-0:7.2.0-3.fc45.noarch wird installiert                100% |  78.4 MiB/s |   1.0 MiB |  00m00s
+[87/92] python3-async-lru-0:2.3.0-3.fc45.noarch wird installiert                100% |   9.2 MiB/s |  56.5 KiB |  00m00s
+[88/92] jupyterlab-0:4.6.6-1.fc45.noarch wird installiert                       100% | 288.1 MiB/s |  39.2 MiB |  00m00s
+[89/92] inkscape-0:1.4.4-5.fc45.x86_64 wird installiert                         100% | 259.9 MiB/s | 161.7 MiB |  00m01s
+[90/92] pandoc-cli-0:3.7.0.2-41.fc45.x86_64 wird installiert                    100% | 585.1 MiB/s | 204.2 MiB |  00m00s
+[91/92] python3-netifaces-0:0.11.0-19.fc45.x86_64 wird installiert              100% |   7.2 MiB/s |  43.9 KiB |  00m00s
+[92/92] gh-0:2.104.0-1.fc45.x86_64 wird installiert                             100% |  23.5 MiB/s |  40.1 MiB |  00m02s
+Abgeschlossen!
+nenadbalaneskovic@fedora:~/Schreibtisch$ 
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+nenadbalaneskovic@fedora:~/Schreibtisch$ curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-latest.x86_64.rpm
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100 49.25M 100 49.25M   0      0  9.87M      0   00:04   00:04          9.54M
+nenadbalaneskovic@fedora:~/Schreibtisch$ sudo dnf install ./minikube-latest.x86_64.rpm --nogpgcheck
+Paketquellen aktualisieren und laden:
+Letzte Metadatenprüfung: 0:07:02 am 2026-12-21 12:49:18.
+Paketquellen geladen.
+Paket                                 Architektur    Version                                Paketquelle            Größe
+Wird installiert:
+ minikube                             x86_64         0:1.39.0-0                             @commandline       136.0 MiB
+
+Transaktionszusammenfassung:
+ Zu installieren:         1 Paket
+
+Die vollständige Größe eingehender Pakete ist 49 MiB. Heruntergeladen werden müssen 0 B.
+Nach dieser Operation werden 136 MiB mehr benötigt (136 MiB werden installiert, 0 B werden entfernt).
+Ist dies in Ordnung? [j/N]: y
+Transaktion wird ausgeführt
+[1/3] Paketdateien verifizieren                                                 100% |   5.0   B/s |   1.0   B |  00m00s
+[2/3] Transaktion vorbereiten                                                   100% |   1.0   B/s |   1.0   B |  00m01s
+[3/3] minikube-0:1.39.0-0.x86_64 wird installiert                               100% | 171.9 MiB/s | 136.0 MiB |  00m01s
+Warnung: Übersprungene OpenPGP-Prüfungen für 1 Paket aus der Paketquelle: @commandline
+Abgeschlossen!
+nenadbalaneskovic@fedora:~/Schreibtisch$ minikube version
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10 
+
+>>>>>>>>>>>>>>>>>
+
+nenadbalaneskovic@fedora:~/Schreibtisch$ cat /sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/cgroup.controllers
+cpu io memory pids
+nenadbalaneskovic@fedora:~/Schreibtisch$ sudo mkdir -p /etc/systemd/system/user@.service.d
+printf '[Service]\nDelegate=cpu cpuset io memory pids\n' | sudo tee /etc/systemd/system/user@.service.d/delegate.conf
+sudo systemctl daemon-reload
+[sudo] Passwort für nenadbalaneskovic: 
+[Service]
+Delegate=cpu cpuset io memory pids
+nenadbalaneskovic@fedora:~/Schreibtisch$ systemctl show "user@$(id -u).service" -p Delegate
+cat "/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service/cgroup.controllers"
+Delegate=yes
+cpuset cpu io memory pids
+nenadbalaneskovic@fedora:~/Schreibtisch$ 
+
+>>>>>>>>>>>>>>>>>>>>>>>
+
+nenadbalaneskovic@fedora:~/Schreibtisch$ mkdir -p ~/cloud-native-coffee-tracker && cd ~/cloud-native-coffee-tracker
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ mv ~/Schreibtisch/Project_46_Cloud_Native_Coffee_Tracker.ipynb .
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ ls
+Project_46_Cloud_Native_Coffee_Tracker.ipynb
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ git init -b main
+Leeres Git-Repository in /home/nenadbalaneskovic/Schreibtisch/cloud-native-coffee-tracker/.git/ initialisiert
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ git remote add origin https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ git config user.name "Nenad Balaneskovic"
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ git config user.email "balaneskovic@gmx.net"
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ gh auth login
+? Where do you use GitHub? GitHub.com
+! Did you know that expiring tokens can be requested with --expiring? Read more at https://gh.io/gh-expiring-tokens
+? How would you like to authenticate GitHub CLI? Login with a web browser
+? What is your preferred protocol for Git operations on this host? HTTPS
+? Authenticate Git with your GitHub credentials? Yes
+
+! One-time code (F46B-BB1B) copied to clipboard
+Press Enter to open https://github.com/login/device in your browser... 
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+✓ Logged in as NenadBalaneskovic
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ gh auth setup-git
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ 
+
+>>>>>>>>>>>>
+
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ cd /home/nenadbalaneskovic/Schreibtisch
+git init -b main
+git remote add origin https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+git remote -v
+Leeres Git-Repository in /home/nenadbalaneskovic/Schreibtisch/.git/ initialisiert
+origin	https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git (fetch)
+origin	https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git (push)
+nenadbalaneskovic@fedora:~/cloud-native-coffee-tracker$ cd /home/nenadbalaneskovic/Schreibtisch
+git init -b main
+git remote add origin https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+git remote -v
+Leeres Git-Repository in /home/nenadbalaneskovic/Schreibtisch/.git/ initialisiert
+origin	https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git (fetch)
+origin	https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git (push)
+nenadbalaneskovic@fedora:~/Schreibtisch$ git config --global user.name "Nenad Balaneskovic"
+git config --global user.email "balaneskovic@gmx.net"
+nenadbalaneskovic@fedora:~/Schreibtisch$ git config --global --list
+credential.https://github.com.helper=
+credential.https://github.com.helper=!/usr/bin/gh auth git-credential
+credential.https://gist.github.com.helper=
+credential.https://gist.github.com.helper=!/usr/bin/gh auth git-credential
+user.name=Nenad Balaneskovic
+user.email=balaneskovic@gmx.net
+>>>>>>>>>>>>>>>>>>>>
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl get pods -A
+NAMESPACE     NAME                               READY   STATUS    RESTARTS       AGE
+default       hello-64bc89c744-rzn5w             1/1     Running   1 (106s ago)   41d
+kube-system   coredns-559f6c778d-zdxth           1/1     Running   1 (106s ago)   41d
+kube-system   etcd-minikube                      1/1     Running   1 (106s ago)   41d
+kube-system   kindnet-tj5xt                      1/1     Running   1 (106s ago)   41d
+kube-system   kube-apiserver-minikube            1/1     Running   1 (106s ago)   41d
+kube-system   kube-controller-manager-minikube   1/1     Running   1 (106s ago)   41d
+kube-system   kube-proxy-bnbj8                   1/1     Running   1 (106s ago)   41d
+kube-system   kube-scheduler-minikube            1/1     Running   1 (106s ago)   41d
+kube-system   storage-provisioner   
+>>>>>>>>>>>>>>>>>>>>>
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl get sts,po,pvc -n default
+kubectl logs coffee-postgres-0 -n default --tail=50
+NAME                               READY   AGE
+statefulset.apps/coffee-postgres   1/1     6m23s
+
+NAME                         READY   STATUS    RESTARTS      AGE
+pod/coffee-postgres-0        1/1     Running   0             6m23s
+pod/hello-64bc89c744-rzn5w   1/1     Running   1 (13m ago)   41d
+
+NAME                                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-coffee-postgres-0   Bound    pvc-aff1a890-a035-4fbc-b0f3-1b3db2cb582a   1Gi        RWO            standard       <unset>                 6m23s
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: line 0: locale: not found
+2026-12-21 13:53:17.842 UTC [37] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data/pgdata -l logfile start
+
+waiting for server to start....2026-12-21 13:53:19.592 UTC [43] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-21 13:53:19.594 UTC [43] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-21 13:53:19.599 UTC [46] LOG:  database system was shut down at 2026-12-21 13:53:18 UTC
+2026-12-21 13:53:19.604 UTC [43] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-21 13:53:19.732 UTC [43] LOG:  received fast shutdown request
+2026-12-21 13:53:19.733 UTC [43] LOG:  aborting any active transactions
+2026-12-21 13:53:19.736 UTC [43] LOG:  background worker "logical replication launcher" (PID 49) exited with exit code 1
+2026-12-21 13:53:19.736 UTC [44] LOG:  shutting down
+2026-12-21 13:53:19.738 UTC [44] LOG:  checkpoint starting: shutdown immediate
+2026-12-21 13:53:20.099 UTC [44] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.053 s, sync=0.300 s, total=0.363 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+2026-12-21 13:53:20.106 UTC [43] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-21 13:53:20.159 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-21 13:53:20.159 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-21 13:53:20.159 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-21 13:53:20.164 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-21 13:53:20.168 UTC [59] LOG:  database system was shut down at 2026-12-21 13:53:20 UTC
+2026-12-21 13:53:20.174 UTC [1] LOG:  database system is ready to accept connections
+2026-12-21 13:58:20.268 UTC [57] LOG:  checkpoint starting: time
+2026-12-21 13:58:24.523 UTC [57] LOG:  checkpoint complete: wrote 45 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.216 s, sync=0.016 s, total=4.256 s; sync files=12, longest=0.003 s, average=0.002 s; distance=252 kB, estimate=252 kB; lsn=0/1988F68, redo lsn=0/1988F30
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl rollout status statefulset/coffee-postgres -n default --timeout=120s
+partitioned roll out complete: 1 new pods have been updated...
+ 
+
+>>>>>>>>>>>>>>>>>>>
+nenadbalaneskovic@fedora:~/Schreibtisch$ cd /home/nenadbalaneskovic/Schreibtisch
+gh repo create NenadBalaneskovic/cloud-native-coffee-tracker --private --source=. --remote=origin --push
+✓ Created repository NenadBalaneskovic/cloud-native-coffee-tracker on github.com
+  https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker
+X Unable to add remote "origin"
+nenadbalaneskovic@fedora:~/Schreibtisch$ git remote -v
+origin	https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git (fetch)
+origin	https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git (push)
+nenadbalaneskovic@fedora:~/Schreibtisch$ ^C
+nenadbalaneskovic@fedora:~/Schreibtisch$ cd /home/nenadbalaneskovic/Schreibtisch
+git status
+git add app crossplane helm argocd monitoring README.md .gitignore
+git commit -m "Add generated Coffee Tracker stack"
+git branch -M main
+git push -u origin main
+Auf Branch main
+Unversionierte Dateien:
+  (benutzen Sie "git add <Datei>...", um die Änderungen zum Commit vorzumerken)
+	CoffeeTrackerLogs.txt
+	DockerfileBookTests/
+	GreekPanorama.jpg
+	HPCQC_70/
+	"Passw\303\266rter.kdbx"
+	Project_46_Cloud_Native_Coffee_Tracker.ipynb
+	QC_Kubernetes1.png
+	QC_Kubernetes2.png
+	"Wiederherstellungsschl\303\274ssel_xPlatformChat.txt"
+	cloud-native-coffee-tracker/
+	jupyterlab-venv.sh
+	minikube-latest.x86_64.rpm
+	mlops-venv.sh
+
+nichts zum Commit vorgemerkt, aber es gibt unversionierte Dateien
+(benutzen Sie "git add" zum Versionieren)
+Schwerwiegend: Pfadspezifikation 'monitoring' stimmt mit keinen Dateien überein
+Auf Branch main
+Unversionierte Dateien:
+  (benutzen Sie "git add <Datei>...", um die Änderungen zum Commit vorzumerken)
+	CoffeeTrackerLogs.txt
+	DockerfileBookTests/
+	GreekPanorama.jpg
+	HPCQC_70/
+	"Passw\303\266rter.kdbx"
+	Project_46_Cloud_Native_Coffee_Tracker.ipynb
+	QC_Kubernetes1.png
+	QC_Kubernetes2.png
+	"Wiederherstellungsschl\303\274ssel_xPlatformChat.txt"
+	cloud-native-coffee-tracker/
+	jupyterlab-venv.sh
+	minikube-latest.x86_64.rpm
+	mlops-venv.sh
+
+nichts zum Commit vorgemerkt, aber es gibt unversionierte Dateien
+(benutzen Sie "git add" zum Versionieren)
+Objekte aufzählen: 28, fertig.
+Zähle Objekte: 100% (28/28), fertig.
+Delta-Kompression verwendet bis zu 24 Threads.
+Komprimiere Objekte: 100% (27/27), fertig.
+Schreibe Objekte: 100% (28/28), 9.09 KiB | 4.54 MiB/s, fertig.
+Gesamt 28 (Delta 1), Wiederverwendet 0 (Delta 0), Paket wiederverwendet 0 (von 0)
+remote: Resolving deltas: 100% (1/1), done.
+To https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+ * [new branch]      main -> main
+Branch 'main' folgt nun 'origin/main'.
+nenadbalaneskovic@fedora:~/Schreibtisch$
+
+>>>>>>>>>>>>>>>>>>>>
+
+nenadbalaneskovic@fedora:~/Schreibtisch$ gh repo edit NenadBalaneskovic/cloud-native-coffee-tracker \
+  --visibility public \
+  --accept-visibility-change-consequences
+✓ Edited repository NenadBalaneskovic/cloud-native-coffee-tracker
+nenadbalaneskovic@fedora:~/Schreibtisch$ gh repo view NenadBalaneskovic/cloud-native-coffee-tracker --json visibility
+{
+  "visibility": "PUBLIC"
+}
+
+>>>>>>>>>>>>>>>
+nenadbalaneskovic@fedora:~/Schreibtisch$ sudo tee /etc/sysctl.d/99-inotify.conf <<'EOF'
+fs.inotify.max_user_instances = 8192
+fs.inotify.max_user_watches = 1048576
+EOF
+sudo sysctl --system
+[sudo] Passwort für nenadbalaneskovic: 
+fs.inotify.max_user_instances = 8192
+fs.inotify.max_user_watches = 1048576
+* Applying /usr/lib/sysctl.d/10-default-yama-scope.conf ...
+* Applying /usr/lib/sysctl.d/10-map-count.conf ...
+* Applying /usr/lib/sysctl.d/50-coredump.conf ...
+* Applying /usr/lib/sysctl.d/50-default.conf ...
+* Applying /usr/lib/sysctl.d/50-libkcapi-optmem_max.conf ...
+* Applying /usr/lib/sysctl.d/50-pid-max.conf ...
+* Applying /usr/lib/sysctl.d/60-libvirtd.conf ...
+* Applying /etc/sysctl.d/99-inotify.conf ...
+* Applying /etc/sysctl.d/99-sysctl.conf ...
+* Applying /etc/sysctl.conf ...
+kernel.yama.ptrace_scope = 0
+vm.max_map_count = 1048576
+kernel.core_pattern = |/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I
+kernel.core_pipe_limit = 16
+fs.suid_dumpable = 2
+kernel.sysrq = 16
+kernel.core_uses_pid = 1
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.enp129s0.rp_filter = 2
+net.ipv4.conf.lo.rp_filter = 2
+net.ipv4.conf.wlp130s0f0.rp_filter = 2
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.enp129s0.accept_source_route = 0
+net.ipv4.conf.lo.accept_source_route = 0
+net.ipv4.conf.wlp130s0f0.accept_source_route = 0
+net.ipv4.conf.default.promote_secondaries = 1
+net.ipv4.conf.enp129s0.promote_secondaries = 1
+net.ipv4.conf.lo.promote_secondaries = 1
+net.ipv4.conf.wlp130s0f0.promote_secondaries = 1
+net.ipv4.ping_group_range = 0 2147483647
+net.core.default_qdisc = fq_codel
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+fs.protected_regular = 1
+fs.protected_fifos = 1
+net.core.optmem_max = 81920
+kernel.pid_max = 4194304
+fs.aio-max-nr = 1048576
+fs.inotify.max_user_instances = 8192
+fs.inotify.max_user_watches = 1048576
+nenadbalaneskovic@fedora:~/Schreibtisch$ minikube ssh -- "cat /proc/sys/fs/inotify/max_user_instances /proc/sys/fs/inotify/max_user_watches"
+minikube ssh -- "echo 8192 | sudo tee /proc/sys/fs/inotify/max_user_instances"
+8192
+1048576
+tee: /proc/sys/fs/inotify/max_user_instances: Permission denied
+8192
+ssh: Process exited with status 1
+nenadbalaneskovic@fedora:~/Schreibtisch$ ^C
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl delete pod -n monitoring prometheus-prometheus-kube-prometheus-prometheus-0 --ignore-not-found
+kubectl get pods -n monitoring -w
+pod "prometheus-prometheus-kube-prometheus-prometheus-0" deleted from monitoring namespace
+NAME                                                  READY   STATUS     RESTARTS   AGE
+prometheus-grafana-6f6fd5f7bd-4g4p8                   3/3     Running    0          13m
+prometheus-kube-prometheus-operator-d56bdf699-6t2zz   1/1     Running    0          13m
+prometheus-kube-state-metrics-8b868455d-mhsbm         1/1     Running    0          13m
+prometheus-prometheus-kube-prometheus-prometheus-0    0/2     Init:0/1   0          0s
+prometheus-prometheus-kube-prometheus-prometheus-0    0/2     Init:0/1   0          1s
+prometheus-prometheus-kube-prometheus-prometheus-0    0/2     Init:0/1   0          1s
+prometheus-prometheus-kube-prometheus-prometheus-0    0/2     PodInitializing   0          1s
+prometheus-prometheus-kube-prometheus-prometheus-0    1/2     Running           0          14s
+prometheus-prometheus-kube-prometheus-prometheus-0    1/2     Running           0          16s
+prometheus-prometheus-kube-prometheus-prometheus-0    1/2     Running           0          16s
+prometheus-prometheus-kube-prometheus-prometheus-0    2/2     Running           0          16s
+
+nenadbalaneskovic@fedora:~/Schreibtischkubectl get application monitoring-stack -n argocdcd
+NAME               SYNC STATUS   HEALTH STATUS
+monitoring-stack   Synced        Healthy
+
+
+>>>>>>>>>>>>>>>>>>>>>>
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl get svc -n monitoring | grep grafana
+prometheus-grafana                      ClusterIP   10.106.250.223   <none>        80/TCP              21m
+
+Separate terminal:
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80
+Forwarding from 127.0.0.1:3000 -> 3000
+Forwarding from [::1]:3000 -> 3000
+
+previos terminal:
+nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl get secret -n monitoring prometheus-grafana -o jsonpath="{.data.admin-password}" | base64 -d; echo
+coffee-admin-password
+
+
+>>>>>>>>>>>>>>>>>>
+
+
+
+>>>>>>>>>>>>>>>>>>>> JUPYTER-LOGS
+📁 Notebook folder : /home/nenadbalaneskovic/Schreibtisch
+📁 Repository root : /home/nenadbalaneskovic/Schreibtisch  (NOT a git repository yet - see manual Step 2)
+✅ Helpers ready. Pinned versions: Crossplane 2.0.2, function-patch-and-transform v0.8.2, Argo CD v3.1.12, kube-prometheus-stack 75.4.0
+---
+$ git remote get-url origin
+🐙 GitHub repository for ArgoCD: https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+$ git config user.name
+$ git config user.email
+---
+🖥️  OS            : Fedora release 45 (Forty Five)
+🧠 RAM           : 63707 MB total, 56842 MB available
+$ getenforce
+🛡️  SELinux       : Enforcing
+$ stat -fc %T /sys/fs/cgroup/
+🧱 cgroup fs     : cgroup2fs (expected: cgroup2fs)
+$ podman info --format '{{.Host.Security.Rootless}}'
+🔒 Podman rootless: true
+🛠️  Required tools:
+$ podman --version
+   ✅ podman    podman version 6.2.1
+$ kubectl version --client
+   ✅ kubectl   Client Version: v1.36.8
+$ minikube version --short
+   ✅ minikube  v1.39.0
+$ helm version --short
+   ✅ helm      v4.2.2+gb05881c
+$ git --version
+   ✅ git       git version 2.56.1
+🧰 Optional tools: k9s ✅, jq ✅, curl ✅
+✅ All required tools are installed.
+---
+$ systemctl --user enable --now podman.socket
+Created symlink '/home/nenadbalaneskovic/.config/systemd/user/sockets.target.wants/podman.socket' → '/usr/lib/systemd/user/podman.socket'.
+🧱 Delegated cgroup controllers: cpu cpuset io memory pids
+📐 Minikube sizing: 4 CPUs, 7168 MB
+$ minikube config set rootless true
+$ minikube status
+$ minikube start --driver=podman --container-runtime=containerd --cpus=4 --memory=7168
+* minikube v1.39.0 auf Fedora 45
+  - MINIKUBE_ROOTLESS=true
+* Verwende den Treiber podman basierend auf dem existierenden Profil
+! Die Speichergröße eines existierenden Minikube Clusters kann nicht geändert werden. Bitte löschen Sie den Cluster zuerst.
+! Die Anzahl der CPUs eines existierenden Minikube Clusters kann nicht geändert werden. Bitte löschen Sie den Cluster zuerst.
+* Starte "minikube" primary control-plane Node im "minikube" Cluster
+* Ziehe Base Image v0.0.51 ...
+E1221 14:45:21.345052   23900 cache.go:238] Error downloading kic artifacts:  not yet implemented, see issue #8426
+* Vorbereiten von Kubernetes v1.37.0 auf containerd 2.3.4...
+* Verifiziere Kubernetes Komponenten...
+  - Verwende Image gcr.io/k8s-minikube/storage-provisioner:v5
+* Addons aktiviert: storage-provisioner, default-storageclass
+* Fertig! kubectl ist jetzt für die standardmäßige (default) Verwendung des Clusters "minikube" und des Namespaces "default" konfiguriert
+$ kubectl config use-context minikube
+Switched to context "minikube".
+$ kubectl wait --for=condition=Ready node --all --timeout=180s
+node/minikube condition met
+$ kubectl get nodes -o wide
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                  CONTAINER-RUNTIME
+minikube   Ready    control-plane   41d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.3.9-300.fc45.x86_64 (amd64)   containerd://2.3.4
+'NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                  CONTAINER-RUNTIME\nminikube   Ready    control-plane   41d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.3.9-300.fc45.x86_64 (amd64)   containerd://2.3.4'
+---
+✅ Generated all application source files and Containerfile in app/
+✅ Generated .gitignore and README.md
+---
+$ podman build -t localhost/coffee-tracker:v1 -f app/Containerfile app/
+STEP 1/12: FROM docker.io/library/python:3.11-slim-bookworm
+Trying to pull docker.io/library/python:3.11-slim-bookworm...
+Getting image source signatures
+Copying blob sha256:0741e9ab4be08052b474be4751bfe2fba79de6cd78fce7f8f587ab026a77bab8
+Copying blob sha256:c018e305cfbcb771f6746af547f204fe7a5ecb698edc25d859bdbfb30cb72f99
+Copying blob sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200
+Copying blob sha256:f4644834a55281ef91e355dc9c3b17f28ddf5a19d9e7585b422537855136ee84
+Copying config sha256:e484a11851bc58292c6755ef9eb188c1a21601083ad015b13b279105ff4c7d65
+Writing manifest to image destination
+STEP 2/12: LABEL org.opencontainers.image.title="Cloud-Native Coffee Tracker"
+--> 91f0cf941bfb
+STEP 3/12: LABEL org.opencontainers.image.version="1.0.0"
+--> 11b823987e42
+STEP 4/12: ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_NO_CACHE_DIR=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+--> f8e740a620fe
+STEP 5/12: WORKDIR /app
+--> 478e56eafd39
+STEP 6/12: RUN groupadd --gid 1001 coffeeuser &&     useradd --uid 1001 --gid 1001 --shell /bin/bash --create-home coffeeuser
+--> 1b224b99c0dc
+STEP 7/12: COPY requirements.txt .
+--> 4b8129958e82
+STEP 8/12: RUN pip install --no-cache-dir -r requirements.txt
+Collecting fastapi==0.115.6 (from -r requirements.txt (line 1))
+  Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn==0.34.0 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting psycopg2-binary==2.9.10 (from -r requirements.txt (line 3))
+  Downloading psycopg2_binary-2.9.10-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting pydantic==2.10.4 (from -r requirements.txt (line 4))
+  Downloading pydantic-2.10.4-py3-none-any.whl.metadata (29 kB)
+Collecting prometheus-fastapi-instrumentator==7.0.2 (from -r requirements.txt (line 5))
+  Downloading prometheus_fastapi_instrumentator-7.0.2-py3-none-any.whl.metadata (13 kB)
+Collecting prometheus-client==0.21.1 (from -r requirements.txt (line 6))
+  Downloading prometheus_client-0.21.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting click>=7.0 (from uvicorn==0.34.0->uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn==0.34.0->uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic==2.10.4->-r requirements.txt (line 4))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.27.2 (from pydantic==2.10.4->-r requirements.txt (line 4))
+  Downloading pydantic_core-2.27.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+Collecting httptools>=0.6.3 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting pyyaml>=5.1 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+Collecting watchfiles>=0.13 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting websockets>=10.4 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.8/94.8 kB 8.9 MB/s eta 0:00:00
+Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.3/62.3 kB 19.7 MB/s eta 0:00:00
+Downloading psycopg2_binary-2.9.10-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 9.6 MB/s eta 0:00:00
+Downloading pydantic-2.10.4-py3-none-any.whl (431 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 431.8/431.8 kB 13.7 MB/s eta 0:00:00
+Downloading prometheus_fastapi_instrumentator-7.0.2-py3-none-any.whl (18 kB)
+Downloading prometheus_client-0.21.1-py3-none-any.whl (54 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.7/54.7 kB 26.6 MB/s eta 0:00:00
+Downloading pydantic_core-2.27.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 13.0 MB/s eta 0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 18.1 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 13.0 MB/s eta 0:00:00
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 12.7 MB/s eta 0:00:00
+Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.2/73.2 kB 16.4 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 20.9 MB/s eta 0:00:00
+Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 12.8 MB/s eta 0:00:00
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 12.6 MB/s eta 0:00:00
+Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 12.9 MB/s eta 0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 14.8 MB/s eta 0:00:00
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 15.4 MB/s eta 0:00:00
+Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, psycopg2-binary, prometheus-client, idna, httptools, h11, click, annotated-types, uvicorn, pydantic-core, anyio, watchfiles, starlette, pydantic, prometheus-fastapi-instrumentator, fastapi
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.6 h11-0.16.0 httptools-0.9.0 idna-3.22 prometheus-client-0.21.1 prometheus-fastapi-instrumentator-7.0.2 psycopg2-binary-2.9.10 pydantic-2.10.4 pydantic-core-2.27.2 python-dotenv-1.2.4 pyyaml-6.0.5 starlette-0.41.3 typing-extensions-4.16.0 uvicorn-0.34.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+--> abf9dd3930d1
+STEP 9/12: COPY --chown=coffeeuser:coffeeuser main.py database.py models.py ./
+--> 7caa1f933961
+STEP 10/12: USER 1001
+--> a5f51b5cf9a9
+STEP 11/12: EXPOSE 8000
+--> 631270995869
+STEP 12/12: CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+COMMIT localhost/coffee-tracker:v1
+--> db4bf9ad1914
+Successfully tagged localhost/coffee-tracker:v1
+db4bf9ad1914de2308c7589737e4d5becafcafb5f3b0c7de1c96346fc270668e
+$ podman run --rm localhost/coffee-tracker:v1 id
+uid=1001(coffeeuser) gid=1001(coffeeuser) groups=1001(coffeeuser)
+$ podman save -o /tmp/coffee-tracker-v1.tar localhost/coffee-tracker:v1
+Copying blob sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2
+Copying blob sha256:22984515bfb747d37271977881c453945a4cd4bb2058422d5d07aa5f62520e2b
+Copying blob sha256:75395b4cc77dd879c89d781b22cecfb2870c3c6f5a91bcd7bb340f598c55fd30
+Copying blob sha256:108a555d30ec9ce0dfc9159a6f616e694953b5c7f122427d2adeb9ec8e399733
+Copying blob sha256:38669830a52ad5b94fa08a77084481a20b9a7db34584c6ebe21d9168b27c9264
+Copying blob sha256:6abe65e83e5ab15a7844df732f22acf39794ad6646180f16c797d5da15c7cf58
+Copying blob sha256:53450b3fcbd3d70b30d57f307f2b282ec1d15f65a5f48a0477b6a2f558ac5ffe
+Copying blob sha256:99102326f6c20891aeadf5455cf0d3e3d5a58106cf3386addb6478fade38b52d
+Copying config sha256:db4bf9ad1914de2308c7589737e4d5becafcafb5f3b0c7de1c96346fc270668e
+Writing manifest to image destination
+$ minikube image load /tmp/coffee-tracker-v1.tar
+$ minikube image ls
+✅ coffee-tracker:v1 is available inside Minikube.
+---
+✅ Generated Crossplane v2 manifests in crossplane/
+---
+$ helm repo add crossplane-stable https://charts.crossplane.io/stable
+"crossplane-stable" has been added to your repositories
+$ helm repo update
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "crossplane-stable" chart repository
+Update Complete. ⎈Happy Helming!⎈
+$ helm upgrade --install crossplane crossplane-stable/crossplane --namespace crossplane-system --create-namespace --version 2.0.2 --wait --timeout 5m
+Release "crossplane" does not exist. Installing it now.
+NAME: crossplane
+LAST DEPLOYED: Mon Dec 21 14:51:48 2026
+NAMESPACE: crossplane-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+Release: crossplane
+
+Chart Name: crossplane
+Chart Description: Crossplane is an open source Kubernetes add-on that enables platform teams to assemble infrastructure from multiple vendors, and expose higher level self-service APIs for application teams to consume.
+Chart Version: 2.0.2
+Chart Application Version: 2.0.2
+
+Kube Version: v1.37.0
+$ kubectl apply -f crossplane/00-rbac.yaml
+clusterrole.rbac.authorization.k8s.io/crossplane-compose-coffee-database created
+$ kubectl apply -f crossplane/01-function.yaml
+function.pkg.crossplane.io/function-patch-and-transform created
+$ kubectl wait --for=condition=Healthy function/function-patch-and-transform --timeout=300s
+function.pkg.crossplane.io/function-patch-and-transform condition met
+$ kubectl get pods -n crossplane-system
+NAME                                                         READY   STATUS    RESTARTS   AGE
+crossplane-ddd7fccdf-b9mqj                                   1/1     Running   0          29s
+crossplane-rbac-manager-6f9959664b-l9nhx                     1/1     Running   0          29s
+function-patch-and-transform-c05a9add149b-75c7b797c7-lrqr9   1/1     Running   0          7s
+
+'NAME                                                         READY   STATUS    RESTARTS   AGE\ncrossplane-ddd7fccdf-b9mqj                                   1/1     Running   0          29s\ncrossplane-rbac-manager-6f9959664b-l9nhx                     1/1     Running   0          29s\nfunction-patch-and-transform-c05a9add149b-75c7b797c7-lrqr9   1/1     Running   0          7s'
+---
+secret/coffee-postgres-credentials unchanged
+secret/coffee-db-secret unchanged
+$ kubectl apply -f crossplane/02-xrd.yaml
+compositeresourcedefinition.apiextensions.crossplane.io/coffeedatabases.database.coffeetracker.io unchanged
+$ kubectl wait --for=condition=Established xrd/coffeedatabases.database.coffeetracker.io --timeout=180s
+compositeresourcedefinition.apiextensions.crossplane.io/coffeedatabases.database.coffeetracker.io condition met
+$ kubectl apply -f crossplane/03-composition.yaml
+composition.apiextensions.crossplane.io/coffee-postgres configured
+⏳ Waiting for: CoffeeDatabase CRD (max 120s)
+   ✓ CoffeeDatabase CRD
+$ kubectl apply -f crossplane/04-coffeedatabase.yaml
+coffeedatabase.database.coffeetracker.io/coffee-tracker-db unchanged
+$ kubectl wait --for=condition=Ready coffeedatabase.database.coffeetracker.io/coffee-tracker-db -n default --timeout=300s
+coffeedatabase.database.coffeetracker.io/coffee-tracker-db condition met
+$ kubectl rollout status statefulset/coffee-postgres -n default --timeout=240s
+partitioned roll out complete: 1 new pods have been updated...
+$ kubectl exec -n default coffee-postgres-0 -- psql -U coffee_user -d coffee_db -c 'select current_user, current_database();'
+ current_user | current_database 
+--------------+------------------
+ coffee_user  | coffee_db
+(1 row)
+
+$ kubectl get coffeedatabases,statefulsets,svc,pvc,secrets -n default
+NAME                                                         SYNCED   READY   COMPOSITION       AGE
+coffeedatabase.database.coffeetracker.io/coffee-tracker-db   True     True    coffee-postgres   15m
+
+NAME                               READY   AGE
+statefulset.apps/coffee-postgres   1/1     15m
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/coffee-postgres   ClusterIP   10.106.233.226   <none>        5432/TCP       15m
+service/hello             NodePort    10.104.40.108    <none>        80:32278/TCP   41d
+service/kubernetes        ClusterIP   10.96.0.1        <none>        443/TCP        41d
+
+NAME                                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-coffee-postgres-0   Bound    pvc-aff1a890-a035-4fbc-b0f3-1b3db2cb582a   1Gi        RWO            standard       <unset>                 15m
+
+NAME                                 TYPE     DATA   AGE
+secret/coffee-db-secret              Opaque   5      15m
+secret/coffee-postgres-credentials   Opaque   3      15m
+✅ PostgreSQL provisioned by Crossplane; secret 'coffee-db-secret' is ready for the app.
+---
+✅ Generated Helm chart in helm/coffee-tracker/
+---
+$ helm lint ./helm/coffee-tracker
+==> Linting ./helm/coffee-tracker
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+$ helm upgrade --install coffee-tracker ./helm/coffee-tracker -n default --wait --timeout 3m
+Release "coffee-tracker" does not exist. Installing it now.
+NAME: coffee-tracker
+LAST DEPLOYED: Mon Dec 21 15:12:27 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+$ kubectl get pods -n default -l app.kubernetes.io/name=coffee-tracker
+NAME                              READY   STATUS    RESTARTS   AGE
+coffee-tracker-59c7d4ff99-bn6bh   1/1     Running   0          11s
+🔌 port-forward 'coffee-api': http(s)://localhost:8000 -> svc/coffee-tracker:80
+GET http://localhost:8000/healthz -> 200
+{
+  "status": "healthy",
+  "database": "connected"
+}
+POST http://localhost:8000/coffees -> 201
+{
+  "id": 1,
+  "bean_name": "Kenya Nyeri AA",
+  "roastery": "Five Elephant",
+  "origin_country": "Kenya",
+  "brew_method": "Espresso",
+  "rating": 5,
+  "tasting_notes": "Blackcurrant, grapefruit",
+  "created_at": "2026-12-21T14:12:39.503534Z"
+}
+POST http://localhost:8000/coffees -> 201
+{
+  "id": 2,
+  "bean_name": "Ethiopia Guji",
+  "roastery": "Tim Wendelboe",
+  "origin_country": "Ethiopia",
+  "brew_method": "V60",
+  "rating": 4,
+  "tasting_notes": "Jasmine, peach",
+  "created_at": "2026-12-21T14:12:39.535154Z"
+}
+✅ 2 coffee log(s) stored in PostgreSQL.
+coffee_tastings_logged_total 2.0
+coffee_tastings_logged_created 1.7978623523955023e+09
+coffee_logs_created_total{brew_method="Espresso",roastery="Five Elephant"} 1.0
+coffee_logs_created_total{brew_method="V60",roastery="Tim Wendelboe"} 1.0
+coffee_logs_created_created{brew_method="Espresso",roastery="Five Elephant"} 1.797862359519947e+09
+coffee_logs_created_created{brew_method="V60",roastery="Tim Wendelboe"} 1.7978623595396464e+09
+coffee_rating_score_count 2.0
+coffee_rating_score_sum 9.0
+coffee_rating_score_created 1.7978623523955512e+09
+$ helm uninstall coffee-tracker -n default
+release "coffee-tracker" uninstalled
+✅ Smoke test passed. Temporary Helm release removed (ArgoCD takes over in Section 4).
+---
+✅ Generated argocd/app-coffee-tracker.yaml
+[main (Root-Commit) 1bc9885] Add generated Coffee Tracker stack
+ 20 files changed, 650 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 app/.containerignore
+ create mode 100644 app/Containerfile
+ create mode 100644 app/database.py
+ create mode 100644 app/main.py
+ create mode 100644 app/models.py
+ create mode 100644 app/requirements.txt
+ create mode 100644 argocd/app-coffee-tracker.yaml
+ create mode 100644 crossplane/00-rbac.yaml
+ create mode 100644 crossplane/01-function.yaml
+ create mode 100644 crossplane/02-xrd.yaml
+ create mode 100644 crossplane/03-composition.yaml
+ create mode 100644 crossplane/04-coffeedatabase.yaml
+ create mode 100644 helm/coffee-tracker/Chart.yaml
+ create mode 100644 helm/coffee-tracker/templates/_helpers.tpl
+ create mode 100644 helm/coffee-tracker/templates/deployment.yaml
+ create mode 100644 helm/coffee-tracker/templates/service.yaml
+ create mode 100644 helm/coffee-tracker/templates/servicemonitor.yaml
+ create mode 100644 helm/coffee-tracker/values.yaml
+remote: Repository not found.
+Schwerwiegend: Repository 'https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git/' nicht gefunden
+
+👉 Push from a terminal (the notebook could not authenticate to GitHub):
+   cd /home/nenadbalaneskovic/Schreibtisch
+   git add app crossplane helm argocd monitoring README.md .gitignore
+   git commit -m "Add generated Coffee Tracker stack"
+   git branch -M main && git push -u origin main
+   (credentials: 'gh auth login && gh auth setup-git', see manual Step 2)
+   ---
+   $ git ls-tree -r --name-only origin/main
+✅ GitHub (https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git) contains the Helm chart - ArgoCD can sync it.
+---
+$ kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+namespace/argocd created
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.1.12/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+$ kubectl wait --for=condition=Established crd/applications.argoproj.io --timeout=120s
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io condition met
+$ kubectl wait --for=condition=available deployment --all -n argocd --timeout=400s
+deployment.apps/argocd-applicationset-controller condition met
+deployment.apps/argocd-dex-server condition met
+deployment.apps/argocd-notifications-controller condition met
+deployment.apps/argocd-redis condition met
+deployment.apps/argocd-repo-server condition met
+deployment.apps/argocd-server condition met
+$ kubectl rollout status statefulset/argocd-application-controller -n argocd --timeout=300s
+partitioned roll out complete: 1 new pods have been updated...
+⏳ Waiting for: argocd-initial-admin-secret (max 120s)
+   ✓ argocd-initial-admin-secret
+🔌 port-forward 'argocd-ui': http(s)://localhost:8080 -> svc/argocd-server:443
+🔑 ArgoCD UI: https://localhost:8080 (accept the self-signed certificate) | user: admin
+   Password (not printed on purpose):
+   kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
+   ---
+   $ kubectl apply -f argocd/app-coffee-tracker.yaml
+application.argoproj.io/coffee-tracker-app unchanged
+⏳ Waiting for: Application coffee-tracker-app Synced/Healthy (max 420s)
+   ✓ Application coffee-tracker-app Synced/Healthy
+$ kubectl get deployment,pods,svc -n default -l app.kubernetes.io/name=coffee-tracker
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/coffee-tracker   1/1     1            1           39s
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/coffee-tracker-59c7d4ff99-69bgl   1/1     Running   0          39s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/coffee-tracker   ClusterIP   10.111.100.21   <none>        80/TCP    39s
+
+'NAME                             READY   UP-TO-DATE   AVAILABLE   AGE\ndeployment.apps/coffee-tracker   1/1     1            1           39s\n\nNAME                                  READY   STATUS    RESTARTS   AGE\npod/coffee-tracker-59c7d4ff99-69bgl   1/1     Running   0          39s\n\nNAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE\nservice/coffee-tracker   ClusterIP   10.111.100.21   <none>        80/TCP    39s'
+---
+[main 70619d9] Scale coffee-tracker to 3 replicas
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Branch 'main' folgt nun 'origin/main'.
+To https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+   1bc9885..70619d9  main -> main
+⏳ Waiting for: 3 ready replica(s) via ArgoCD (max 300s)
+   ✓ 3 ready replica(s) via ArgoCD
+$ kubectl get pods -n default -l app.kubernetes.io/name=coffee-tracker
+NAME                              READY   STATUS    RESTARTS   AGE
+coffee-tracker-59c7d4ff99-69bgl   1/1     Running   0          4m21s
+coffee-tracker-59c7d4ff99-lxkf9   1/1     Running   0          19s
+coffee-tracker-59c7d4ff99-w5lq7   1/1     Running   0          19s
+[main 0ebd474] Scale coffee-tracker to 1 replicas
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Branch 'main' folgt nun 'origin/main'.
+To https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+   70619d9..0ebd474  main -> main
+⏳ Waiting for: 1 ready replica(s) via ArgoCD (max 300s)
+   ✓ 1 ready replica(s) via ArgoCD
+✅ GitOps loop verified: git push -> ArgoCD -> cluster.
+---
+$ kubectl apply -f argocd/app-monitoring.yaml
+application.argoproj.io/monitoring-stack unchanged
+⏳ ArgoCD is deploying kube-prometheus-stack (typically 2-5 minutes)...
+⏳ Waiting for: ServiceMonitor CRD (max 420s)
+   ✓ ServiceMonitor CRD
+⏳ Waiting for: Grafana deployment object (max 420s)
+   ✓ Grafana deployment object
+$ kubectl wait --for=condition=available deployment/prometheus-grafana -n monitoring --timeout=400s
+deployment.apps/prometheus-grafana condition met
+⏳ Waiting for: Prometheus StatefulSet object (max 420s)
+   ✓ Prometheus StatefulSet object
+$ kubectl rollout status statefulset/prometheus-prometheus-kube-prometheus-prometheus -n monitoring --timeout=400s
+statefulset rolling update complete 1 pods at revision prometheus-prometheus-kube-prometheus-prometheus-74c6bbbbbf...
+✅ Monitoring stack is running.
+---
+$ kubectl apply -f argocd/app-coffee-tracker.yaml
+application.argoproj.io/coffee-tracker-app configured
+⏳ Waiting for: ServiceMonitor coffee-tracker created by ArgoCD (max 240s)
+   ✓ ServiceMonitor coffee-tracker created by ArgoCD
+$ kubectl apply -f monitoring/coffee-dashboard.yaml
+configmap/coffee-tracker-dashboard created
+[main ce7f8df] Enable ServiceMonitor and add Grafana dashboard
+ 3 files changed, 221 insertions(+)
+ create mode 100644 argocd/app-monitoring.yaml
+ create mode 100644 monitoring/coffee-dashboard.yaml
+Branch 'main' folgt nun 'origin/main'.
+To https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git
+   0ebd474..ce7f8df  main -> main
+ ---
+ 🔌 port-forward 'coffee-api': http(s)://localhost:8000 -> svc/coffee-tracker:80
+✅ Sent 15 POST and 30 GET requests.
+coffee_logs_created_total{brew_method="AeroPress",roastery="Blue Bottle"} 3.0
+coffee_logs_created_total{brew_method="French Press",roastery="Tim Wendelboe"} 1.0
+coffee_logs_created_total{brew_method="Espresso",roastery="Blue Bottle"} 2.0
+coffee_logs_created_total{brew_method="V60",roastery="Tim Wendelboe"} 1.0
+coffee_logs_created_total{brew_method="V60",roastery="Five Elephant"} 1.0
+coffee_logs_created_total{brew_method="Espresso",roastery="Tim Wendelboe"} 1.0
+coffee_logs_created_total{brew_method="French Press",roastery="Blue Bottle"} 1.0
+coffee_logs_created_total{brew_method="Espresso",roastery="Onyx"} 2.0
+coffee_logs_created_total{brew_method="Espresso",roastery="Five Elephant"} 1.0
+coffee_logs_created_total{brew_method="French Press",roastery="Onyx"} 1.0
+coffee_logs_created_total{brew_method="AeroPress",roastery="Onyx"} 1.0
+coffee_rating_score_count 15.0
+coffee_rating_score_sum 59.0
+coffee_rating_score_created 1.7978639035513391e+09
+🔌 port-forward 'prometheus-ui': http(s)://localhost:9090 -> svc/prometheus-kube-prometheus-prometheus:9090
+⏳ Waiting for: Prometheus target coffee-tracker is UP (max 240s)
+   ✓ Prometheus target coffee-tracker is UP
+⏳ Waiting for: coffee_logs_created_total present in Prometheus (max 240s)
+   ✓ coffee_logs_created_total present in Prometheus
+   AeroPress      4
+   French Press   3
+   Espresso       6
+   V60            2
+✅ Coffee metrics are scraped by Prometheus.
+---
+🔌 port-forward 'grafana-ui': http(s)://localhost:3000 -> svc/prometheus-grafana:80
+📊 Grafana    -> http://localhost:3000  (admin / coffee-admin-password)  Dashboard: 'Coffee Tracker'
+🔥 Prometheus -> http://localhost:9090/targets
+---
+$ kubectl get pods -A
+NAMESPACE           NAME                                                         READY   STATUS    RESTARTS      AGE
+argocd              argocd-application-controller-0                              1/1     Running   0             53m
+argocd              argocd-applicationset-controller-656856866f-ct6mq            1/1     Running   0             53m
+argocd              argocd-dex-server-5c5cfd9b95-vw84b                           1/1     Running   0             53m
+argocd              argocd-notifications-controller-765d5989b-g8qxr              1/1     Running   0             53m
+argocd              argocd-redis-745c4cf8b5-kvvjm                                1/1     Running   0             53m
+argocd              argocd-repo-server-5774674878-xlgfq                          1/1     Running   0             53m
+argocd              argocd-server-5bbb7975bc-7np2h                               1/1     Running   0             53m
+crossplane-system   crossplane-ddd7fccdf-b9mqj                                   1/1     Running   0             86m
+crossplane-system   crossplane-rbac-manager-6f9959664b-l9nhx                     1/1     Running   0             86m
+crossplane-system   function-patch-and-transform-c05a9add149b-75c7b797c7-lrqr9   1/1     Running   0             86m
+default             coffee-postgres-0                                            1/1     Running   0             85m
+default             coffee-tracker-59c7d4ff99-69bgl                              1/1     Running   0             40m
+default             hello-64bc89c744-rzn5w                                       1/1     Running   1 (93m ago)   41d
+kube-system         coredns-559f6c778d-zdxth                                     1/1     Running   1 (93m ago)   41d
+kube-system         etcd-minikube                                                1/1     Running   1 (93m ago)   41d
+kube-system         kindnet-tj5xt                                                1/1     Running   1 (93m ago)   41d
+kube-system         kube-apiserver-minikube                                      1/1     Running   1 (93m ago)   41d
+kube-system         kube-controller-manager-minikube                             1/1     Running   1 (93m ago)   41d
+kube-system         kube-proxy-bnbj8                                             1/1     Running   1 (93m ago)   41d
+kube-system         kube-scheduler-minikube                                      1/1     Running   1 (93m ago)   41d
+kube-system         storage-provisioner                                          1/1     Running   1 (93m ago)   41d
+monitoring          prometheus-grafana-6f6fd5f7bd-4g4p8                          3/3     Running   0             34m
+monitoring          prometheus-kube-prometheus-operator-d56bdf699-6t2zz          1/1     Running   0             34m
+monitoring          prometheus-kube-state-metrics-8b868455d-mhsbm                1/1     Running   0             34m
+monitoring          prometheus-prometheus-kube-prometheus-prometheus-0           2/2     Running   0             21m
+$ kubectl get coffeedatabases -A
+NAMESPACE   NAME                SYNCED   READY   COMPOSITION       AGE
+default     coffee-tracker-db   True     True    coffee-postgres   85m
+$ kubectl get applications -n argocd
+NAME                 SYNC STATUS   HEALTH STATUS
+coffee-tracker-app   Synced        Healthy
+monitoring-stack     Synced        Healthy
+$ kubectl top nodes
+error: Metrics API not available
+$ podman stats --no-stream
+ID            NAME        CPU %       MEM USAGE / LIMIT  MEM %       NET IO             BLOCK IO           PIDS        CPU TIME       AVG CPU %
+15ac5ecdf844  minikube    19.96%      2.994GB / 16.67GB  17.96%      1.047GB / 321.1MB  816.5MB / 9.398GB  881         18m35.250569s  19.96%
+
+'ID            NAME        CPU %       MEM USAGE / LIMIT  MEM %       NET IO             BLOCK IO           PIDS        CPU TIME       AVG CPU %\n15ac5ecdf844  minikube    19.96%      2.994GB / 16.67GB  17.96%      1.047GB / 321.1MB  816.5MB / 9.398GB  881         18m35.250569s  19.96%'
+---
+✅ Port-forwards stopped; Minikube cluster remains active.
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+

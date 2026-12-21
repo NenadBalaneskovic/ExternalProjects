@@ -1,0 +1,38 @@
+# 1. Base Image: Official lightweight Python 3.11 on Debian Bookworm Slim
+FROM docker.io/library/python:3.11-slim-bookworm
+
+# 2. Metadata labels following OCI standards
+LABEL org.opencontainers.image.title="Cloud-Native Coffee Tracker"
+LABEL org.opencontainers.image.description="FastAPI + PostgreSQL + Prometheus learning app"
+LABEL org.opencontainers.image.version="1.0.0"
+
+# 3. Prevent Python from writing .pyc files and enable unbuffered stdout/stderr logs
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# 4. Set the working directory inside the container
+WORKDIR /app
+
+# 5. Create a dedicated non-root system user and group (UID 1001 / GID 1001)
+RUN groupadd --gid 1001 coffeeuser && \
+    useradd --uid 1001 --gid 1001 --shell /bin/bash --create-home coffeeuser
+
+# 6. Copy only requirements.txt first to maximize Podman layer caching
+COPY requirements.txt .
+
+# 7. Install Python dependencies globally inside the image
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 8. Copy application source code and assign ownership to our non-root user
+COPY --chown=coffeeuser:coffeeuser main.py database.py models.py ./
+
+# 9. Switch execution context from root to non-root user
+USER 1001
+
+# 10. Document the network port Uvicorn listens on
+EXPOSE 8000
+
+# 11. Define container startup command using exec form (PID 1)
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
