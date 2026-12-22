@@ -163,7 +163,7 @@ Across Projects 24 to 46, the portfolio undergoes a clear architectural progress
 
 ### 3.4 Project 27 — Fractional Quantum Dynamics
 
-• Scientific Foundations: Uses Caputo fractional derivatives, Mittag–Leffler propagators, and pseudo-random fractional orders \(\alpha_k \in [1, 2]\) to amplify entropy along non-periodic Bloch trajectories.
+• Scientific Foundations: Uses Caputo fractional derivatives, Mittag–Leffler propagators, and pseudo-random fractional orders αₖ ∈ [1, 2] to amplify entropy along non-periodic Bloch trajectories.
 
 • Technological Architecture: Python pipeline built with QuTiP, mpmath, Numba, scikit-fuzzy, and pqcrypto, chaining quantum key distribution with fuzzy error correction, SHA3-256 privacy amplification, and post-quantum encryption.
 
