@@ -4,11 +4,17 @@
 ## Table of Contents
 
 1. Introduction
+
 	• 1.1 Season Overview (Four Thematic Waves)
+
 	• 1.2 Portfolio Philosophy
+
 	• 1.3 Stakeholder Landscape
+
 	• 1.4 Scientific and Engineering Foundations
+
 	• 1.5 Governance, ESG, and Responsible AI
+
 2. Chronological & Architectural Evolution (Projects 24–46)
 3. Detailed Project Reviews — Part A (Projects 24–35)
 4. Detailed Project Reviews — Part B (Projects 36–46)
