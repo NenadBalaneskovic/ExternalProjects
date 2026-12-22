@@ -9,7 +9,7 @@
 
 [![Follow-along Notebook](https://img.shields.io/badge/Follow--along-Jupyter_Notebook-F37626?logo=jupyter&logoColor=white&style=for-the-badge)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Cloud_Native_Coffee_Tracker.ipynb)
 
-[![Discussion](https://img.shields.io/badge/Read-Discussion-1F6FEB?logo=markdown&logoColor=white&style=for-the-badge)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Execution_Walkthrough_Report.md)
+[![Discussion](https://img.shields.io/badge/Read-Notebook%20Discussion-1F6FEB?logo=markdown&logoColor=white&style=for-the-badge)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Execution_Walkthrough_Report.md)
 
 ## Contents
 
