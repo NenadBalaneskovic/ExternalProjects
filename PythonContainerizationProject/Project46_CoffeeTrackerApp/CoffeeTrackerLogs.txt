@@ -1027,7 +1027,7 @@ Schwerwiegend: Repository 'https://github.com/NenadBalaneskovic/cloud-native-cof
    git commit -m "Add generated Coffee Tracker stack"
    git branch -M main && git push -u origin main
    (credentials: 'gh auth login && gh auth setup-git', see manual Step 2)
-   ---
+---
    $ git ls-tree -r --name-only origin/main
 ✅ GitHub (https://github.com/NenadBalaneskovic/cloud-native-coffee-tracker.git) contains the Helm chart - ArgoCD can sync it.
 ---
@@ -1110,7 +1110,7 @@ partitioned roll out complete: 1 new pods have been updated...
 🔑 ArgoCD UI: https://localhost:8080 (accept the self-signed certificate) | user: admin
    Password (not printed on purpose):
    kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
-   ---
+---
    $ kubectl apply -f argocd/app-coffee-tracker.yaml
 application.argoproj.io/coffee-tracker-app unchanged
 ⏳ Waiting for: Application coffee-tracker-app Synced/Healthy (max 420s)

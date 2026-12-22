@@ -47,7 +47,6 @@ Every single code cell from **Section 0** through **Section 6** of the executed 
       - [Executed Code](#executed-code-3)
       - [Line-by-Line Engineering Explanation](#line-by-line-engineering-explanation-3)
       - [Expected Execution Output](#expected-execution-output-3)
-      - [Visual Verification Placeholder](#visual-verification-placeholder)
   - [Section 1: Phase 1 — Python Application, Data Model \& Rootless Podman](#section-1-phase-1--python-application-data-model--rootless-podman)
     - [Cell 1.0: Generating the Twelve-Factor FastAPI \& PostgreSQL Application](#cell-10-generating-the-twelve-factor-fastapi--postgresql-application)
       - [Executed Code Summary \& Architectural Breakdown](#executed-code-summary--architectural-breakdown)
@@ -56,7 +55,6 @@ Every single code cell from **Section 0** through **Section 6** of the executed 
       - [Executed Code](#executed-code-4)
       - [Line-by-Line Engineering Explanation](#line-by-line-engineering-explanation-4)
       - [Expected Execution Output](#expected-execution-output-5)
-      - [Visual Verification Placeholder](#visual-verification-placeholder-1)
   - [Section 2: Phase 2 — Infrastructure as Code with Crossplane \& PostgreSQL](#section-2-phase-2--infrastructure-as-code-with-crossplane--postgresql)
     - [Cell 2.0: Generating Crossplane Providers, XRD, Composition \& Claim](#cell-20-generating-crossplane-providers-xrd-composition--claim)
       - [Executed Code Summary \& Architectural Breakdown](#executed-code-summary--architectural-breakdown-1)
@@ -65,7 +63,6 @@ Every single code cell from **Section 0** through **Section 6** of the executed 
       - [Executed Code](#executed-code-5)
       - [Line-by-Line Engineering Explanation](#line-by-line-engineering-explanation-5)
       - [Expected Execution Output](#expected-execution-output-7)
-      - [Visual Verification Placeholder](#visual-verification-placeholder-2)
   - [Section 3: Phase 3 — Packaging the Coffee Tracker App with Helm](#section-3-phase-3--packaging-the-coffee-tracker-app-with-helm)
     - [Cell 3.0: Generating the Parameterized Helm Chart](#cell-30-generating-the-parameterized-helm-chart)
       - [Executed Code Summary \& Architectural Breakdown](#executed-code-summary--architectural-breakdown-2)
@@ -83,7 +80,6 @@ Every single code cell from **Section 0** through **Section 6** of the executed 
       - [Executed Code](#executed-code-8)
       - [Line-by-Line Engineering Explanation](#line-by-line-engineering-explanation-8)
       - [Expected Execution Output](#expected-execution-output-11)
-      - [Visual Verification Placeholder](#visual-verification-placeholder-3)
   - [Section 5: Phase 5 — Observability \& Monitoring (Prometheus \& Grafana)](#section-5-phase-5--observability--monitoring-prometheus--grafana)
     - [Cell 5.0: Deploying Resource-Tuned `kube-prometheus-stack` via ArgoCD](#cell-50-deploying-resource-tuned-kube-prometheus-stack-via-argocd)
       - [Executed Code Summary \& Architectural Breakdown](#executed-code-summary--architectural-breakdown-3)
@@ -92,7 +88,6 @@ Every single code cell from **Section 0** through **Section 6** of the executed 
       - [Executed Code](#executed-code-9)
       - [Line-by-Line Engineering Explanation](#line-by-line-engineering-explanation-9)
       - [Expected Execution Output](#expected-execution-output-13)
-      - [Visual Verification Placeholders](#visual-verification-placeholders)
   - [Section 6: Troubleshooting Diagnostics \& Safe Cluster Clean-Up](#section-6-troubleshooting-diagnostics--safe-cluster-clean-up)
     - [Cell 6.0: Cluster-Wide Health \& Memory Footprint Audit](#cell-60-cluster-wide-health--memory-footprint-audit)
       - [Executed Code](#executed-code-10)
@@ -301,10 +296,7 @@ NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    OS-IMAGE     
 minikube   Ready    control-plane   38s   v1.31.0   10.88.0.2      Ubuntu 22.04.4 LTS   6.11.5-300.fc41.x86_64
 ```
 
-#### Visual Verification Placeholder
-> 📸 **Embed Screenshot 1 Here:** Capture your Fedora terminal running `k9s` immediately after `minikube start`, showing the healthy `kube-system` pods (`coredns`, `etcd-minikube`, `kube-apiserver-minikube`, `storage-provisioner`).
->
-![Checkpoint 0: K9s Cluster Boot Verification](figures/Jupyter1.png)
+![Checkpoint 0: K9s Cluster Boot Verification](figures/Jupyter4.png)
 
 ---
 
@@ -377,10 +369,8 @@ $ minikube image ls | grep coffee-tracker
 localhost/coffee-tracker:v1
 ```
 
-#### Visual Verification Placeholder
-> 📸 **Embed Screenshot 2 Here:** Capture K9s showing the `:images` view inside Minikube with `localhost/coffee-tracker:v1` cached and ready.
->
-> `![Checkpoint 1: Minikube Internal Image Cache in K9s](screenshots/02-minikube-image-cache.png)`
+![Checkpoint 1: Minikube Internal Image Cache in K9s](figures/Jupyter6_1.png)
+![Checkpoint 1: Minikube Internal Image Cache in K9s](figures/Jupyter6_2.png)
 
 ---
 
@@ -464,10 +454,9 @@ NAME               TYPE                                  DATA   AGE
 coffee-db-secret   connection.crossplane.io/v1alpha1     5      12s
 ```
 
-#### Visual Verification Placeholder
-> 📸 **Embed Screenshot 3 Here:** Capture K9s displaying `:coffeedatabases` (`SYNCED=True`, `READY=True`) alongside the decoded `coffee-db-secret` (`x` shortcut in K9s `:secrets` view) showing `DB_HOST`, `DB_NAME`, `DB_PASSWORD`, `DB_PORT`, and `DB_USER`.
->
-> `![Checkpoint 2: Crossplane CoffeeDatabase Claim & Auto-Generated Secret](screenshots/03-crossplane-secret-k9s.png)`
+![Checkpoint 2: Crossplane CoffeeDatabase Claim & Auto-Generated Secret](figures/Jupyter7.png)
+![Checkpoint 2: Crossplane CoffeeDatabase Claim & Auto-Generated Secret](figures/Jupyter8.png)
+![Checkpoint 2: Crossplane CoffeeDatabase Claim & Auto-Generated Secret](figures/Jupyter9.png)
 
 ---
 
@@ -653,12 +642,8 @@ NAME                 SYNC STATUS   HEALTH STATUS
 coffee-tracker-app   Synced        Healthy
 ```
 
-#### Visual Verification Placeholder
-> 📸 **Embed Screenshot 4 Here:** Capture the ArgoCD Web UI (`https://localhost:8080`) showing `coffee-tracker-app` in **Synced** (Green) and **Healthy** (Green) state with the full resource tree (`Deployment` $
-ightarrow$ `ReplicaSet` $
-ightarrow$ `3 Pods`, `Service`).
->
-> `![Checkpoint 3: ArgoCD GitOps Resource Tree & Scaled Replicas](screenshots/04-argocd-gitops-tree.png)`
+![Checkpoint 3: ArgoCD GitOps Resource Tree & Scaled Replicas](figures/fig2.png)
+![Checkpoint 3: ArgoCD GitOps Resource Tree & Scaled Replicas](figures/fig5.png)
 
 ---
 
@@ -734,14 +719,10 @@ http_requests_total{handler="/coffees",method="POST",status="201"} 5.0
 http_requests_total{handler="/coffees",method="GET",status="200"} 25.0
 ```
 
-#### Visual Verification Placeholders
-> 📸 **Embed Screenshot 5 Here:** Capture Prometheus Targets (`http://localhost:9090/targets`) showing `serviceMonitor/default/coffee-tracker/0` with all active pod endpoints in green **`UP`** state.
->
-> `![Checkpoint 4a: Prometheus ServiceMonitor Scrape Targets](screenshots/05-prometheus-targets.png)`
+![Checkpoint 4a: Prometheus ServiceMonitor Scrape Targets](figures/fig3.png)
 
-> 📸 **Embed Screenshot 6 Here:** Capture your imported Grafana Dashboard (`http://localhost:3000`, `monitoring/coffee-dashboard.json`) displaying Total Coffees Logged, Active Python API Pods, p95 Latency, HTTP Request Rate, and Python Pod Memory Footprint.
->
-> `![Checkpoint 4b: Grafana Coffee Tracker Observability Dashboard](screenshots/06-grafana-dashboard.png)`
+![Checkpoint 4b: Grafana Coffee Tracker Observability Dashboard](figures/fig1.png)
+![Checkpoint 4b: Grafana Coffee Tracker Observability Dashboard](figures/fig4.png)
 
 ---
 
