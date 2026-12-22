@@ -3661,7 +3661,7 @@ The system trains a `RandomForestClassifier` (`n_estimators=100`, `max_depth=5`)
 
 [![MLflow_Airflow_ISVC_Pipeline_Report](https://img.shields.io/badge/MLflow_Airflow_ISVC_Pipeline_Report_-English-blue?logo=python&logoColor=white&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/5de0b28d656cf36061a4ba5446c1f2a53f2fd4b4/MLflow_ISVC_Airflow_PipelineTests/Project45_MLflow_Airflow_KServe_Inference_Pipeline_Report.md)   
 
-- ### **46. Cloud-Native Coffee Tracker (Zero-to-GitOps Learning Lab) – Feb 2027**
+- ### **46. Cloud-Native Coffee Tracker (Zero-to-GitOps Learning Lab, Course 1) – Feb 2027**
 
 > ## **Executive Summary**
 >
