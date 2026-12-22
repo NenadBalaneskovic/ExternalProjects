@@ -461,7 +461,8 @@ waiting for server to shut down....2026-12-21 13:53:19.732 UTC [43] LOG:  receiv
 2026-12-21 13:53:19.736 UTC [43] LOG:  background worker "logical replication launcher" (PID 49) exited with exit code 1
 2026-12-21 13:53:19.736 UTC [44] LOG:  shutting down
 2026-12-21 13:53:19.738 UTC [44] LOG:  checkpoint starting: shutdown immediate
-2026-12-21 13:53:20.099 UTC [44] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.053 s, sync=0.300 s, total=0.363 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+2026-12-21 13:53:20.099 UTC [44] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.053 s, sync=0.300 s, total=0.363 s; sync files=301, longest=0.002 s, 
+average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
 2026-12-21 13:53:20.106 UTC [43] LOG:  database system is shut down
  done
 server stopped
@@ -475,7 +476,8 @@ PostgreSQL init process complete; ready for start up.
 2026-12-21 13:53:20.168 UTC [59] LOG:  database system was shut down at 2026-12-21 13:53:20 UTC
 2026-12-21 13:53:20.174 UTC [1] LOG:  database system is ready to accept connections
 2026-12-21 13:58:20.268 UTC [57] LOG:  checkpoint starting: time
-2026-12-21 13:58:24.523 UTC [57] LOG:  checkpoint complete: wrote 45 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.216 s, sync=0.016 s, total=4.256 s; sync files=12, longest=0.003 s, average=0.002 s; distance=252 kB, estimate=252 kB; lsn=0/1988F68, redo lsn=0/1988F30
+2026-12-21 13:58:24.523 UTC [57] LOG:  checkpoint complete: wrote 45 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.216 s, sync=0.016 s, total=4.256 s; sync files=12, longest=0.003 s, average=0.002 s; 
+distance=252 kB, estimate=252 kB; lsn=0/1988F68, redo lsn=0/1988F30
 nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl rollout status statefulset/coffee-postgres -n default --timeout=120s
 partitioned roll out complete: 1 new pods have been updated...
  
@@ -649,11 +651,6 @@ previos terminal:
 nenadbalaneskovic@fedora:~/Schreibtisch$ kubectl get secret -n monitoring prometheus-grafana -o jsonpath="{.data.admin-password}" | base64 -d; echo
 coffee-admin-password
 
-
->>>>>>>>>>>>>>>>>>
-
-
-
 >>>>>>>>>>>>>>>>>>>> JUPYTER-LOGS
 📁 Notebook folder : /home/nenadbalaneskovic/Schreibtisch
 📁 Repository root : /home/nenadbalaneskovic/Schreibtisch  (NOT a git repository yet - see manual Step 2)
@@ -713,7 +710,8 @@ node/minikube condition met
 $ kubectl get nodes -o wide
 NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                  CONTAINER-RUNTIME
 minikube   Ready    control-plane   41d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.3.9-300.fc45.x86_64 (amd64)   containerd://2.3.4
-'NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                  CONTAINER-RUNTIME\nminikube   Ready    control-plane   41d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.3.9-300.fc45.x86_64 (amd64)   containerd://2.3.4'
+'NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                  CONTAINER-RUNTIME
+\nminikube   Ready    control-plane   41d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.3.9-300.fc45.x86_64 (amd64)   containerd://2.3.4'
 ---
 ✅ Generated all application source files and Containerfile in app/
 ✅ Generated .gitignore and README.md
@@ -817,8 +815,10 @@ Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 14.8 MB/s eta 0:00:00
 Downloading idna-3.22-py3-none-any.whl (70 kB)
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 15.4 MB/s eta 0:00:00
-Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, psycopg2-binary, prometheus-client, idna, httptools, h11, click, annotated-types, uvicorn, pydantic-core, anyio, watchfiles, starlette, pydantic, prometheus-fastapi-instrumentator, fastapi
-Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.6 h11-0.16.0 httptools-0.9.0 idna-3.22 prometheus-client-0.21.1 prometheus-fastapi-instrumentator-7.0.2 psycopg2-binary-2.9.10 pydantic-2.10.4 pydantic-core-2.27.2 python-dotenv-1.2.4 pyyaml-6.0.5 starlette-0.41.3 typing-extensions-4.16.0 uvicorn-0.34.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, psycopg2-binary, prometheus-client, idna, httptools, h11, click, annotated-types, uvicorn, pydantic-core, anyio, watchfiles, starlette, pydantic, 
+prometheus-fastapi-instrumentator, fastapi
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.6 h11-0.16.0 httptools-0.9.0 idna-3.22 prometheus-client-0.21.1 prometheus-fastapi-instrumentator-7.0.2 psycopg2-binary-2.9.10 pydantic-2.10.4 
+pydantic-core-2.27.2 python-dotenv-1.2.4 pyyaml-6.0.5 starlette-0.41.3 typing-extensions-4.16.0 uvicorn-0.34.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
 --> abf9dd3930d1
 STEP 9/12: COPY --chown=coffeeuser:coffeeuser main.py database.py models.py ./
@@ -887,7 +887,10 @@ crossplane-ddd7fccdf-b9mqj                                   1/1     Running   0
 crossplane-rbac-manager-6f9959664b-l9nhx                     1/1     Running   0          29s
 function-patch-and-transform-c05a9add149b-75c7b797c7-lrqr9   1/1     Running   0          7s
 
-'NAME                                                         READY   STATUS    RESTARTS   AGE\ncrossplane-ddd7fccdf-b9mqj                                   1/1     Running   0          29s\ncrossplane-rbac-manager-6f9959664b-l9nhx                     1/1     Running   0          29s\nfunction-patch-and-transform-c05a9add149b-75c7b797c7-lrqr9   1/1     Running   0          7s'
+'NAME                                                         READY   STATUS    RESTARTS   AGE
+\ncrossplane-ddd7fccdf-b9mqj                                   1/1     Running   0          29s
+\ncrossplane-rbac-manager-6f9959664b-l9nhx                     1/1     Running   0          29s
+\nfunction-patch-and-transform-c05a9add149b-75c7b797c7-lrqr9   1/1     Running   0          7s'
 ---
 secret/coffee-postgres-credentials unchanged
 secret/coffee-db-secret unchanged
@@ -1122,7 +1125,12 @@ pod/coffee-tracker-59c7d4ff99-69bgl   1/1     Running   0          39s
 NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
 service/coffee-tracker   ClusterIP   10.111.100.21   <none>        80/TCP    39s
 
-'NAME                             READY   UP-TO-DATE   AVAILABLE   AGE\ndeployment.apps/coffee-tracker   1/1     1            1           39s\n\nNAME                                  READY   STATUS    RESTARTS   AGE\npod/coffee-tracker-59c7d4ff99-69bgl   1/1     Running   0          39s\n\nNAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE\nservice/coffee-tracker   ClusterIP   10.111.100.21   <none>        80/TCP    39s'
+'NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+\ndeployment.apps/coffee-tracker   1/1     1            1           39s\n\n
+NAME                                  READY   STATUS    RESTARTS   AGE
+\npod/coffee-tracker-59c7d4ff99-69bgl   1/1     Running   0          39s\n\n
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+\nservice/coffee-tracker   ClusterIP   10.111.100.21   <none>        80/TCP    39s'
 ---
 [main 70619d9] Scale coffee-tracker to 3 replicas
  1 file changed, 1 insertion(+), 1 deletion(-)
@@ -1245,7 +1253,8 @@ $ podman stats --no-stream
 ID            NAME        CPU %       MEM USAGE / LIMIT  MEM %       NET IO             BLOCK IO           PIDS        CPU TIME       AVG CPU %
 15ac5ecdf844  minikube    19.96%      2.994GB / 16.67GB  17.96%      1.047GB / 321.1MB  816.5MB / 9.398GB  881         18m35.250569s  19.96%
 
-'ID            NAME        CPU %       MEM USAGE / LIMIT  MEM %       NET IO             BLOCK IO           PIDS        CPU TIME       AVG CPU %\n15ac5ecdf844  minikube    19.96%      2.994GB / 16.67GB  17.96%      1.047GB / 321.1MB  816.5MB / 9.398GB  881         18m35.250569s  19.96%'
+'ID            NAME        CPU %       MEM USAGE / LIMIT  MEM %       NET IO             BLOCK IO           PIDS        CPU TIME       AVG CPU %
+\n15ac5ecdf844  minikube    19.96%      2.994GB / 16.67GB  17.96%      1.047GB / 321.1MB  816.5MB / 9.398GB  881         18m35.250569s  19.96%'
 ---
 ✅ Port-forwards stopped; Minikube cluster remains active.
 
