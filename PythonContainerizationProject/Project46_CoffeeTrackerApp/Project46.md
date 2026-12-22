@@ -1,4 +1,4 @@
-# ☕ Project 46: Cloud-Native Coffee Tracker: Zero-to-GitOps Learning Lab
+# ☕ Project 46: Cloud-Native Coffee Tracker: Zero-to-GitOps Learning Lab - Course 1
 
 ![Fedora](https://img.shields.io/badge/OS-Fedora_Linux-51A2DA?style=for-the-badge&logo=fedora&logoColor=white) [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/) ![Podman](https://img.shields.io/badge/Podman-Rootless-892CA0?style=for-the-badge&logo=podman&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-Minikube-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-Charts-0F1689?style=for-the-badge&logo=helm&logoColor=white) ![Crossplane](https://img.shields.io/badge/Crossplane-IaC-FF6B00?style=for-the-badge&logo=crossplane&logoColor=white)
@@ -6,6 +6,10 @@
 ![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-Dashboards-F46800?style=for-the-badge&logo=grafana&logoColor=white)
 
 > **From a single Python script to a self-healing, fully observable GitOps platform — 100% free, open-source, and running locally on your Fedora notebook.**
+
+[![Follow-along Notebook](https://img.shields.io/badge/Follow--along-Jupyter_Notebook-F37626?logo=jupyter&logoColor=white&style=for-the-badge)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Cloud_Native_Coffee_Tracker.ipynb)
+
+[![Discussion](https://img.shields.io/badge/Read-Discussion-1F6FEB?logo=markdown&logoColor=white&style=for-the-badge)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Execution_Walkthrough_Report.md)
 
 ## Contents
 
@@ -3509,8 +3513,8 @@ I. REFERENCES and LINKS:
 
 
 II. 
-   * [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/17f8267563f660d7e02b062b5717742027579b11/NannyML_Tests/NannyML_Tests.ipynb)
-   * [![Cloud_Native_Coffee_Tracker_Report | English](https://img.shields.io/badge/Cloud_Native_Coffee_Tracker_Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/3c608f608054ae86e781951d123926fdfda4a3f6/NannyML_Tests/Project_44_NannyML_Report.pdf)
+   * [![Jupyter Notebook | English](https://img.shields.io/badge/Jupyter%20Notebook-English-yellowblue?logoColor=blue&labelColor=yellow)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Cloud_Native_Coffee_Tracker.ipynb)
+   * [![Cloud_Native_Coffee_Tracker_Report | English](https://img.shields.io/badge/Cloud_Native_Coffee_Tracker_Report-English-yellowblue?logoColor=blue&labelColor=red)](https://github.com/NenadBalaneskovic/ExternalProjects/blob/c7cc2cd2a5662a9377662f49401e608dc279edf6/PythonContainerizationProject/Project46_CoffeeTrackerApp/Project_46_Cloud_Native_Coffee_Tracker.pdf)
 
 ---
 
